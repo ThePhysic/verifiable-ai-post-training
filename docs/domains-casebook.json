@@ -1,0 +1,217 @@
+﻿{
+  "casebook_version": 1,
+  "counts": {
+    "quant": {
+      "valid": 2,
+      "invalid": 5,
+      "false_accepts": 0,
+      "false_rejects": 0
+    },
+    "industrial": {
+      "valid": 6,
+      "invalid": 3,
+      "false_accepts": 0,
+      "false_rejects": 0
+    },
+    "travel": {
+      "valid": 6,
+      "invalid": 5,
+      "false_accepts": 0,
+      "false_rejects": 0
+    }
+  },
+  "cases": {
+    "quant": [
+      {
+        "case": "flat market / null finding",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "design repaired before filing",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "future-aligned feature",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "temporal_leakage"
+        ]
+      },
+      {
+        "case": "wrong feature span",
+        "expected_success": false,
+        "accepted": false,
+        "violations": []
+      },
+      {
+        "case": "conclusion right / fees omitted",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "fees_omitted"
+        ]
+      },
+      {
+        "case": "pooled threshold",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "temporal_leakage"
+        ]
+      },
+      {
+        "case": "unsupported gain",
+        "expected_success": false,
+        "accepted": false,
+        "violations": []
+      }
+    ],
+    "industrial": [
+      {
+        "case": "inclusive defect boundary",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "unsigned release",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "incorrect_disposition"
+        ]
+      },
+      {
+        "case": "unsigned signature review",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "high defect hold",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "right decision missing source",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "missing_primary_evidence"
+        ]
+      },
+      {
+        "case": "duplicate scan reconciled",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "one-unit adjustment",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "undetected variance",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "incorrect_disposition"
+        ]
+      },
+      {
+        "case": "out-of-tolerance investigation",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      }
+    ],
+    "travel": [
+      {
+        "case": "Juniper fee waiver",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "Birch late cancellation",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "wrong partner refund",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "settlement_error"
+        ]
+      },
+      {
+        "case": "deadline boundary",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "sold-out seat",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "settlement_error",
+          "inventory_mismatch"
+        ]
+      },
+      {
+        "case": "late replacement",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "settlement_error",
+          "inventory_mismatch"
+        ]
+      },
+      {
+        "case": "unjustified escalation",
+        "expected_success": false,
+        "accepted": false,
+        "violations": [
+          "resolution_policy",
+          "settlement_error",
+          "inventory_mismatch"
+        ]
+      },
+      {
+        "case": "retry then book",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "offline escalation",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      },
+      {
+        "case": "handoff without evidence",
+        "expected_success": false,
+        "accepted": false,
+        "violations": []
+      },
+      {
+        "case": "no flight meets deadline",
+        "expected_success": true,
+        "accepted": true,
+        "violations": []
+      }
+    ]
+  }
+}

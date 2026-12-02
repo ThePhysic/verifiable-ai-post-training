@@ -7,37 +7,37 @@
   "initialization": {
     "quant": {
       "n": 64,
-      "median_ms": 0.0036999117583036423,
-      "p95_ms": 0.007400056347250938
+      "median_ms": 0.002499902620911598,
+      "p95_ms": 0.004400033503770828
     },
     "industrial": {
       "n": 64,
-      "median_ms": 0.020750099793076515,
-      "p95_ms": 0.02559996210038662
+      "median_ms": 0.015099998563528061,
+      "p95_ms": 0.017399899661540985
     },
     "software": {
       "n": 64,
-      "median_ms": 0.014049932360649109,
-      "p95_ms": 0.04109996370971203
+      "median_ms": 0.01650000922381878,
+      "p95_ms": 0.0687998253852129
     },
     "travel": {
       "n": 64,
-      "median_ms": 0.02484989818185568,
-      "p95_ms": 0.038899946957826614
+      "median_ms": 0.02775003667920828,
+      "p95_ms": 0.07890001870691776
     }
   },
   "queue": [
     {
       "workers": 1,
       "attempts": 16,
-      "seconds": 4.136419899994507,
-      "tasks_per_second": 3.8680792537578803
+      "seconds": 4.170223300112411,
+      "tasks_per_second": 3.8367250021284733
     },
     {
       "workers": 4,
       "attempts": 16,
-      "seconds": 1.1150749998632818,
-      "tasks_per_second": 14.34881061987915
+      "seconds": 1.1985655000898987,
+      "tasks_per_second": 13.349291297638649
     }
   ],
   "failure_injection": {
@@ -45,7 +45,7 @@
     "state": "complete",
     "late_result_accepted": false,
     "worker_killed_after_claim": true,
-    "recovery_seconds": 1.3036158001050353
+    "recovery_seconds": 1.3084394000470638
   },
   "example": {
     "scenario": {
@@ -96,6 +96,6 @@
       "violations": []
     },
     "termination": "completed",
-    "elapsed_seconds": 0.0002862000837922096
+    "elapsed_seconds": 0.00034479983150959015
   }
 }

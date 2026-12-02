@@ -1,0 +1,27 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[dev]'
+      - run: ruff check src tests experiments benchmarks infrastructure
+      - run: ruff format --check src/verirl/core.py src/verirl/data.py src/verirl/jobs.py src/verirl/cli.py
+      - run: mypy --follow-imports=silent src/verirl/core.py src/verirl/data.py src/verirl/jobs.py
+      - run: python -m pytest -q
+      - run: python -m verirl.learning.audit
+      - name: Smoke test installed package outside checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          verirl run software --seed 17 --out trace.json
+          verirl replay trace.json
+

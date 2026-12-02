@@ -1,4 +1,5 @@
 """Command line entry points for researchers and worker operators."""
+
 import argparse
 import json
 import os
@@ -7,7 +8,7 @@ from pathlib import Path
 
 from . import coordinator, serving
 from .core import SPLITS, installed_domains, replay, run_episode, scenario, scenarios
-from .data import generate_training, manifest, read_manifest, write_json
+from .data import curate, generate_training, manifest, read_manifest, write_json
 from .jobs import Queue, drain
 
 
@@ -33,6 +34,13 @@ def parser():
         sub.add_argument("--seed", type=int, default=0)
         if name == "manifest":
             sub.add_argument("--split", default="validation", choices=SPLITS)
+        else:
+            sub.add_argument(
+                "--from-evaluations",
+                type=Path,
+                nargs="+",
+                help="curate existing train-split output from verirl evaluate",
+            )
     evaluate = subs.add_parser("evaluate", help="evaluate with one warm policy on a manifest")
     evaluate.add_argument("manifest", type=Path)
     evaluate.add_argument("--policy", default="reference")
@@ -69,7 +77,12 @@ def print_json(value):
 def policy(name):
     if name == "reference":
         return None
+    if name.startswith(("http://", "https://")):
+        from .client import HTTPPolicy
+
+        return HTTPPolicy(name)
     from .learning.policy import load_policy
+
     return load_policy(name)
 
 
@@ -91,13 +104,34 @@ def main(argv=None):
     elif name == "manifest":
         write_json(args.out, manifest(scenarios(args.split, args.count, args.seed, args.domains)))
     elif name == "curate":
-        write_json(args.out, generate_training(args.count, args.seed, args.domains))
+        if args.from_evaluations:
+            sources = [json.loads(p.read_text(encoding="utf-8")) for p in args.from_evaluations]
+            traces = [t for source in sources for t in source["traces"]]
+            write_json(args.out, {"sources": [s["policy"] for s in sources], **curate(traces)})
+        else:
+            write_json(args.out, generate_training(args.count, args.seed, args.domains))
     elif name == "evaluate":
         selected = policy(args.policy)
         rows = read_manifest(args.manifest)
         traces = [run_episode(row, selected) for row in rows]
-        write_json(args.out, {"policy": args.policy, "traces": traces, "count": len(traces),
-                              "successes": sum(t["outcome"]["success"] for t in traces)})
+        metadata = {
+            "name": args.policy,
+            "served_model": getattr(selected, "model", None),
+            "served_revision": getattr(
+                selected, "release_version", getattr(selected, "version", None)
+            ),
+        }
+        if not isinstance(metadata["served_model"], str):
+            metadata["served_model"] = None
+        write_json(
+            args.out,
+            {
+                "policy": metadata,
+                "traces": traces,
+                "count": len(traces),
+                "successes": sum(t["outcome"]["success"] for t in traces),
+            },
+        )
     elif name == "serve":
         serving.serve(args.policy, args.study, args.device, args.port, args.timeout)
     elif name == "worker" and args.coordinator:
@@ -106,8 +140,10 @@ def main(argv=None):
     else:
         queue = Queue(args.db)
         if name == "submit":
-            ids = [queue.submit(row, args.policy, experiment=args.experiment, lane=args.lane)
-                   for row in read_manifest(args.manifest)]
+            ids = [
+                queue.submit(row, args.policy, experiment=args.experiment, lane=args.lane)
+                for row in read_manifest(args.manifest)
+            ]
             print_json(ids)
         elif name == "worker":
             print_json({"attempts": drain(queue, args.lane, args.timeout)})
@@ -122,4 +158,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
-

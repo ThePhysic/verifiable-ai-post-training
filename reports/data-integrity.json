@@ -1,0 +1,102 @@
+{
+  "manifest": "ad1c5f4b211504e85176470c139db4236db01dbd729cc46e4fc984349cb31872",
+  "domains": {
+    "quant": {
+      "source_groups": {
+        "test": [
+          "D",
+          "E"
+        ],
+        "train": [
+          "A",
+          "B"
+        ],
+        "validation": [
+          "C"
+        ]
+      },
+      "solved_and_replayed": {
+        "test": 24,
+        "train": 24,
+        "validation": 8
+      },
+      "test_paths_matching_train": 0,
+      "test_initial_states_matching_train": 0,
+      "test_median_nearest_train_trigram_jaccard": 0.7043443282381335,
+      "test_max_nearest_train_trigram_jaccard": 0.7272727272727273
+    },
+    "industrial": {
+      "source_groups": {
+        "test": [
+          "Hill",
+          "Lake"
+        ],
+        "train": [
+          "East",
+          "West"
+        ],
+        "validation": [
+          "Mesa"
+        ]
+      },
+      "solved_and_replayed": {
+        "test": 24,
+        "train": 24,
+        "validation": 8
+      },
+      "test_paths_matching_train": 0,
+      "test_initial_states_matching_train": 0,
+      "test_median_nearest_train_trigram_jaccard": 0.6255813953488372,
+      "test_max_nearest_train_trigram_jaccard": 0.8441558441558441
+    },
+    "software": {
+      "source_groups": {
+        "test": [
+          "source/packing",
+          "source/tolerance"
+        ],
+        "train": [
+          "source/reservation",
+          "source/surplus"
+        ],
+        "validation": [
+          "source/quota",
+          "source/shortage"
+        ]
+      },
+      "solved_and_replayed": {
+        "test": 24,
+        "train": 24,
+        "validation": 8
+      },
+      "test_paths_matching_train": 0,
+      "test_initial_states_matching_train": 0,
+      "test_median_nearest_train_trigram_jaccard": 0.5636034255599474,
+      "test_max_nearest_train_trigram_jaccard": 0.6695652173913044
+    },
+    "travel": {
+      "source_groups": {
+        "test": [
+          "Aspen",
+          "Cedar"
+        ],
+        "train": [
+          "Birch",
+          "Juniper"
+        ],
+        "validation": [
+          "Alder"
+        ]
+      },
+      "solved_and_replayed": {
+        "test": 24,
+        "train": 24,
+        "validation": 8
+      },
+      "test_paths_matching_train": 0,
+      "test_initial_states_matching_train": 0,
+      "test_median_nearest_train_trigram_jaccard": 0.5025252525252526,
+      "test_max_nearest_train_trigram_jaccard": 0.7142857142857143
+    }
+  }
+}
