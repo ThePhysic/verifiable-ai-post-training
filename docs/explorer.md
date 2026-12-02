@@ -4,7 +4,7 @@ Open [the study explorer](../reports/explorer.html) in a browser with JavaScript
 
 Use the domain and task-family filters to select a held-out cohort. The benchmark table reports verified successes, denominators and Wilson 95% intervals for every registered model on that same cohort. Select a table row or the model dropdown to inspect a variant. Use the outcome filter to find individual successes or failures. This filter affects the episode list only, keeping the benchmark denominator visible. Each episode includes its source group, measured model inference time, token count, initial instruction, successive public tool responses, available actions, chosen actions, verifier components and violations.
 
-The training panel plots each recorded optimizer step from the selected run and exposes the underlying numeric table. The RL curves show observed group-mean episode reward. The model registry, frozen benchmark manifest, per-model evaluation, run record and curve files are linked within the interface. The interval estimates describe variation across the selected generated scenarios; scenarios can share a generator family.
+The training panel shows optimizer steps for supervised and preference training. Each RL point represents a sampled rollout group, including groups where equal rewards led to a skipped update. The RL reward curve shows the observed group mean. Links identify the model registry, frozen benchmark manifest, per-model evaluation, run record and curve files. The interval estimates describe variation across the selected generated scenarios, which can share a generator family.
 
 Regenerate the report from the project root after the entire evaluation has completed.
 

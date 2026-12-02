@@ -4,9 +4,10 @@ from __future__ import annotations
 import hmac
 import json
 from http.server import ThreadingHTTPServer
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import Request, build_opener
 
 from .serving import JsonHandler
+from .client import FixedEndpoint
 
 
 def handler(queue, token: str):
@@ -50,7 +51,9 @@ class RemoteQueue:
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
             raise ValueError("worker endpoint must omit credentials, query and fragment")
         self.url, self.token = url.rstrip("/"), token
-        self.opener = build_opener(_FixedEndpoint())
+        if not parsed.hostname:
+            raise ValueError("worker endpoint must have a hostname")
+        self.opener = build_opener(FixedEndpoint())
 
     def call(self, path, payload):
         request = Request(self.url + path, data=json.dumps(payload).encode(),
@@ -64,11 +67,4 @@ class RemoteQueue:
 
     def finish(self, job, lease, result, error):
         return self.call("/finish", {"job": job, "lease": lease, "result": result, "error": error})
-
-
-class _FixedEndpoint(HTTPRedirectHandler):
-    """A lease-token request belongs only at its configured coordinator."""
-
-    def redirect_request(self, *args, **kwargs):
-        return None
 

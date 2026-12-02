@@ -12,7 +12,7 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from .core import canonical, digest, replay, run_episode
+from .core import canonical, digest, replay, run_episode, validate_scenario
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs(
@@ -46,8 +46,15 @@ class Queue:
         experiment: str = "default",
         lane: str = "cpu",
     ) -> str:
-        if not 1 <= max_tries <= 10 or not lane or not experiment:
+        if (
+            type(max_tries) is not int
+            or not 1 <= max_tries <= 10
+            or not all(isinstance(value, str) and value for value in (lane, experiment, policy))
+        ):
             raise ValueError("invalid job configuration")
+        if not isinstance(spec, dict) or not {"domain", "split", "seed"} <= spec.keys():
+            raise ValueError("invalid scenario definition")
+        validate_scenario(spec)
         payload = {
             "scenario": spec,
             "policy": policy,
@@ -72,7 +79,9 @@ class Queue:
         return job
 
     def claim(self, lane: str, lease_seconds: float = 150.0) -> dict | None:
-        if not 0 < lease_seconds <= 86400:
+        if not isinstance(lane, str) or not lane:
+            raise ValueError("invalid worker lane")
+        if type(lease_seconds) not in (int, float) or not 0 < lease_seconds <= 86400:
             raise ValueError("invalid lease duration")
         with self.transaction() as db:
             now = time.time()
@@ -100,27 +109,47 @@ class Queue:
     def finish(self, job: str, lease: str, result: dict | None, error: str | None) -> bool:
         if (result is None) == (error is None):
             raise ValueError("provide exactly one result or infrastructure error")
-        with self.transaction() as db:
+        if error is not None and not isinstance(error, str):
+            raise ValueError("invalid infrastructure error")
+        # Replay can be expensive for an external domain. Do it outside the
+        # writer transaction, then fence the update against cancellation,
+        # lease expiry and reassignment that may have occurred during replay.
+        with closing(sqlite3.connect(self.path, timeout=30)) as db:
             row = db.execute(
-                "SELECT * FROM jobs WHERE id=? AND state='running' AND lease=? AND expires>?",
+                "SELECT payload FROM jobs WHERE id=? AND state='running' AND lease=? AND expires>?",
                 (job, lease, time.time()),
             ).fetchone()
-            if row is None:
-                return False
-            if result is not None and result["scenario"] != json.loads(row["payload"])["scenario"]:
+        if row is None:
+            return False
+        if result is not None:
+            payload = json.loads(row[0])
+            if not isinstance(result, dict) or result.get("scenario") != payload["scenario"]:
                 raise ValueError("result scenario mismatch")
-            if result is not None and not replay(result):
+            policy = result.get("policy")
+            # A plain run_episode(spec) is the historical reference result form.
+            if "policy" not in result and payload["policy"] == "reference":
+                reference = run_episode(payload["scenario"])
+                if any(result.get(k) != reference[k] for k in ("steps", "termination", "outcome")):
+                    raise ValueError("unattributed result differs from the reference policy")
+            else:
+                if policy != {
+                    "name": payload["policy"],
+                    "model_version": payload.get("model_version"),
+                }:
+                    raise ValueError("result policy differs from submitted policy")
+            if not replay(result):
                 raise ValueError("worker verdict failed coordinator replay")
-            state = (
-                "complete"
-                if error is None
-                else ("failed" if row["tries"] >= row["max_tries"] else "pending")
+        serialized = None if result is None else canonical(result).decode()
+        with self.transaction() as db:
+            return bool(
+                db.execute(
+                    "UPDATE jobs SET state=CASE WHEN ? IS NULL THEN 'complete' "
+                    "WHEN tries>=max_tries THEN 'failed' ELSE 'pending' END,"
+                    "result=?,error=?,lease=NULL,expires=NULL "
+                    "WHERE id=? AND state='running' AND lease=? AND expires>?",
+                    (error, serialized, error, job, lease, time.time()),
+                ).rowcount
             )
-            db.execute(
-                "UPDATE jobs SET state=?,result=?,error=?,lease=NULL,expires=NULL WHERE id=?",
-                (state, None if result is None else canonical(result).decode(), error, job),
-            )
-            return True
 
     def cancel(self, job: str) -> bool:
         with self.transaction() as db:
@@ -134,6 +163,12 @@ class Queue:
 
     def status(self, job: str) -> dict:
         with self.transaction() as db:
+            db.execute(
+                "UPDATE jobs SET state=CASE WHEN tries>=max_tries THEN 'failed' ELSE 'pending' END,"
+                "error='worker lease expired',lease=NULL,expires=NULL "
+                "WHERE id=? AND state='running' AND expires<=?",
+                (job, time.time()),
+            )
             row = db.execute(
                 "SELECT state,tries,error,result FROM jobs WHERE id=?", (job,)
             ).fetchone()
@@ -178,7 +213,7 @@ def drain(queue, lane: str = "cpu", timeout: float = 120.0) -> int:
                 check=True,
             )
             result, error = json.loads(child.stdout), None
-        except (subprocess.SubprocessError, ValueError) as exc:
+        except (OSError, subprocess.SubprocessError, ValueError) as exc:
             detail = getattr(exc, "stderr", b"") or b""
             result, error = None, f"{type(exc).__name__}: {detail.decode(errors='replace')[-400:]}"
         queue.finish(ticket["id"], ticket["lease"], result, error)
@@ -187,4 +222,4 @@ def drain(queue, lane: str = "cpu", timeout: float = 120.0) -> int:
 
 
 if __name__ == "__main__":
-    print(json.dumps(execute(json.load(sys.stdin)), ensure_ascii=True))
+    print(json.dumps(execute(json.load(sys.stdin.buffer)), ensure_ascii=True))

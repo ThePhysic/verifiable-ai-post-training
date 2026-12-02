@@ -322,7 +322,7 @@ function graph(parent, series, key) {
   c.setAttribute("role", "img");
   c.setAttribute(
     "aria-label",
-    title + " by optimizer step. Values appear in the table below.",
+    title + " by training iteration. Values appear in the table below.",
   );
   parent.append(c);
   const ctx = c.getContext("2d");
@@ -391,7 +391,7 @@ function training() {
       p.loss.toPrecision(4),
       ...(reward ? [p.reward.toPrecision(4)] : []),
     ]);
-  details.append(node("summary", "Inspect optimizer steps"), table);
+  details.append(node("summary", reward ? "Inspect rollout groups" : "Inspect optimizer steps"), table);
   box.append(details);
 }
 function trace() {

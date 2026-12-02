@@ -33,6 +33,8 @@ curl --fail -H 'Content-Type: application/json' http://127.0.0.1:8080/action \
 
 The released endpoint binds to the loopback interface. It has a single inference slot, a 2,048-token model context limit, 26 candidate actions at most, a 256 KiB request body ceiling, and an operator-configured execution timeout. Deploy multiple processes or hosts only after measuring the resulting resource use. For this research release the measured unit of work is one constrained action. A multi-step task consumes a separate prompt forward pass at each step.
 
+Readiness requires a live worker and its completed model-loading handshake. During a reload, clients can check readiness again before sending observations. The `requests` counter covers calls admitted to the model slot. Its `errors` counter includes over-budget inputs and worker failures. `busy_requests` counts calls rejected while the slot was occupied, and `invalid_observations` counts decoded requests rejected by schema validation. Body decoding and transport failures occur before admission. The collection client expects a nonempty model name and revision on every action response and stops if that identity changes.
+
 ## Reproduce the HTTP benchmark
 
 ```sh

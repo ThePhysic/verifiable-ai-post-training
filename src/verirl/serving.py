@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import multiprocessing as mp
 import threading
 import time
@@ -59,56 +60,68 @@ def _child(conn, variant: str, study: str, device: str):
 
 class Engine:
     def __init__(self, variant: str, study: str, device: str, timeout: float):
-        if timeout <= 0:
+        if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("invalid inference timeout")
         self.variant, self.study, self.device, self.timeout = variant, study, device, timeout
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
         self.process = self.conn = None
         self.version = None
         self.stats = {"requests": 0, "errors": 0, "input_tokens": 0, "cuda_peak_allocated_bytes": None,
-                      "inference_seconds": 0.0}
+                      "inference_seconds": 0.0, "busy_requests": 0, "invalid_observations": 0}
         self.stats_lock = threading.Lock()
 
     def start(self):
-        self.close()
-        ctx = mp.get_context("spawn")
-        self.conn, child = ctx.Pipe()
-        self.process = ctx.Process(target=_child, args=(child, self.variant, self.study, self.device),
-                                   daemon=True)
-        self.process.start()
-        child.close()
-        try:
-            if not self.conn.poll(self.timeout):
-                raise RuntimeError("model startup failed")
-            status, version = self.conn.recv()
-            if status != "ready" or not isinstance(version, str):
-                raise RuntimeError("model startup failed")
-            self.version = version
-        except BaseException:
+        with self.lock:
             self.close()
-            raise
+            ctx = mp.get_context("spawn")
+            self.conn, child = ctx.Pipe()
+            self.process = ctx.Process(target=_child, args=(child, self.variant, self.study, self.device),
+                                       daemon=True)
+            try:
+                try:
+                    self.process.start()
+                finally:
+                    child.close()
+                if not self.conn.poll(self.timeout):
+                    raise TimeoutError("model startup timed out")
+                status, version = self.conn.recv()
+                if status != "ready" or not isinstance(version, str):
+                    raise RuntimeError("model startup failed")
+                self.version = version
+            except BaseException:
+                self.close()
+                raise
 
     def close(self):
-        if self.conn is not None:
-            self.conn.close()
-        if self.process is not None:
-            if self.process.is_alive():
-                self.process.kill()
-            self.process.join()
-            self.process.close()
-        self.conn = self.process = None
-        self.version = None
+        with self.lock:
+            self.version = None
+            if self.conn is not None:
+                self.conn.close()
+            if self.process is not None:
+                if self.process.pid is not None:
+                    if self.process.is_alive():
+                        self.process.kill()
+                    self.process.join()
+                self.process.close()
+            self.conn = self.process = None
 
     def ready(self):
         process = self.process
         try:
-            return process is not None and process.is_alive()
+            return self.version is not None and process is not None and process.is_alive()
         except ValueError:
             return False
 
     def predict(self, obs: dict):
-        validate_observation(obs)
+        try:
+            validate_observation(obs)
+        except ValueError:
+            with self.stats_lock:
+                self.stats["invalid_observations"] += 1
+            raise
         if not self.lock.acquire(blocking=False):
+            with self.stats_lock:
+                self.stats["busy_requests"] += 1
             raise BlockingIOError("model busy")
         start = time.monotonic()
         try:
