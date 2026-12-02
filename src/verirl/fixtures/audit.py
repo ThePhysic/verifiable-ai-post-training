@@ -108,7 +108,7 @@ def execute(spec):
 
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as tmp:
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=path.parent, delete=False) as tmp:
         json.dump(value, tmp, sort_keys=True, indent=2)
         tmp.write("\n")
     os.replace(tmp.name, path)

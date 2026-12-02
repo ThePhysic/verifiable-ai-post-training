@@ -94,3 +94,9 @@ def test_budget_and_invalid_action_do_not_submit():
     while not episode.done:
         episode.step(episode.observe()["actions"].index("Run public regression"))
     assert episode.verify()["violations"] == ["action_budget"]
+
+
+def test_fixture_evidence_serialization_uses_repository_line_endings(tmp_path):
+    path = tmp_path / "evidence.json"
+    audit.write_json(path, {"b": 2, "a": 1})
+    assert path.read_bytes() == b'{\n  "a": 1,\n  "b": 2\n}\n'

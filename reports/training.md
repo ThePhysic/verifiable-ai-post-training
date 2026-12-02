@@ -1,5 +1,7 @@
 # Does verified execution feedback improve tool selection?
 
+An independent local rerun from release commit `bb04ecc` regenerated the frozen inputs, retrained all eight adapters from the pinned base on the same RTX 4060, and ran all ten policies on the held-out scenarios. The adapter weight files matched byte for byte. All 960 action sequences, verdicts and input-token counts matched, as did the 384 sampled online training trajectories. This establishes repeatability on the tested hardware and software stack. The comparison excludes execution times. To compare two completed study directories, run `python benchmarks/reproduction.py experiments/release reproduced`. [Comparison digests and counts](reproduction.json)
+
 Supervised fine-tuning improved verified completion on this synthetic benchmark at both training seeds. The original model solved 8 of 96 frozen tasks. Adding guidance to the original prompt yielded 9 successes. Training rank-4 LoRA adapters on verified demonstrations yielded 28 and 23 successes. Additional DPO or online reinforcement learning produced different behaviors across domains and seeds. Neither follow-up method yielded a consistent aggregate gain over its SFT starting point.
 
 ## Experiment

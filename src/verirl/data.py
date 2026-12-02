@@ -14,7 +14,7 @@ from .core import digest, make_episode, replay, run_episode, scenarios, validate
 def write_json(path: Path, data: object, *, sort_keys: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=path.parent, delete=False
+        "w", encoding="utf-8", newline="\n", dir=path.parent, delete=False
     ) as handle:
         tmp = Path(handle.name)
         try:
