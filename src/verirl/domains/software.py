@@ -1,7 +1,7 @@
 """Review, stage, test and submit source edits to a bounded defensive fixture."""
 
-from functools import lru_cache
 import random
+from functools import cache
 
 from verirl.fixtures.audit import observations
 from verirl.fixtures.catalog import CASES, CONTRACTS, LANGUAGES, SPLITS, edit, oracle
@@ -15,7 +15,7 @@ def group(split, seed):
     return f"source/{family(split, seed)}"
 
 
-@lru_cache(maxsize=None)
+@cache
 def regressions(contract, language, index):
     return tuple(i for i, (actual, required) in enumerate(
         zip(observations(contract, language, index), oracle(contract), strict=True)

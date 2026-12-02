@@ -1,0 +1,1539 @@
+{
+  "domains": [
+    "industrial",
+    "quant",
+    "software",
+    "travel"
+  ],
+  "manifest_sha256": "ad1c5f4b211504e85176470c139db4236db01dbd729cc46e4fc984349cb31872",
+  "paired": {
+    "dpo vs sft": {
+      "delta": 0.010416666666666666,
+      "improved": 11,
+      "paired_bootstrap95": [
+        -0.08333333333333333,
+        0.10416666666666667
+      ],
+      "regressed": 10
+    },
+    "dpo-7602 vs sft-7602": {
+      "delta": -0.041666666666666664,
+      "improved": 7,
+      "paired_bootstrap95": [
+        -0.125,
+        0.041666666666666664
+      ],
+      "regressed": 11
+    },
+    "prompted vs base": {
+      "delta": 0.010416666666666666,
+      "improved": 3,
+      "paired_bootstrap95": [
+        -0.03125,
+        0.052083333333333336
+      ],
+      "regressed": 2
+    },
+    "rlvr vs sft": {
+      "delta": -0.020833333333333332,
+      "improved": 8,
+      "paired_bootstrap95": [
+        -0.10416666666666667,
+        0.0625
+      ],
+      "regressed": 10
+    },
+    "rlvr-7602 vs sft-7602": {
+      "delta": 0.041666666666666664,
+      "improved": 9,
+      "paired_bootstrap95": [
+        -0.03125,
+        0.11458333333333333
+      ],
+      "regressed": 5
+    },
+    "rlvr-binary vs rlvr": {
+      "delta": 0.041666666666666664,
+      "improved": 4,
+      "paired_bootstrap95": [
+        0.010416666666666666,
+        0.08333333333333333
+      ],
+      "regressed": 0
+    },
+    "sft vs prompted": {
+      "delta": 0.19791666666666666,
+      "improved": 22,
+      "paired_bootstrap95": [
+        0.11458333333333333,
+        0.2916666666666667
+      ],
+      "regressed": 3
+    },
+    "sft-7602 vs prompted": {
+      "delta": 0.14583333333333334,
+      "improved": 20,
+      "paired_bootstrap95": [
+        0.052083333333333336,
+        0.23958333333333334
+      ],
+      "regressed": 6
+    },
+    "sft-half vs sft": {
+      "delta": -0.13541666666666666,
+      "improved": 7,
+      "paired_bootstrap95": [
+        -0.23958333333333334,
+        -0.041666666666666664
+      ],
+      "regressed": 20
+    }
+  },
+  "variants": {
+    "base": {
+      "all": {
+        "inference_seconds_per_success": 2.0775891555000356,
+        "mean_actions": 3.6770833333333335,
+        "mean_inference_seconds": 0.17313242962500297,
+        "mean_input_tokens": 458.5729166666667,
+        "mean_reward": 0.3029513888888889,
+        "n": 96,
+        "partial_completion_rate": 0.53125,
+        "rate": 0.08333333333333333,
+        "successes": 8,
+        "tokens_per_success": 5502.875,
+        "unmet_components": {
+          "current_revision_public_test": 11,
+          "evidence_value": 16,
+          "itinerary_inventory": 7,
+          "patch_passes_contract": 13,
+          "primary_record_used": 10,
+          "reproducible_result": 23,
+          "reservation_state": 13,
+          "settlement": 17,
+          "specified_feature": 16,
+          "supported_finding": 19,
+          "verified_source": 18,
+          "walk_forward_net": 15,
+          "workflow_state": 20
+        },
+        "violation_rate": 0.7083333333333334,
+        "violations": {
+          "contract_regression": 13,
+          "fees_omitted": 5,
+          "incorrect_disposition": 20,
+          "inventory_mismatch": 7,
+          "missing_passing_test_on_revision": 11,
+          "missing_primary_evidence": 10,
+          "resolution_policy": 13,
+          "settlement_error": 17,
+          "temporal_leakage": 10
+        },
+        "wilson95": [
+          0.04283011146065737,
+          0.1559006781100226
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 4.46914191600024,
+        "mean_actions": 4.375,
+        "mean_inference_seconds": 0.18621424650000998,
+        "mean_input_tokens": 489.1666666666667,
+        "mean_reward": 0.3263888888888889,
+        "n": 24,
+        "partial_completion_rate": 0.6666666666666666,
+        "rate": 0.041666666666666664,
+        "successes": 1,
+        "tokens_per_success": 11740.0,
+        "unmet_components": {
+          "evidence_value": 16,
+          "primary_record_used": 10,
+          "workflow_state": 20
+        },
+        "violation_rate": 0.875,
+        "violations": {
+          "incorrect_disposition": 20,
+          "missing_primary_evidence": 10
+        },
+        "wilson95": [
+          0.007393265354805112,
+          0.20242226248842232
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": null,
+        "mean_actions": 5.041666666666667,
+        "mean_inference_seconds": 0.28007914720832616,
+        "mean_input_tokens": 576.3333333333334,
+        "mean_reward": 0.23958333333333334,
+        "n": 24,
+        "partial_completion_rate": 0.75,
+        "rate": 0.0,
+        "successes": 0,
+        "tokens_per_success": null,
+        "unmet_components": {
+          "reproducible_result": 23,
+          "specified_feature": 16,
+          "supported_finding": 19,
+          "walk_forward_net": 15
+        },
+        "violation_rate": 0.5,
+        "violations": {
+          "fees_omitted": 5,
+          "temporal_leakage": 10
+        },
+        "wilson95": [
+          0.0,
+          0.13798057582897535
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 0.6582055866667057,
+        "mean_actions": 3.7916666666666665,
+        "mean_inference_seconds": 0.16455139666667642,
+        "mean_input_tokens": 598.0833333333334,
+        "mean_reward": 0.25,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.25,
+        "successes": 6,
+        "tokens_per_success": 2392.3333333333335,
+        "unmet_components": {
+          "current_revision_public_test": 11,
+          "patch_passes_contract": 13
+        },
+        "violation_rate": 0.75,
+        "violations": {
+          "contract_regression": 13,
+          "missing_passing_test_on_revision": 11
+        },
+        "wilson95": [
+          0.1199920347934233,
+          0.4489982531210644
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 1.4804382749999832,
+        "mean_actions": 1.5,
+        "mean_inference_seconds": 0.061684928124999296,
+        "mean_input_tokens": 170.70833333333334,
+        "mean_reward": 0.3958333333333333,
+        "n": 24,
+        "partial_completion_rate": 0.7083333333333334,
+        "rate": 0.041666666666666664,
+        "successes": 1,
+        "tokens_per_success": 4097.0,
+        "unmet_components": {
+          "itinerary_inventory": 7,
+          "reservation_state": 13,
+          "settlement": 17,
+          "verified_source": 18
+        },
+        "violation_rate": 0.7083333333333334,
+        "violations": {
+          "inventory_mismatch": 7,
+          "resolution_policy": 13,
+          "settlement_error": 17
+        },
+        "wilson95": [
+          0.007393265354805112,
+          0.20242226248842232
+        ]
+      }
+    },
+    "dpo": {
+      "all": {
+        "inference_seconds_per_success": 0.7586104393448342,
+        "mean_actions": 3.8020833333333335,
+        "mean_inference_seconds": 0.229163570218752,
+        "mean_input_tokens": 595.8229166666666,
+        "mean_reward": 0.5434027777777778,
+        "n": 96,
+        "partial_completion_rate": 0.5208333333333334,
+        "rate": 0.3020833333333333,
+        "successes": 29,
+        "tokens_per_success": 1972.3793103448277,
+        "unmet_components": {
+          "current_revision_public_test": 6,
+          "evidence_value": 8,
+          "itinerary_inventory": 9,
+          "patch_passes_contract": 7,
+          "reproducible_result": 11,
+          "reservation_state": 7,
+          "settlement": 14,
+          "specified_feature": 11,
+          "submitted": 10,
+          "supported_finding": 8,
+          "workflow_state": 16
+        },
+        "violation_rate": 0.5208333333333334,
+        "violations": {
+          "action_budget": 10,
+          "contract_regression": 3,
+          "incorrect_disposition": 16,
+          "inventory_mismatch": 9,
+          "missing_passing_test_on_revision": 6,
+          "resolution_policy": 7,
+          "settlement_error": 14
+        },
+        "wilson95": [
+          0.2193102457465474,
+          0.40008687929952563
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 0.8850213464000035,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.1843794471666674,
+        "mean_input_tokens": 420.6666666666667,
+        "mean_reward": 0.5902777777777778,
+        "n": 24,
+        "partial_completion_rate": 0.7916666666666666,
+        "rate": 0.20833333333333334,
+        "successes": 5,
+        "tokens_per_success": 2019.2,
+        "unmet_components": {
+          "evidence_value": 8,
+          "workflow_state": 16
+        },
+        "violation_rate": 0.6666666666666666,
+        "violations": {
+          "incorrect_disposition": 16
+        },
+        "wilson95": [
+          0.0924468910478809,
+          0.40470844485235474
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": 0.4619278337000992,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.19246993070837468,
+        "mean_input_tokens": 438.5833333333333,
+        "mean_reward": 0.6875,
+        "n": 24,
+        "partial_completion_rate": 0.5833333333333334,
+        "rate": 0.4166666666666667,
+        "successes": 10,
+        "tokens_per_success": 1052.6,
+        "unmet_components": {
+          "reproducible_result": 11,
+          "specified_feature": 11,
+          "supported_finding": 8
+        },
+        "violation_rate": 0.0,
+        "violations": {},
+        "wilson95": [
+          0.24467347246538232,
+          0.6116566235061137
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 1.2410549024284592,
+        "mean_actions": 6.125,
+        "mean_inference_seconds": 0.3619743465416339,
+        "mean_input_tokens": 1076.75,
+        "mean_reward": 0.2916666666666667,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.2916666666666667,
+        "successes": 7,
+        "tokens_per_success": 3691.714285714286,
+        "unmet_components": {
+          "current_revision_public_test": 6,
+          "patch_passes_contract": 7,
+          "submitted": 10
+        },
+        "violation_rate": 0.7083333333333334,
+        "violations": {
+          "action_budget": 10,
+          "contract_regression": 3,
+          "missing_passing_test_on_revision": 6
+        },
+        "wilson95": [
+          0.14914460334164278,
+          0.49168063658709704
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 0.6097047649999955,
+        "mean_actions": 3.0833333333333335,
+        "mean_inference_seconds": 0.177830556458332,
+        "mean_input_tokens": 447.2916666666667,
+        "mean_reward": 0.6041666666666666,
+        "n": 24,
+        "partial_completion_rate": 0.7083333333333334,
+        "rate": 0.2916666666666667,
+        "successes": 7,
+        "tokens_per_success": 1533.5714285714287,
+        "unmet_components": {
+          "itinerary_inventory": 9,
+          "reservation_state": 7,
+          "settlement": 14
+        },
+        "violation_rate": 0.7083333333333334,
+        "violations": {
+          "inventory_mismatch": 9,
+          "resolution_policy": 7,
+          "settlement_error": 14
+        },
+        "wilson95": [
+          0.14914460334164278,
+          0.49168063658709704
+        ]
+      }
+    },
+    "dpo-7602": {
+      "all": {
+        "inference_seconds_per_success": 1.188288481631712,
+        "mean_actions": 4.145833333333333,
+        "mean_inference_seconds": 0.235182095322943,
+        "mean_input_tokens": 655.8958333333334,
+        "mean_reward": 0.46875,
+        "n": 96,
+        "partial_completion_rate": 0.5520833333333334,
+        "rate": 0.19791666666666666,
+        "successes": 19,
+        "tokens_per_success": 3314.0,
+        "unmet_components": {
+          "current_revision_public_test": 2,
+          "evidence_value": 12,
+          "itinerary_inventory": 9,
+          "patch_passes_contract": 6,
+          "reproducible_result": 10,
+          "reservation_state": 7,
+          "settlement": 13,
+          "specified_feature": 10,
+          "submitted": 22,
+          "supported_finding": 8,
+          "workflow_state": 16
+        },
+        "violation_rate": 0.5833333333333334,
+        "violations": {
+          "action_budget": 22,
+          "incorrect_disposition": 16,
+          "inventory_mismatch": 9,
+          "missing_passing_test_on_revision": 2,
+          "resolution_policy": 7,
+          "settlement_error": 13
+        },
+        "wilson95": [
+          0.1305263160188847,
+          0.2885535064198583
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 1.8500022530002411,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.15416685441668676,
+        "mean_input_tokens": 420.6666666666667,
+        "mean_reward": 0.5416666666666666,
+        "n": 24,
+        "partial_completion_rate": 0.9166666666666666,
+        "rate": 0.08333333333333333,
+        "successes": 2,
+        "tokens_per_success": 5048.0,
+        "unmet_components": {
+          "evidence_value": 12,
+          "workflow_state": 16
+        },
+        "violation_rate": 0.6666666666666666,
+        "violations": {
+          "incorrect_disposition": 16
+        },
+        "wilson95": [
+          0.02315832784297353,
+          0.2584921520145059
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": 0.5000902603333593,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.18753384762500977,
+        "mean_input_tokens": 438.7083333333333,
+        "mean_reward": 0.7083333333333334,
+        "n": 24,
+        "partial_completion_rate": 0.625,
+        "rate": 0.375,
+        "successes": 9,
+        "tokens_per_success": 1169.888888888889,
+        "unmet_components": {
+          "reproducible_result": 10,
+          "specified_feature": 10,
+          "supported_finding": 8
+        },
+        "violation_rate": 0.0,
+        "violations": {},
+        "wilson95": [
+          0.21159133433631458,
+          0.5729038096209293
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": null,
+        "mean_actions": 7.5,
+        "mean_inference_seconds": 0.4087067914167335,
+        "mean_input_tokens": 1316.9166666666667,
+        "mean_reward": 0.0,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.0,
+        "successes": 0,
+        "tokens_per_success": null,
+        "unmet_components": {
+          "current_revision_public_test": 2,
+          "patch_passes_contract": 6,
+          "submitted": 22
+        },
+        "violation_rate": 1.0,
+        "violations": {
+          "action_budget": 22,
+          "missing_passing_test_on_revision": 2
+        },
+        "wilson95": [
+          0.0,
+          0.13798057582897535
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 0.5709626635000262,
+        "mean_actions": 3.0833333333333335,
+        "mean_inference_seconds": 0.19032088783334208,
+        "mean_input_tokens": 447.2916666666667,
+        "mean_reward": 0.625,
+        "n": 24,
+        "partial_completion_rate": 0.6666666666666666,
+        "rate": 0.3333333333333333,
+        "successes": 8,
+        "tokens_per_success": 1341.875,
+        "unmet_components": {
+          "itinerary_inventory": 9,
+          "reservation_state": 7,
+          "settlement": 13
+        },
+        "violation_rate": 0.6666666666666666,
+        "violations": {
+          "inventory_mismatch": 9,
+          "resolution_policy": 7,
+          "settlement_error": 13
+        },
+        "wilson95": [
+          0.17971978688379642,
+          0.5329404050591954
+        ]
+      }
+    },
+    "prompted": {
+      "all": {
+        "inference_seconds_per_success": 1.8095175222222097,
+        "mean_actions": 3.5729166666666665,
+        "mean_inference_seconds": 0.16964226770833216,
+        "mean_input_tokens": 534.5,
+        "mean_reward": 0.3116319444444444,
+        "n": 96,
+        "partial_completion_rate": 0.5,
+        "rate": 0.09375,
+        "successes": 9,
+        "tokens_per_success": 5701.333333333333,
+        "unmet_components": {
+          "current_revision_public_test": 12,
+          "evidence_value": 14,
+          "itinerary_inventory": 7,
+          "patch_passes_contract": 13,
+          "primary_record_used": 10,
+          "reproducible_result": 20,
+          "reservation_state": 13,
+          "settlement": 17,
+          "specified_feature": 18,
+          "supported_finding": 21,
+          "verified_source": 18,
+          "walk_forward_net": 14,
+          "workflow_state": 17
+        },
+        "violation_rate": 0.7291666666666666,
+        "violations": {
+          "contract_regression": 13,
+          "fees_omitted": 8,
+          "incorrect_disposition": 16,
+          "inventory_mismatch": 7,
+          "missing_passing_test_on_revision": 12,
+          "missing_primary_evidence": 10,
+          "resolution_policy": 13,
+          "settlement_error": 17,
+          "temporal_leakage": 11
+        },
+        "wilson95": [
+          0.050107540469390296,
+          0.16865497936202267
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 1.4152667003334802,
+        "mean_actions": 4.125,
+        "mean_inference_seconds": 0.17690833754168503,
+        "mean_input_tokens": 567.9583333333334,
+        "mean_reward": 0.4027777777777778,
+        "n": 24,
+        "partial_completion_rate": 0.6666666666666666,
+        "rate": 0.125,
+        "successes": 3,
+        "tokens_per_success": 4543.666666666667,
+        "unmet_components": {
+          "evidence_value": 14,
+          "primary_record_used": 10,
+          "workflow_state": 17
+        },
+        "violation_rate": 0.7916666666666666,
+        "violations": {
+          "incorrect_disposition": 16,
+          "missing_primary_evidence": 10
+        },
+        "wilson95": [
+          0.04344255039315584,
+          0.3100428814785757
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": null,
+        "mean_actions": 4.791666666666667,
+        "mean_inference_seconds": 0.2361646644583099,
+        "mean_input_tokens": 675.0416666666666,
+        "mean_reward": 0.23958333333333334,
+        "n": 24,
+        "partial_completion_rate": 0.625,
+        "rate": 0.0,
+        "successes": 0,
+        "tokens_per_success": null,
+        "unmet_components": {
+          "reproducible_result": 20,
+          "specified_feature": 18,
+          "supported_finding": 21,
+          "walk_forward_net": 14
+        },
+        "violation_rate": 0.625,
+        "violations": {
+          "fees_omitted": 8,
+          "temporal_leakage": 11
+        },
+        "wilson95": [
+          0.0,
+          0.13798057582897535
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 0.7258062197999834,
+        "mean_actions": 3.375,
+        "mean_inference_seconds": 0.15120962912499655,
+        "mean_input_tokens": 618.9583333333334,
+        "mean_reward": 0.20833333333333334,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.20833333333333334,
+        "successes": 5,
+        "tokens_per_success": 2971.0,
+        "unmet_components": {
+          "current_revision_public_test": 12,
+          "patch_passes_contract": 13
+        },
+        "violation_rate": 0.7916666666666666,
+        "violations": {
+          "contract_regression": 13,
+          "missing_passing_test_on_revision": 12
+        },
+        "wilson95": [
+          0.0924468910478809,
+          0.40470844485235474
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 2.7428745530000924,
+        "mean_actions": 2,
+        "mean_inference_seconds": 0.11428643970833718,
+        "mean_input_tokens": 276.0416666666667,
+        "mean_reward": 0.3958333333333333,
+        "n": 24,
+        "partial_completion_rate": 0.7083333333333334,
+        "rate": 0.041666666666666664,
+        "successes": 1,
+        "tokens_per_success": 6625.0,
+        "unmet_components": {
+          "itinerary_inventory": 7,
+          "reservation_state": 13,
+          "settlement": 17,
+          "verified_source": 18
+        },
+        "violation_rate": 0.7083333333333334,
+        "violations": {
+          "inventory_mismatch": 7,
+          "resolution_policy": 13,
+          "settlement_error": 17
+        },
+        "wilson95": [
+          0.007393265354805112,
+          0.20242226248842232
+        ]
+      }
+    },
+    "rlvr": {
+      "all": {
+        "inference_seconds_per_success": 0.7142216159615487,
+        "mean_actions": 3.3229166666666665,
+        "mean_inference_seconds": 0.1934350209895861,
+        "mean_input_tokens": 520.9895833333334,
+        "mean_reward": 0.5416666666666666,
+        "n": 96,
+        "partial_completion_rate": 0.5416666666666666,
+        "rate": 0.2708333333333333,
+        "successes": 26,
+        "tokens_per_success": 1923.6538461538462,
+        "unmet_components": {
+          "current_revision_public_test": 9,
+          "evidence_value": 10,
+          "itinerary_inventory": 9,
+          "patch_passes_contract": 4,
+          "reproducible_result": 9,
+          "reservation_state": 5,
+          "settlement": 15,
+          "specified_feature": 9,
+          "submitted": 7,
+          "supported_finding": 12,
+          "workflow_state": 13
+        },
+        "violation_rate": 0.4895833333333333,
+        "violations": {
+          "action_budget": 7,
+          "contract_regression": 3,
+          "incorrect_disposition": 13,
+          "inventory_mismatch": 9,
+          "missing_passing_test_on_revision": 9,
+          "resolution_policy": 5,
+          "settlement_error": 15
+        },
+        "wilson95": [
+          0.192036585940851,
+          0.367265348323023
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 1.468494979666578,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.18356187245832226,
+        "mean_input_tokens": 420.6666666666667,
+        "mean_reward": 0.6041666666666666,
+        "n": 24,
+        "partial_completion_rate": 0.875,
+        "rate": 0.125,
+        "successes": 3,
+        "tokens_per_success": 3365.3333333333335,
+        "unmet_components": {
+          "evidence_value": 10,
+          "workflow_state": 13
+        },
+        "violation_rate": 0.5416666666666666,
+        "violations": {
+          "incorrect_disposition": 13
+        },
+        "wilson95": [
+          0.04344255039315584,
+          0.3100428814785757
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": 0.4849732734444261,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.18186497754165978,
+        "mean_input_tokens": 438.625,
+        "mean_reward": 0.6875,
+        "n": 24,
+        "partial_completion_rate": 0.625,
+        "rate": 0.375,
+        "successes": 9,
+        "tokens_per_success": 1169.6666666666667,
+        "unmet_components": {
+          "reproducible_result": 9,
+          "specified_feature": 9,
+          "supported_finding": 12
+        },
+        "violation_rate": 0.0,
+        "violations": {},
+        "wilson95": [
+          0.21159133433631458,
+          0.5729038096209293
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 1.048097326666645,
+        "mean_actions": 4.708333333333333,
+        "mean_inference_seconds": 0.2620243316666612,
+        "mean_input_tokens": 840.375,
+        "mean_reward": 0.25,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.25,
+        "successes": 6,
+        "tokens_per_success": 3361.5,
+        "unmet_components": {
+          "current_revision_public_test": 9,
+          "patch_passes_contract": 4,
+          "submitted": 7
+        },
+        "violation_rate": 0.75,
+        "violations": {
+          "action_budget": 7,
+          "contract_regression": 3,
+          "missing_passing_test_on_revision": 9
+        },
+        "wilson95": [
+          0.1199920347934233,
+          0.4489982531210644
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 0.4388667068751033,
+        "mean_actions": 2.5833333333333335,
+        "mean_inference_seconds": 0.1462889022917011,
+        "mean_input_tokens": 384.2916666666667,
+        "mean_reward": 0.625,
+        "n": 24,
+        "partial_completion_rate": 0.6666666666666666,
+        "rate": 0.3333333333333333,
+        "successes": 8,
+        "tokens_per_success": 1152.875,
+        "unmet_components": {
+          "itinerary_inventory": 9,
+          "reservation_state": 5,
+          "settlement": 15
+        },
+        "violation_rate": 0.6666666666666666,
+        "violations": {
+          "inventory_mismatch": 9,
+          "resolution_policy": 5,
+          "settlement_error": 15
+        },
+        "wilson95": [
+          0.17971978688379642,
+          0.5329404050591954
+        ]
+      }
+    },
+    "rlvr-7602": {
+      "all": {
+        "inference_seconds_per_success": 0.7163734124444756,
+        "mean_actions": 3.5208333333333335,
+        "mean_inference_seconds": 0.20148002225000874,
+        "mean_input_tokens": 550.4791666666666,
+        "mean_reward": 0.5494791666666666,
+        "n": 96,
+        "partial_completion_rate": 0.5104166666666666,
+        "rate": 0.28125,
+        "successes": 27,
+        "tokens_per_success": 1957.2592592592594,
+        "unmet_components": {
+          "current_revision_public_test": 9,
+          "evidence_value": 11,
+          "itinerary_inventory": 8,
+          "patch_passes_contract": 6,
+          "reproducible_result": 7,
+          "reservation_state": 5,
+          "settlement": 13,
+          "specified_feature": 7,
+          "submitted": 11,
+          "supported_finding": 10,
+          "workflow_state": 11
+        },
+        "violation_rate": 0.4791666666666667,
+        "violations": {
+          "action_budget": 11,
+          "contract_regression": 2,
+          "incorrect_disposition": 11,
+          "inventory_mismatch": 8,
+          "missing_passing_test_on_revision": 9,
+          "resolution_policy": 5,
+          "settlement_error": 13
+        },
+        "wilson95": [
+          0.2010728263750154,
+          0.3782608381495917
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 1.3951459173332144,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.1743932396666518,
+        "mean_input_tokens": 420.6666666666667,
+        "mean_reward": 0.625,
+        "n": 24,
+        "partial_completion_rate": 0.875,
+        "rate": 0.125,
+        "successes": 3,
+        "tokens_per_success": 3365.3333333333335,
+        "unmet_components": {
+          "evidence_value": 11,
+          "workflow_state": 11
+        },
+        "violation_rate": 0.4583333333333333,
+        "violations": {
+          "incorrect_disposition": 11
+        },
+        "wilson95": [
+          0.04344255039315584,
+          0.3100428814785757
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": 0.4100706129090771,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.18794903091666035,
+        "mean_input_tokens": 438.5416666666667,
+        "mean_reward": 0.75,
+        "n": 24,
+        "partial_completion_rate": 0.5416666666666666,
+        "rate": 0.4583333333333333,
+        "successes": 11,
+        "tokens_per_success": 956.8181818181819,
+        "unmet_components": {
+          "reproducible_result": 7,
+          "specified_feature": 7,
+          "supported_finding": 10
+        },
+        "violation_rate": 0.0,
+        "violations": {},
+        "wilson95": [
+          0.27891058351681425,
+          0.6492544644689338
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 1.6967113085001984,
+        "mean_actions": 5.25,
+        "mean_inference_seconds": 0.2827852180833664,
+        "mean_input_tokens": 928.6666666666666,
+        "mean_reward": 0.16666666666666666,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.16666666666666666,
+        "successes": 4,
+        "tokens_per_success": 5572.0,
+        "unmet_components": {
+          "current_revision_public_test": 9,
+          "patch_passes_contract": 6,
+          "submitted": 11
+        },
+        "violation_rate": 0.8333333333333334,
+        "violations": {
+          "action_budget": 11,
+          "contract_regression": 2,
+          "missing_passing_test_on_revision": 9
+        },
+        "wilson95": [
+          0.06678568000728924,
+          0.3585347038786943
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 0.42878026755561727,
+        "mean_actions": 2.8333333333333335,
+        "mean_inference_seconds": 0.1607926003333565,
+        "mean_input_tokens": 414.0416666666667,
+        "mean_reward": 0.65625,
+        "n": 24,
+        "partial_completion_rate": 0.625,
+        "rate": 0.375,
+        "successes": 9,
+        "tokens_per_success": 1104.111111111111,
+        "unmet_components": {
+          "itinerary_inventory": 8,
+          "reservation_state": 5,
+          "settlement": 13
+        },
+        "violation_rate": 0.625,
+        "violations": {
+          "inventory_mismatch": 8,
+          "resolution_policy": 5,
+          "settlement_error": 13
+        },
+        "wilson95": [
+          0.21159133433631458,
+          0.5729038096209293
+        ]
+      }
+    },
+    "rlvr-binary": {
+      "all": {
+        "inference_seconds_per_success": 0.6279660023666073,
+        "mean_actions": 3.4791666666666665,
+        "mean_inference_seconds": 0.19623937573956476,
+        "mean_input_tokens": 548.0,
+        "mean_reward": 0.578125,
+        "n": 96,
+        "partial_completion_rate": 0.53125,
+        "rate": 0.3125,
+        "successes": 30,
+        "tokens_per_success": 1753.6,
+        "unmet_components": {
+          "current_revision_public_test": 6,
+          "evidence_value": 10,
+          "itinerary_inventory": 9,
+          "patch_passes_contract": 4,
+          "reproducible_result": 9,
+          "reservation_state": 5,
+          "settlement": 15,
+          "specified_feature": 9,
+          "submitted": 8,
+          "supported_finding": 10,
+          "workflow_state": 13
+        },
+        "violation_rate": 0.4583333333333333,
+        "violations": {
+          "action_budget": 8,
+          "contract_regression": 2,
+          "incorrect_disposition": 13,
+          "inventory_mismatch": 9,
+          "missing_passing_test_on_revision": 6,
+          "resolution_policy": 5,
+          "settlement_error": 15
+        },
+        "wilson95": [
+          0.22850817977225668,
+          0.41092067553454936
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 1.3324415026665595,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.16655518783331993,
+        "mean_input_tokens": 420.6666666666667,
+        "mean_reward": 0.6041666666666666,
+        "n": 24,
+        "partial_completion_rate": 0.875,
+        "rate": 0.125,
+        "successes": 3,
+        "tokens_per_success": 3365.3333333333335,
+        "unmet_components": {
+          "evidence_value": 10,
+          "workflow_state": 13
+        },
+        "violation_rate": 0.5416666666666666,
+        "violations": {
+          "incorrect_disposition": 13
+        },
+        "wilson95": [
+          0.04344255039315584,
+          0.3100428814785757
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": 0.42683774489994447,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.17784906037497686,
+        "mean_input_tokens": 438.4583333333333,
+        "mean_reward": 0.7083333333333334,
+        "n": 24,
+        "partial_completion_rate": 0.5833333333333334,
+        "rate": 0.4166666666666667,
+        "successes": 10,
+        "tokens_per_success": 1052.3,
+        "unmet_components": {
+          "reproducible_result": 9,
+          "specified_feature": 9,
+          "supported_finding": 10
+        },
+        "violation_rate": 0.0,
+        "violations": {},
+        "wilson95": [
+          0.24467347246538232,
+          0.6116566235061137
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 0.7470471675554917,
+        "mean_actions": 5.333333333333333,
+        "mean_inference_seconds": 0.28014268783330937,
+        "mean_input_tokens": 948.5833333333334,
+        "mean_reward": 0.375,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.375,
+        "successes": 9,
+        "tokens_per_success": 2529.5555555555557,
+        "unmet_components": {
+          "current_revision_public_test": 6,
+          "patch_passes_contract": 4,
+          "submitted": 8
+        },
+        "violation_rate": 0.625,
+        "violations": {
+          "action_budget": 8,
+          "contract_regression": 2,
+          "missing_passing_test_on_revision": 6
+        },
+        "wilson95": [
+          0.21159133433631458,
+          0.5729038096209293
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 0.4812317007499587,
+        "mean_actions": 2.5833333333333335,
+        "mean_inference_seconds": 0.1604105669166529,
+        "mean_input_tokens": 384.2916666666667,
+        "mean_reward": 0.625,
+        "n": 24,
+        "partial_completion_rate": 0.6666666666666666,
+        "rate": 0.3333333333333333,
+        "successes": 8,
+        "tokens_per_success": 1152.875,
+        "unmet_components": {
+          "itinerary_inventory": 9,
+          "reservation_state": 5,
+          "settlement": 15
+        },
+        "violation_rate": 0.6666666666666666,
+        "violations": {
+          "inventory_mismatch": 9,
+          "resolution_policy": 5,
+          "settlement_error": 15
+        },
+        "wilson95": [
+          0.17971978688379642,
+          0.5329404050591954
+        ]
+      }
+    },
+    "sft": {
+      "all": {
+        "inference_seconds_per_success": 0.6444637421071532,
+        "mean_actions": 3.21875,
+        "mean_inference_seconds": 0.18796859144791966,
+        "mean_input_tokens": 506.0625,
+        "mean_reward": 0.5711805555555556,
+        "n": 96,
+        "partial_completion_rate": 0.5520833333333334,
+        "rate": 0.2916666666666667,
+        "successes": 28,
+        "tokens_per_success": 1735.0714285714287,
+        "unmet_components": {
+          "current_revision_public_test": 9,
+          "evidence_value": 11,
+          "itinerary_inventory": 9,
+          "patch_passes_contract": 5,
+          "reproducible_result": 10,
+          "reservation_state": 4,
+          "settlement": 16,
+          "specified_feature": 10,
+          "submitted": 3,
+          "supported_finding": 12,
+          "workflow_state": 12
+        },
+        "violation_rate": 0.4479166666666667,
+        "violations": {
+          "action_budget": 3,
+          "contract_regression": 4,
+          "incorrect_disposition": 12,
+          "inventory_mismatch": 9,
+          "missing_passing_test_on_revision": 9,
+          "resolution_policy": 4,
+          "settlement_error": 16
+        },
+        "wilson95": [
+          0.21016461419964405,
+          0.38920078058569607
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 1.022624451999917,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.17043740866665283,
+        "mean_input_tokens": 420.6666666666667,
+        "mean_reward": 0.6180555555555556,
+        "n": 24,
+        "partial_completion_rate": 0.8333333333333334,
+        "rate": 0.16666666666666666,
+        "successes": 4,
+        "tokens_per_success": 2524.0,
+        "unmet_components": {
+          "evidence_value": 11,
+          "workflow_state": 12
+        },
+        "violation_rate": 0.5,
+        "violations": {
+          "incorrect_disposition": 12
+        },
+        "wilson95": [
+          0.06678568000728924,
+          0.3585347038786943
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": 0.6520323821429364,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.19017611145835644,
+        "mean_input_tokens": 438.5416666666667,
+        "mean_reward": 0.6666666666666666,
+        "n": 24,
+        "partial_completion_rate": 0.7083333333333334,
+        "rate": 0.2916666666666667,
+        "successes": 7,
+        "tokens_per_success": 1503.5714285714287,
+        "unmet_components": {
+          "reproducible_result": 10,
+          "specified_feature": 10,
+          "supported_finding": 12
+        },
+        "violation_rate": 0.0,
+        "violations": {},
+        "wilson95": [
+          0.14914460334164278,
+          0.49168063658709704
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 0.680060879222247,
+        "mean_actions": 4.541666666666667,
+        "mean_inference_seconds": 0.2550228297083426,
+        "mean_input_tokens": 814.0,
+        "mean_reward": 0.375,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.375,
+        "successes": 9,
+        "tokens_per_success": 2170.6666666666665,
+        "unmet_components": {
+          "current_revision_public_test": 9,
+          "patch_passes_contract": 5,
+          "submitted": 3
+        },
+        "violation_rate": 0.625,
+        "violations": {
+          "action_budget": 3,
+          "contract_regression": 4,
+          "missing_passing_test_on_revision": 9
+        },
+        "wilson95": [
+          0.21159133433631458,
+          0.5729038096209293
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 0.4087140478749802,
+        "mean_actions": 2.3333333333333335,
+        "mean_inference_seconds": 0.13623801595832674,
+        "mean_input_tokens": 351.0416666666667,
+        "mean_reward": 0.625,
+        "n": 24,
+        "partial_completion_rate": 0.6666666666666666,
+        "rate": 0.3333333333333333,
+        "successes": 8,
+        "tokens_per_success": 1053.125,
+        "unmet_components": {
+          "itinerary_inventory": 9,
+          "reservation_state": 4,
+          "settlement": 16
+        },
+        "violation_rate": 0.6666666666666666,
+        "violations": {
+          "inventory_mismatch": 9,
+          "resolution_policy": 4,
+          "settlement_error": 16
+        },
+        "wilson95": [
+          0.17971978688379642,
+          0.5329404050591954
+        ]
+      }
+    },
+    "sft-7602": {
+      "all": {
+        "inference_seconds_per_success": 0.8528759849130181,
+        "mean_actions": 3.59375,
+        "mean_inference_seconds": 0.2043348713854106,
+        "mean_input_tokens": 559.21875,
+        "mean_reward": 0.53125,
+        "n": 96,
+        "partial_completion_rate": 0.5416666666666666,
+        "rate": 0.23958333333333334,
+        "successes": 23,
+        "tokens_per_success": 2334.1304347826085,
+        "unmet_components": {
+          "current_revision_public_test": 10,
+          "evidence_value": 11,
+          "itinerary_inventory": 8,
+          "patch_passes_contract": 6,
+          "reproducible_result": 9,
+          "reservation_state": 6,
+          "settlement": 10,
+          "specified_feature": 9,
+          "submitted": 10,
+          "supported_finding": 13,
+          "workflow_state": 11
+        },
+        "violation_rate": 0.46875,
+        "violations": {
+          "action_budget": 10,
+          "contract_regression": 3,
+          "incorrect_disposition": 11,
+          "inventory_mismatch": 8,
+          "missing_passing_test_on_revision": 10,
+          "resolution_policy": 6,
+          "settlement_error": 10
+        },
+        "wilson95": [
+          0.1652810553652917,
+          0.3339256881163833
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 1.3779023803332773,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.17223779754165966,
+        "mean_input_tokens": 420.6666666666667,
+        "mean_reward": 0.625,
+        "n": 24,
+        "partial_completion_rate": 0.875,
+        "rate": 0.125,
+        "successes": 3,
+        "tokens_per_success": 3365.3333333333335,
+        "unmet_components": {
+          "evidence_value": 11,
+          "workflow_state": 11
+        },
+        "violation_rate": 0.4583333333333333,
+        "violations": {
+          "incorrect_disposition": 11
+        },
+        "wilson95": [
+          0.04344255039315584,
+          0.3100428814785757
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": 0.6922752908332844,
+        "mean_actions": 3,
+        "mean_inference_seconds": 0.1730688227083211,
+        "mean_input_tokens": 438.5833333333333,
+        "mean_reward": 0.6770833333333334,
+        "n": 24,
+        "partial_completion_rate": 0.75,
+        "rate": 0.25,
+        "successes": 6,
+        "tokens_per_success": 1754.3333333333333,
+        "unmet_components": {
+          "reproducible_result": 9,
+          "specified_feature": 9,
+          "supported_finding": 13
+        },
+        "violation_rate": 0.0,
+        "violations": {},
+        "wilson95": [
+          0.1199920347934233,
+          0.4489982531210644
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 2.2531741829999796,
+        "mean_actions": 5.041666666666667,
+        "mean_inference_seconds": 0.28164677287499745,
+        "mean_input_tokens": 893.2916666666666,
+        "mean_reward": 0.125,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.125,
+        "successes": 3,
+        "tokens_per_success": 7146.333333333333,
+        "unmet_components": {
+          "current_revision_public_test": 10,
+          "patch_passes_contract": 6,
+          "submitted": 10
+        },
+        "violation_rate": 0.875,
+        "violations": {
+          "action_budget": 10,
+          "contract_regression": 3,
+          "missing_passing_test_on_revision": 10
+        },
+        "wilson95": [
+          0.04344255039315584,
+          0.3100428814785757
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 0.41538783799999446,
+        "mean_actions": 3.3333333333333335,
+        "mean_inference_seconds": 0.19038609241666413,
+        "mean_input_tokens": 484.3333333333333,
+        "mean_reward": 0.6979166666666666,
+        "n": 24,
+        "partial_completion_rate": 0.5416666666666666,
+        "rate": 0.4583333333333333,
+        "successes": 11,
+        "tokens_per_success": 1056.7272727272727,
+        "unmet_components": {
+          "itinerary_inventory": 8,
+          "reservation_state": 6,
+          "settlement": 10
+        },
+        "violation_rate": 0.5416666666666666,
+        "violations": {
+          "inventory_mismatch": 8,
+          "resolution_policy": 6,
+          "settlement_error": 10
+        },
+        "wilson95": [
+          0.27891058351681425,
+          0.6492544644689338
+        ]
+      }
+    },
+    "sft-half": {
+      "all": {
+        "inference_seconds_per_success": 1.3335936416666678,
+        "mean_actions": 3.625,
+        "mean_inference_seconds": 0.20837400651041685,
+        "mean_input_tokens": 547.8229166666666,
+        "mean_reward": 0.4123263888888889,
+        "n": 96,
+        "partial_completion_rate": 0.5104166666666666,
+        "rate": 0.15625,
+        "successes": 15,
+        "tokens_per_success": 3506.0666666666666,
+        "unmet_components": {
+          "current_revision_public_test": 9,
+          "evidence_value": 14,
+          "itinerary_inventory": 7,
+          "patch_passes_contract": 12,
+          "primary_record_used": 4,
+          "reproducible_result": 16,
+          "reservation_state": 10,
+          "settlement": 11,
+          "specified_feature": 16,
+          "supported_finding": 18,
+          "verified_source": 12,
+          "walk_forward_net": 7,
+          "workflow_state": 19
+        },
+        "violation_rate": 0.6458333333333334,
+        "violations": {
+          "contract_regression": 12,
+          "fees_omitted": 3,
+          "incorrect_disposition": 19,
+          "inventory_mismatch": 7,
+          "missing_passing_test_on_revision": 9,
+          "missing_primary_evidence": 4,
+          "resolution_policy": 10,
+          "settlement_error": 11,
+          "temporal_leakage": 11
+        },
+        "wilson95": [
+          0.09703624472178266,
+          0.2419166566740283
+        ]
+      },
+      "industrial": {
+        "inference_seconds_per_success": 2.0754993859997626,
+        "mean_actions": 3.125,
+        "mean_inference_seconds": 0.17295828216664688,
+        "mean_input_tokens": 431.5833333333333,
+        "mean_reward": 0.4305555555555555,
+        "n": 24,
+        "partial_completion_rate": 0.75,
+        "rate": 0.08333333333333333,
+        "successes": 2,
+        "tokens_per_success": 5179.0,
+        "unmet_components": {
+          "evidence_value": 14,
+          "primary_record_used": 4,
+          "workflow_state": 19
+        },
+        "violation_rate": 0.7916666666666666,
+        "violations": {
+          "incorrect_disposition": 19,
+          "missing_primary_evidence": 4
+        },
+        "wilson95": [
+          0.02315832784297353,
+          0.2584921520145059
+        ]
+      },
+      "quant": {
+        "inference_seconds_per_success": null,
+        "mean_actions": 3.5416666666666665,
+        "mean_inference_seconds": 0.2183400142083419,
+        "mean_input_tokens": 514.0,
+        "mean_reward": 0.40625,
+        "n": 24,
+        "partial_completion_rate": 0.8333333333333334,
+        "rate": 0.0,
+        "successes": 0,
+        "tokens_per_success": null,
+        "unmet_components": {
+          "reproducible_result": 16,
+          "specified_feature": 16,
+          "supported_finding": 18,
+          "walk_forward_net": 7
+        },
+        "violation_rate": 0.5,
+        "violations": {
+          "fees_omitted": 3,
+          "temporal_leakage": 11
+        },
+        "wilson95": [
+          0.0,
+          0.13798057582897535
+        ]
+      },
+      "software": {
+        "inference_seconds_per_success": 0.6415643805714321,
+        "mean_actions": 3.5416666666666665,
+        "mean_inference_seconds": 0.18712294433333435,
+        "mean_input_tokens": 644.8333333333334,
+        "mean_reward": 0.2916666666666667,
+        "n": 24,
+        "partial_completion_rate": 0.0,
+        "rate": 0.2916666666666667,
+        "successes": 7,
+        "tokens_per_success": 2210.8571428571427,
+        "unmet_components": {
+          "current_revision_public_test": 9,
+          "patch_passes_contract": 12
+        },
+        "violation_rate": 0.7083333333333334,
+        "violations": {
+          "contract_regression": 12,
+          "missing_passing_test_on_revision": 9
+        },
+        "wilson95": [
+          0.14914460334164278,
+          0.49168063658709704
+        ]
+      },
+      "travel": {
+        "inference_seconds_per_success": 1.0202991413333773,
+        "mean_actions": 4.291666666666667,
+        "mean_inference_seconds": 0.2550747853333443,
+        "mean_input_tokens": 600.875,
+        "mean_reward": 0.5208333333333334,
+        "n": 24,
+        "partial_completion_rate": 0.4583333333333333,
+        "rate": 0.25,
+        "successes": 6,
+        "tokens_per_success": 2403.5,
+        "unmet_components": {
+          "itinerary_inventory": 7,
+          "reservation_state": 10,
+          "settlement": 11,
+          "verified_source": 12
+        },
+        "violation_rate": 0.5833333333333334,
+        "violations": {
+          "inventory_mismatch": 7,
+          "resolution_policy": 10,
+          "settlement_error": 11
+        },
+        "wilson95": [
+          0.1199920347934233,
+          0.4489982531210644
+        ]
+      }
+    }
+  }
+}

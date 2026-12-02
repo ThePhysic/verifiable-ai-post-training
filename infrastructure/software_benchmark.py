@@ -48,7 +48,7 @@ def main():
         try:
             raw = subprocess.check_output(container_command(name, PROBE), timeout=30, text=True)
         except subprocess.TimeoutExpired:
-            subprocess.run(["docker", "rm", "-f", name], capture_output=True, timeout=20)
+            subprocess.run(["docker", "rm", "-f", name], check=False, capture_output=True, timeout=20)
             raise
         durations.append(time.perf_counter() - start)
         constrained = json.loads(raw)

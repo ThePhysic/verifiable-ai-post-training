@@ -1,0 +1,17 @@
+{
+  "attempts": {
+    "industrial": 384,
+    "quant": 384,
+    "software": 384,
+    "travel": 384
+  },
+  "independent_draws_per_task": 16,
+  "manifest_sha256": "ad1c5f4b211504e85176470c139db4236db01dbd729cc46e4fc984349cb31872",
+  "sampling": "Uniformly over permitted actions at every visited public state.",
+  "successes": {
+    "industrial": 14,
+    "quant": 11,
+    "software": 39,
+    "travel": 51
+  }
+}

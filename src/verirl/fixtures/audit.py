@@ -2,17 +2,17 @@
 
 import argparse
 import base64
-from concurrent.futures import ThreadPoolExecutor
-from functools import lru_cache
 import json
 import os
-from pathlib import Path
 import statistics
 import subprocess
 import tempfile
 import time
 import uuid
 import zlib
+from concurrent.futures import ThreadPoolExecutor
+from functools import cache, lru_cache
+from pathlib import Path
 
 from .catalog import CASES, CONTRACTS, LANGUAGES, digest, oracle, source
 
@@ -38,7 +38,7 @@ subprocess.run(run,input=job['cases'].encode(),check=True,timeout=5)
 """
 
 
-@lru_cache(maxsize=None)
+@cache
 def evidence_key(contract, language, index):
     return digest([2, contract, language, source(contract, language, index), IMAGE, DRIVER, CASES, oracle(contract)])
 
@@ -63,7 +63,7 @@ def load_table():
     return json.loads(CACHE.read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=None)
+@cache
 def observations(contract, language, index):
     return lookup(load_table(), contract, language, index)
 
@@ -89,9 +89,9 @@ def execute(spec):
                "cases": "".join(f"{x} {k}\n" for x, k in CASES)}
     start = time.perf_counter()
     try:
-        result = subprocess.run(command, input=json.dumps(payload), capture_output=True, text=True, timeout=40)
+        result = subprocess.run(command, input=json.dumps(payload), check=False, capture_output=True, text=True, timeout=40)
     except subprocess.TimeoutExpired:
-        subprocess.run(["docker", "rm", "-f", container], capture_output=True, timeout=20)
+        subprocess.run(["docker", "rm", "-f", container], check=False, capture_output=True, timeout=20)
         raise
     if result.returncode or result.stderr or len(result.stdout) > 8192:
         raise RuntimeError(f"Isolated audit failed for {spec}: {result.stderr[:2048]}")

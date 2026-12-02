@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 from . import coordinator, serving
@@ -59,6 +60,9 @@ def parser():
         if name == "worker":
             sub.add_argument("--coordinator")
             sub.add_argument("--timeout", type=float, default=120)
+            sub.add_argument(
+                "--poll", type=float, help="continue polling at this interval in seconds"
+            )
         if name == "coordinator":
             sub.add_argument("--port", type=int, default=8090)
     server = subs.add_parser("serve")
@@ -72,6 +76,18 @@ def parser():
 
 def print_json(value):
     print(json.dumps(value, indent=2, ensure_ascii=True, allow_nan=False))
+
+
+def work(queue, args):
+    if args.poll is not None and not 0.1 <= args.poll <= 3600:
+        raise ValueError("poll interval must be between 0.1 and 3600 seconds")
+    while True:
+        attempts = drain(queue, args.lane, args.timeout)
+        if attempts or args.poll is None:
+            print_json({"attempts": attempts})
+        if args.poll is None:
+            return
+        time.sleep(args.poll)
 
 
 def policy(name):
@@ -136,7 +152,7 @@ def main(argv=None):
         serving.serve(args.policy, args.study, args.device, args.port, args.timeout)
     elif name == "worker" and args.coordinator:
         remote = coordinator.RemoteQueue(args.coordinator, os.environ["VERIRL_WORKER_TOKEN"])
-        print_json({"attempts": drain(remote, args.lane, args.timeout)})
+        work(remote, args)
     else:
         queue = Queue(args.db)
         if name == "submit":
@@ -146,7 +162,7 @@ def main(argv=None):
             ]
             print_json(ids)
         elif name == "worker":
-            print_json({"attempts": drain(queue, args.lane, args.timeout)})
+            work(queue, args)
         elif name == "status":
             print_json(queue.status(args.id))
         elif name == "cancel":

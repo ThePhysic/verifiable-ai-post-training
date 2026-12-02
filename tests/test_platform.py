@@ -103,11 +103,13 @@ def test_serving_warm_restart_and_schema():
     engine = Engine("first-action", ".", "cpu", 20.0)
     obs = {"instruction": "choose", "context": "", "actions": ["one", "two"]}
     try:
-        assert engine.predict(obs)["action"] == 0
+        assert engine.predict(obs) == {"action": 0, "model": "first-action",
+                                       "model_version": "first-action-v1", "input_tokens": 0}
         assert engine.ready()
         engine.close()
         assert engine.predict(obs)["action"] == 0
         assert engine.stats["requests"] == 2
+        assert engine.stats["input_tokens"] == 0
     finally:
         engine.close()
     with pytest.raises(ValueError):

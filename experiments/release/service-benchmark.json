@@ -1,0 +1,102 @@
+{
+  "base": {
+    "adapter_sha256": null,
+    "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "cuda",
+    "domain_successes": {
+      "industrial": {
+        "n": 8,
+        "successes": 2
+      },
+      "quant": {
+        "n": 8,
+        "successes": 0
+      },
+      "software": {
+        "n": 8,
+        "successes": 0
+      },
+      "travel": {
+        "n": 8,
+        "successes": 2
+      }
+    },
+    "elapsed_s": 5.0345711730000176,
+    "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "input_tokens": 12019,
+    "input_tokens_per_success": 3004.75,
+    "latency_median_s": 0.04492920399997047,
+    "latency_p95_s": 0.08404260800000429,
+    "metrics_including_warmup_and_rejection": {
+      "cuda_peak_allocated_bytes": 1011458560,
+      "errors": 1,
+      "inference_seconds": 5.61369752799942,
+      "input_tokens": 12119,
+      "model": "base",
+      "model_version": "sha256:36362b1ed932053f0a18ac0a736dce6a61121e8f711af95f0ac95d53ccfafaf5",
+      "requests": 100
+    },
+    "model_version": "sha256:36362b1ed932053f0a18ac0a736dce6a61121e8f711af95f0ac95d53ccfafaf5",
+    "n_episodes": 32,
+    "n_requests": 98,
+    "oversized_input_http_status": 400,
+    "python": "3.12.16",
+    "seconds_per_success": 1.2586427932500044,
+    "selected_action_labels": 98,
+    "sequential_requests_per_second": 19.465411577765703,
+    "startup_s": 17.561797814999977,
+    "successes": 4,
+    "torch": "2.6.0+cu124",
+    "validation_manifest_sha256": "89c460b0c482928d8f9d9521dd18162f125677748f7f77ce4aef6381f72ef542"
+  },
+  "sft": {
+    "adapter_sha256": "b2068bdb8a1048c8326c9a9052e91a9f905043bbe291568ec07600dcac1c7cda",
+    "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "cuda",
+    "domain_successes": {
+      "industrial": {
+        "n": 8,
+        "successes": 0
+      },
+      "quant": {
+        "n": 8,
+        "successes": 2
+      },
+      "software": {
+        "n": 8,
+        "successes": 1
+      },
+      "travel": {
+        "n": 8,
+        "successes": 2
+      }
+    },
+    "elapsed_s": 5.298793709000051,
+    "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "input_tokens": 14596,
+    "input_tokens_per_success": 2919.2,
+    "latency_median_s": 0.053652524000028734,
+    "latency_p95_s": 0.07531604700000116,
+    "metrics_including_warmup_and_rejection": {
+      "cuda_peak_allocated_bytes": 1013437952,
+      "errors": 1,
+      "inference_seconds": 6.018676024999877,
+      "input_tokens": 14722,
+      "model": "sft",
+      "model_version": "sha256:a41d913829afe22dad804cca410ea1f4063b52f65cd911fb4c013493ec67a580",
+      "requests": 98
+    },
+    "model_version": "sha256:a41d913829afe22dad804cca410ea1f4063b52f65cd911fb4c013493ec67a580",
+    "n_episodes": 32,
+    "n_requests": 96,
+    "oversized_input_http_status": 400,
+    "python": "3.12.16",
+    "seconds_per_success": 1.0597587418000103,
+    "selected_action_labels": 96,
+    "sequential_requests_per_second": 18.117331089327575,
+    "startup_s": 15.754544561000102,
+    "successes": 5,
+    "torch": "2.6.0+cu124",
+    "validation_manifest_sha256": "89c460b0c482928d8f9d9521dd18162f125677748f7f77ce4aef6381f72ef542"
+  }
+}

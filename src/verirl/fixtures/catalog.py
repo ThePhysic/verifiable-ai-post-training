@@ -1,9 +1,9 @@
 """Finite, project-authored source edits. Only bounded integer arithmetic is exposed."""
 
-from dataclasses import dataclass
-from functools import lru_cache
 import hashlib
 import json
+from dataclasses import dataclass
+from functools import cache
 
 LANGUAGES = ("python", "c", "cpp")
 SPLITS = {
@@ -95,6 +95,6 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-@lru_cache(maxsize=None)
+@cache
 def oracle(contract):
     return tuple(expected(contract, *case) for case in CASES)

@@ -29,6 +29,15 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def verify_data(root, manifest):
+    metadata = read(root / "data.json")
+    for filename, field in (("demonstrations.json", "sft_sha256"), ("preferences.json", "pairs_sha256")):
+        if digest(read(root / filename)) != metadata[field]:
+            raise ValueError(f"Training data checksum mismatch: {filename}")
+    if metadata["source_manifest_sha256"] != digest(manifest):
+        raise ValueError("Training examples refer to a different manifest")
+
+
 def freeze(root, cfg):
     from verirl.core import scenarios
 
@@ -37,7 +46,7 @@ def freeze(root, cfg):
     for split, count in cfg["counts"].items():
         rows = scenarios(split, count_per_domain=count, seed=cfg["scenario_seed"])
         domains = set(cfg["evaluation_domains"])
-        if set(r["domain"] for r in rows) != domains:
+        if {r["domain"] for r in rows} != domains:
             raise ValueError("Incomplete benchmark domain coverage")
         if any(sum(r["domain"] == d for r in rows) != count for d in domains):
             raise ValueError("Unexpected domain counts")
@@ -118,25 +127,34 @@ def train(root, cfg, manifest, seed, variant, device):
     output = root / "runs" / str(seed) / variant
     done = output / "run.json"
     identity = {"seed": seed, "variant": variant, "manifest_sha256": digest(manifest), "protocol_sha256": digest(cfg)}
+    identity["training_data"] = read(root / "data.json")
+    sft = variant.startswith("sft")
+    source = output.parent / "sft"
+    if not sft:
+        parent = read(source / "run.json")
+        parent_digest = sha256(source / "checkpoint/adapter_model.safetensors")
+        if (parent.get("weights_sha256") != parent_digest or parent.get("variant") != "sft"
+                or any(parent.get(key) != identity[key] for key in ("seed", "manifest_sha256", "protocol_sha256", "training_data"))):
+            raise ValueError("SFT parent identity or weights do not match this experiment")
+        identity["parent_weights_sha256"] = parent_digest
     if done.exists():
         existing = read(done)
         if any(existing[key] != value for key, value in identity.items()):
             raise ValueError("Prior run belongs to different experiment")
+        if sha256(output / "checkpoint/adapter_model.safetensors") != existing["weights_sha256"]:
+            raise ValueError("Saved weights differ from the completed run")
+        if not (output / "checkpoint/adapter_config.json").is_file() or not (output / "curve.json").is_file():
+            raise ValueError("Completed run is missing a checkpoint configuration or learning curve")
         return
     start = time.monotonic()
     seed_all(seed)
     policy = Policy(device)
     policy.model.eval()
-    sft = variant.startswith("sft")
     dpo = variant == "dpo"
     if sft:
         policy.new_adapter()
     else:
-        source = output.parent / "sft"
-        if not (source / "run.json").exists():
-            raise ValueError("SFT parent run is incomplete")
         policy.attach(source / "checkpoint", trainable=True)
-        identity["parent_weights_sha256"] = sha256(source / "checkpoint/adapter_model.safetensors")
     policy.model.eval()  # Gradients are enabled; dropout is zero in every arm.
     lr = cfg["sft_lr" if sft else "dpo_lr" if dpo else "rl_lr"]
     params = [p for p in policy.model.parameters() if p.requires_grad]
@@ -233,7 +251,7 @@ def train(root, cfg, manifest, seed, variant, device):
     write(output / "curve.json", history)
     from importlib.metadata import version
     packages = {name: version(name) for name in ("torch", "transformers", "peft", "safetensors")}
-    write(done, {**identity, **counts, "training_data": read(root / "data.json"), "trainable_parameters": sum(p.numel() for p in params),
+    write(done, {**identity, **counts, "trainable_parameters": sum(p.numel() for p in params),
                  "input_tokens_processed_including_reference": policy.tokens, "lr": lr, "elapsed_s": time.monotonic()-start,
                  "libraries": packages, "platform": platform.platform(), "python": platform.python_version(),
                  "device": policy.device, "hardware": torch.cuda.get_device_name() if policy.device.startswith("cuda") else platform.machine(),
@@ -285,6 +303,7 @@ def main():
         demonstrations(root, cfg, manifest)
     elif args.stage == "train":
         import torch
+        verify_data(root, manifest)
         os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
         torch.set_num_threads(4)
         for seed in cfg["seeds"]:

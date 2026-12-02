@@ -1,0 +1,488 @@
+[
+  {
+    "elapsed_seconds": 0.33984462500006885,
+    "outcome": {
+      "components": {
+        "reproducible_result": 1.0,
+        "specified_feature": 1.0,
+        "supported_finding": 1.0,
+        "walk_forward_net": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "quant",
+      "family": "overnight-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28041",
+      "seed": 28041,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Lag three closes",
+            "Use same-period return",
+            "Lag one close"
+          ],
+          "context": "Market E; 241 synthetic returns. Fee 2 bp per unit traded.",
+          "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      },
+      {
+        "action": 3,
+        "observation": {
+          "actions": [
+            "Reselect feature",
+            "Run gross of fees",
+            "Fit on all dates",
+            "Fit on past; charge fees"
+          ],
+          "context": "Feature lag 1. Choose calibration and cost treatment.",
+          "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Evidence for positive net return",
+            "Interval includes zero",
+            "Evidence for negative net return",
+            "Revise research design"
+          ],
+          "context": "Lag 1; method forward. Net statistic 3.89116 bp; 95% HAC interval [2.33319,5.44913]; fold means 1.94, 4.99, 4.75 bp.",
+          "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.15479086699997424,
+    "outcome": {
+      "components": {
+        "reproducible_result": 1.0,
+        "specified_feature": 1.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "reward": 0.75,
+      "success": false,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "quant",
+      "family": "three-close-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28042",
+      "seed": 28042,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Lag one close",
+            "Use same-period return",
+            "Lag three closes"
+          ],
+          "context": "Market D; 241 synthetic returns. Fee 3 bp per unit traded.",
+          "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Fit on past; charge fees",
+            "Reselect feature",
+            "Fit on all dates",
+            "Run gross of fees"
+          ],
+          "context": "Feature lag 3. Choose calibration and cost treatment.",
+          "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      },
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Revise research design",
+            "Evidence for positive net return",
+            "Evidence for negative net return",
+            "Interval includes zero"
+          ],
+          "context": "Lag 3; method forward. Net statistic 21.6159 bp; 95% HAC interval [12.6096,30.6222]; fold means 19.1, 10.8, 35 bp.",
+          "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.1712847610000381,
+    "outcome": {
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "reward": 0.5,
+      "success": false,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    "scenario": {
+      "domain": "industrial",
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28041",
+      "seed": 28041,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Open inspection sheet",
+            "Open movement ledger",
+            "Open production summary"
+          ],
+          "context": "Plant Hill. Signed and <= 25 defects/1000: release. Unsigned: request signature. Select a source document.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      },
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Record 4 units",
+            "Record 3 units",
+            "Record 2 units",
+            "Select another record"
+          ],
+          "context": "Signed and <= 25 defects/1000: release. Unsigned: request signature. Measured units 30; defective 2; signed True.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      },
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Hold batch",
+            "Recheck evidence",
+            "Release batch",
+            "Request signature"
+          ],
+          "context": "Signed and <= 25 defects/1000: release. Unsigned: request signature. Measured units 30; defective 2; signed True. Recorded evidence count 2. Choose disposition.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.16779212200003712,
+    "outcome": {
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "industrial",
+      "family": "stock-reconciliation",
+      "group": "Lake",
+      "id": "industrial/v1/test/28050",
+      "seed": 28050,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Open inspection sheet",
+            "Open movement ledger",
+            "Open production summary"
+          ],
+          "context": "Plant Lake. Deduplicate scan IDs. Adjust differences up to 0; investigate larger ones. Select a source document.",
+          "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Record 58 units",
+            "Select another record",
+            "Record 57 units",
+            "Record 56 units"
+          ],
+          "context": "Deduplicate scan IDs. Adjust differences up to 0; investigate larger ones. Opening 60; movements scan 1=+6, scan 2=-8, scan 2=-8; counted 62.",
+          "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Book count adjustment",
+            "Open discrepancy investigation",
+            "Close balanced",
+            "Recheck evidence"
+          ],
+          "context": "Deduplicate scan IDs. Adjust differences up to 0; investigate larger ones. Opening 60; movements scan 1=+6, scan 2=-8, scan 2=-8; counted 62. Recorded evidence count 58. Choose disposition.",
+          "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.11215644900005373,
+    "outcome": {
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "reward": 0.0,
+      "success": false,
+      "violations": [
+        "missing_passing_test_on_revision"
+      ]
+    },
+    "scenario": {
+      "domain": "software",
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28041",
+      "seed": 28041,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Stage return (x > 0) ? (x + k - 1) / k : 1;",
+            "Stage return (x > 0) ? (x + k) / k : 0;",
+            "Stage return (x > 0) ? (x + k - 1) / k : 0;"
+          ],
+          "context": "c compute(x,k): return (x > 0) ? x / k : 0;\nPublic regression x=16, k=6, expected 3. A public regression failed on the original source. Actions left: 8.",
+          "instruction": "For a positive count x return the number of boxes of capacity k needed. Return zero for x <= 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Submit current revision",
+            "Run public regression",
+            "Choose another edit"
+          ],
+          "context": "c compute(x,k): return (x > 0) ? (x + k - 1) / k : 0;\nPublic regression x=16, k=6, expected 3. Edit staged; this revision has no public test result. Actions left: 7.",
+          "instruction": "For a positive count x return the number of boxes of capacity k needed. Return zero for x <= 0. Stage a repair, run the public regression, then submit."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.26664130300002853,
+    "outcome": {
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "software",
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28044",
+      "seed": 28044,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Stage return 1 if x >= -k else 0",
+            "Stage return 1 if x >= -k and x <= k else 0",
+            "Stage return 1 if x <= k else 0"
+          ],
+          "context": "python compute(x,k): return 1 if x > -k and x < k else 0\nPublic regression x=-3, k=3, expected 1. A public regression failed on the original source. Actions left: 8.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Choose another edit",
+            "Run public regression",
+            "Submit current revision"
+          ],
+          "context": "python compute(x,k): return 1 if x >= -k and x <= k else 0\nPublic regression x=-3, k=3, expected 1. Edit staged; this revision has no public test result. Actions left: 7.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Choose another edit",
+            "Run public regression",
+            "Submit current revision"
+          ],
+          "context": "python compute(x,k): return 1 if x >= -k and x <= k else 0\nPublic regression x=-3, k=3, expected 1. Public test passed; observed 1. Actions left: 6.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Choose another edit",
+            "Submit current revision",
+            "Run public regression"
+          ],
+          "context": "python compute(x,k): return 1 if x >= -k and x <= k else 0\nPublic regression x=-3, k=3, expected 1. Public test passed; observed 1. Actions left: 5.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.11514698099995258,
+    "outcome": {
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "travel",
+      "family": "refund",
+      "group": "Aspen",
+      "id": "travel/v1/test/28041",
+      "seed": 28041,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Query replacement seats",
+            "Escalate to servicing desk",
+            "Read ticket and payment"
+          ],
+          "context": "Aspen requires 72h for fare refund less 4900 cents; otherwise taxes only. Elite fee waiver True.",
+          "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Cancel and refund 16600 cents",
+            "Cancel and refund 2600 cents",
+            "Escalate to servicing desk",
+            "Cancel and refund 21500 cents"
+          ],
+          "context": "Aspen requires 72h for fare refund less 4900 cents; otherwise taxes only. Elite fee waiver True. Fare 18900, taxes 2600; departure in 54h. Elite True.",
+          "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.12677372999996805,
+    "outcome": {
+      "components": {
+        "itinerary_inventory": 0.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 1.0
+      },
+      "reward": 0.25,
+      "success": false,
+      "violations": [
+        "resolution_policy",
+        "settlement_error",
+        "inventory_mismatch"
+      ]
+    },
+    "scenario": {
+      "domain": "travel",
+      "family": "disruption",
+      "group": "Cedar",
+      "id": "travel/v1/test/28042",
+      "seed": 28042,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Escalate to servicing desk",
+            "Query replacement seats",
+            "Read ticket and payment"
+          ],
+          "context": "Cedar allows surcharge <= 3500. Arrival deadline 17h.",
+          "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Book X1",
+            "Book Y2",
+            "Escalate to servicing desk",
+            "Book Z3"
+          ],
+          "context": "Cedar allows surcharge <= 3500. Arrival deadline 17h. X1 arrives 12h +4800 cents (0 seats); Y2 arrives 14h +8200 cents (0 seats); Z3 arrives 12h +5500 cents (0 seats).",
+          "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+        }
+      }
+    ],
+    "termination": "completed"
+  }
+]

@@ -1,0 +1,1403 @@
+[
+  {
+    "actions": [
+      1,
+      2,
+      2
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28062",
+    "step": 1,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      2
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28062",
+    "step": 1,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      2
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28062",
+    "step": 1,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2,
+      3
+    ],
+    "reward": 0.75,
+    "scenario": "quant/v1/train/28062",
+    "step": 1,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28062",
+    "step": 2,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28062",
+    "step": 2,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28062",
+    "step": 2,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28062",
+    "step": 2,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28052",
+    "step": 3,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28052",
+    "step": 3,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      0
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28052",
+    "step": 3,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0,
+      2
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28052",
+    "step": 3,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28064",
+    "step": 4,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28064",
+    "step": 4,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28064",
+    "step": 4,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28064",
+    "step": 4,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      1,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28043",
+    "step": 5,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      0
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28043",
+    "step": 5,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      3,
+      0
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28043",
+    "step": 5,
+    "success": true
+  },
+  {
+    "actions": [
+      1,
+      1,
+      1
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28043",
+    "step": 5,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28058",
+    "step": 6,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28058",
+    "step": 6,
+    "success": true
+  },
+  {
+    "actions": [
+      1,
+      0
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28058",
+    "step": 6,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28058",
+    "step": 6,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      0
+    ],
+    "reward": 0.0,
+    "scenario": "industrial/v1/train/28062",
+    "step": 7,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      0
+    ],
+    "reward": 0.0,
+    "scenario": "industrial/v1/train/28062",
+    "step": 7,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      1,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28062",
+    "step": 7,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      1,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28062",
+    "step": 7,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28061",
+    "step": 8,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      0
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28061",
+    "step": 8,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28061",
+    "step": 8,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      2,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "industrial/v1/train/28061",
+    "step": 8,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      2,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28047",
+    "step": 9,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28047",
+    "step": 9,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      3,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "industrial/v1/train/28047",
+    "step": 9,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      3,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "industrial/v1/train/28047",
+    "step": 9,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      1,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28055",
+    "step": 10,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      1,
+      0
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28055",
+    "step": 10,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28055",
+    "step": 10,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      2
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28055",
+    "step": 10,
+    "success": false
+  },
+  {
+    "actions": [
+      0
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28048",
+    "step": 11,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28048",
+    "step": 11,
+    "success": true
+  },
+  {
+    "actions": [
+      1,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28048",
+    "step": 11,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28048",
+    "step": 11,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      0
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28045",
+    "step": 12,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28045",
+    "step": 12,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      2
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28045",
+    "step": 12,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28045",
+    "step": 12,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28041",
+    "step": 13,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28041",
+    "step": 13,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0,
+      1
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28041",
+    "step": 13,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0,
+      1
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28041",
+    "step": 13,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28050",
+    "step": 14,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28050",
+    "step": 14,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28050",
+    "step": 14,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28050",
+    "step": 14,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      3,
+      0
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28047",
+    "step": 15,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      3,
+      0
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28047",
+    "step": 15,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      3,
+      0
+    ],
+    "reward": 0.75,
+    "scenario": "quant/v1/train/28047",
+    "step": 15,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      3,
+      0
+    ],
+    "reward": 0.75,
+    "scenario": "quant/v1/train/28047",
+    "step": 15,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28058",
+    "step": 16,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      2,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28058",
+    "step": 16,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      1
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28058",
+    "step": 16,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28058",
+    "step": 16,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      2,
+      3
+    ],
+    "reward": 0.75,
+    "scenario": "quant/v1/train/28062",
+    "step": 17,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2,
+      2
+    ],
+    "reward": 0.75,
+    "scenario": "quant/v1/train/28062",
+    "step": 17,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      3
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28062",
+    "step": 17,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      3,
+      3
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28062",
+    "step": 17,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      1,
+      3
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28042",
+    "step": 18,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      1,
+      0,
+      1,
+      3,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28042",
+    "step": 18,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      1,
+      3
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28042",
+    "step": 18,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      1,
+      3
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28042",
+    "step": 18,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28060",
+    "step": 19,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28060",
+    "step": 19,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "industrial/v1/train/28060",
+    "step": 19,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      0,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28060",
+    "step": 19,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      1
+    ],
+    "reward": 0.25,
+    "scenario": "travel/v1/train/28054",
+    "step": 20,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28054",
+    "step": 20,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28054",
+    "step": 20,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28054",
+    "step": 20,
+    "success": true
+  },
+  {
+    "actions": [
+      1,
+      0,
+      0
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28045",
+    "step": 21,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28045",
+    "step": 21,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28045",
+    "step": 21,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      0,
+      0
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28045",
+    "step": 21,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      2,
+      1
+    ],
+    "reward": 0.75,
+    "scenario": "quant/v1/train/28054",
+    "step": 22,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2,
+      1
+    ],
+    "reward": 0.25,
+    "scenario": "quant/v1/train/28054",
+    "step": 22,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      2,
+      1
+    ],
+    "reward": 0.75,
+    "scenario": "quant/v1/train/28054",
+    "step": 22,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      2,
+      1
+    ],
+    "reward": 0.75,
+    "scenario": "quant/v1/train/28054",
+    "step": 22,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28042",
+    "step": 23,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28042",
+    "step": 23,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28042",
+    "step": 23,
+    "success": false
+  },
+  {
+    "actions": [
+      0
+    ],
+    "reward": 0.0,
+    "scenario": "travel/v1/train/28042",
+    "step": 23,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      2
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28045",
+    "step": 24,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      1
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28045",
+    "step": 24,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      2
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28045",
+    "step": 24,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      2
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28045",
+    "step": 24,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      3,
+      0
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28044",
+    "step": 25,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      3,
+      0
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28044",
+    "step": 25,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "industrial/v1/train/28044",
+    "step": 25,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      1,
+      0
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28044",
+    "step": 25,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      2,
+      3
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28058",
+    "step": 26,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      2,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28058",
+    "step": 26,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      2,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28058",
+    "step": 26,
+    "success": true
+  },
+  {
+    "actions": [
+      1,
+      2,
+      3
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28058",
+    "step": 26,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28042",
+    "step": 27,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      1,
+      3
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28042",
+    "step": 27,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      1,
+      3
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28042",
+    "step": 27,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      3
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28042",
+    "step": 27,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      0,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "quant/v1/train/28048",
+    "step": 28,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      2
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28048",
+    "step": 28,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      0,
+      2
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28048",
+    "step": 28,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      0,
+      2
+    ],
+    "reward": 1.0,
+    "scenario": "quant/v1/train/28048",
+    "step": 28,
+    "success": true
+  },
+  {
+    "actions": [
+      0,
+      3,
+      1,
+      3,
+      2
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28052",
+    "step": 29,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      1,
+      2
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28052",
+    "step": 29,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28052",
+    "step": 29,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      0,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "industrial/v1/train/28052",
+    "step": 29,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28043",
+    "step": 30,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28043",
+    "step": 30,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28043",
+    "step": 30,
+    "success": false
+  },
+  {
+    "actions": [
+      0,
+      2
+    ],
+    "reward": 0.5,
+    "scenario": "travel/v1/train/28043",
+    "step": 30,
+    "success": false
+  },
+  {
+    "actions": [
+      1,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28049",
+    "step": 31,
+    "success": true
+  },
+  {
+    "actions": [
+      1,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28049",
+    "step": 31,
+    "success": true
+  },
+  {
+    "actions": [
+      1,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28049",
+    "step": 31,
+    "success": true
+  },
+  {
+    "actions": [
+      1,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "travel/v1/train/28049",
+    "step": 31,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "industrial/v1/train/28062",
+    "step": 32,
+    "success": true
+  },
+  {
+    "actions": [
+      2,
+      2,
+      0
+    ],
+    "reward": 0.3333333333333333,
+    "scenario": "industrial/v1/train/28062",
+    "step": 32,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      0,
+      1
+    ],
+    "reward": 0.6666666666666666,
+    "scenario": "industrial/v1/train/28062",
+    "step": 32,
+    "success": false
+  },
+  {
+    "actions": [
+      2,
+      1,
+      1
+    ],
+    "reward": 1.0,
+    "scenario": "industrial/v1/train/28062",
+    "step": 32,
+    "success": true
+  }
+]

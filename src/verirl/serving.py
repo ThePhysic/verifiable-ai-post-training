@@ -19,27 +19,39 @@ def validate_observation(obs: dict) -> None:
         raise ValueError("invalid action menu")
 
 
+def _first_action(_observation):
+    return 0
+
+
 def _child(conn, variant: str, study: str, device: str):
     try:
         if variant == "first-action":
-            policy = lambda obs: 0
+            policy = _first_action
+            version = "first-action-v1"
         else:
             from .learning.policy import load_policy
             policy = load_policy(variant, study_dir=study, device=device)
-        conn.send(("ready", None))
+            version = policy.release_version
+        cuda = None
+        if getattr(policy, "device", "cpu").startswith("cuda"):
+            from torch import cuda
+        conn.send(("ready", version))
         while True:
             obs = conn.recv()
             try:
+                start_tokens = getattr(policy, "tokens", 0)
                 action = policy(obs)
+                tokens = getattr(policy, "tokens", 0) - start_tokens
             except ValueError:
                 conn.send(("invalid", None))
                 continue
             if type(action) is not int or not 0 <= action < len(obs["actions"]):
                 raise ValueError("invalid model action")
-            conn.send(("action", action))
+            peak = cuda.max_memory_allocated(policy.device) if cuda is not None else None
+            conn.send(("action", (action, tokens, peak)))
     except (EOFError, BrokenPipeError):
         pass
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - send only the exception category across the worker boundary.
         conn.send(("error", type(exc).__name__))
     finally:
         conn.close()
@@ -52,7 +64,9 @@ class Engine:
         self.variant, self.study, self.device, self.timeout = variant, study, device, timeout
         self.lock = threading.Lock()
         self.process = self.conn = None
-        self.stats = {"requests": 0, "errors": 0, "inference_seconds": 0.0}
+        self.version = None
+        self.stats = {"requests": 0, "errors": 0, "input_tokens": 0, "cuda_peak_allocated_bytes": None,
+                      "inference_seconds": 0.0}
         self.stats_lock = threading.Lock()
 
     def start(self):
@@ -64,8 +78,12 @@ class Engine:
         self.process.start()
         child.close()
         try:
-            if not self.conn.poll(self.timeout) or self.conn.recv()[0] != "ready":
+            if not self.conn.poll(self.timeout):
                 raise RuntimeError("model startup failed")
+            status, version = self.conn.recv()
+            if status != "ready" or not isinstance(version, str):
+                raise RuntimeError("model startup failed")
+            self.version = version
         except BaseException:
             self.close()
             raise
@@ -79,6 +97,7 @@ class Engine:
             self.process.join()
             self.process.close()
         self.conn = self.process = None
+        self.version = None
 
     def ready(self):
         process = self.process
@@ -103,7 +122,12 @@ class Engine:
                 raise ValueError("observation exceeded the model budget")
             if status != "action":
                 raise RuntimeError("model failed")
-            return {"action": value, "model": self.variant}
+            action, tokens, peak = value
+            with self.stats_lock:
+                self.stats["input_tokens"] += tokens
+                if peak is not None:
+                    self.stats["cuda_peak_allocated_bytes"] = max(self.stats["cuda_peak_allocated_bytes"] or 0, peak)
+            return {"action": action, "model": self.variant, "model_version": self.version, "input_tokens": tokens}
         except Exception as exc:
             if not isinstance(exc, ValueError):
                 self.close()
@@ -150,11 +174,12 @@ def handler(engine: Engine):
                 self.respond(200, {"alive": True})
             elif self.path == "/ready":
                 ready = engine.ready()
-                self.respond(200 if ready else 503, {"ready": ready, "model": engine.variant})
+                self.respond(200 if ready else 503, {"ready": ready, "model": engine.variant,
+                                                     "model_version": engine.version})
             elif self.path == "/metrics":
                 with engine.stats_lock:
                     stats = dict(engine.stats)
-                self.respond(200, {"model": engine.variant, **stats})
+                self.respond(200, {"model": engine.variant, "model_version": engine.version, **stats})
             else:
                 self.respond(404, {"error": "unknown endpoint"})
 

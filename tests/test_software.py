@@ -17,7 +17,7 @@ def test_isolated_evidence_detects_every_owned_mutation():
 @pytest.mark.parametrize("split", sorted(SPLITS))
 def test_replay_reference_and_public_observations(split):
     for seed in range(12):
-        scenario = dict(seed=seed, split=split)
+        scenario = {"seed": seed, "split": split}
         first, replay = software.build(scenario), software.build(scenario)
         while not first.done:
             assert first.observe() == replay.observe()
@@ -31,7 +31,7 @@ def test_replay_reference_and_public_observations(split):
 
 
 def test_premature_submission_requires_test_on_current_revision():
-    episode = software.build(dict(seed=2, split="train"))
+    episode = software.build({"seed": 2, "split": "train"})
     episode.step(episode.reference())
     episode.step(episode.observe()["actions"].index("Submit current revision"))
     result = episode.verify()
@@ -40,7 +40,7 @@ def test_premature_submission_requires_test_on_current_revision():
 
 
 def test_repair_workflow_recovers_and_invalidates_previous_test():
-    episode = software.build(dict(seed=3, split="train"))
+    episode = software.build({"seed": 3, "split": "train"})
     wrong = next(i for i, action in enumerate(episode.menu) if action[1] != 0)
     episode.step(wrong)
     episode.step(episode.observe()["actions"].index("Run public regression"))
@@ -54,7 +54,7 @@ def test_repair_workflow_recovers_and_invalidates_previous_test():
 
 def test_superficially_correct_edit_fails_independent_regressions():
     for seed in range(80):
-        episode = software.build(dict(seed=seed, split="test"))
+        episode = software.build({"seed": seed, "split": "test"})
         for n, (_, index) in enumerate(episode.menu):
             actual = audit.observations(episode.contract, episode.language, index)
             if index and actual[episode.case] == oracle(episode.contract)[episode.case]:
@@ -77,7 +77,7 @@ def test_missing_stale_and_corrupt_evidence_fail_closed():
 
 
 def test_budget_and_invalid_action_do_not_submit():
-    episode = software.build(dict(seed=34, split="train"))
+    episode = software.build({"seed": 34, "split": "train"})
     initial = episode.observe()
     for index in (True, -1, 100, "0"):
         with pytest.raises(ValueError):

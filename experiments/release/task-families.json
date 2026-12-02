@@ -1,0 +1,2025 @@
+{
+  "base": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 1.5407425570000441,
+      "mean_actions": 3.25,
+      "mean_inference_seconds": 0.128395213083337,
+      "mean_input_tokens": 354.6666666666667,
+      "mean_reward": 0.41666666666666663,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 4256.0,
+      "unmet_components": {
+        "evidence_value": 6,
+        "primary_record_used": 3,
+        "workflow_state": 10
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "incorrect_disposition": 10,
+        "missing_primary_evidence": 3
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 5.5,
+      "mean_inference_seconds": 0.24403327991668297,
+      "mean_input_tokens": 623.6666666666666,
+      "mean_reward": 0.2361111111111111,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "evidence_value": 10,
+        "primary_record_used": 7,
+        "workflow_state": 10
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "incorrect_disposition": 10,
+        "missing_primary_evidence": 7
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 6,
+      "mean_inference_seconds": 0.37633488624999245,
+      "mean_input_tokens": 668.75,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 11,
+        "specified_feature": 8,
+        "supported_finding": 11,
+        "walk_forward_net": 6
+      },
+      "violation_rate": 0.3333333333333333,
+      "violations": {
+        "fees_omitted": 1,
+        "temporal_leakage": 3
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 4.083333333333333,
+      "mean_inference_seconds": 0.18382340816665987,
+      "mean_input_tokens": 483.9166666666667,
+      "mean_reward": 0.22916666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 12,
+        "specified_feature": 8,
+        "supported_finding": 8,
+        "walk_forward_net": 9
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "fees_omitted": 4,
+        "temporal_leakage": 7
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": 1.9063103110005386,
+      "mean_actions": 3.5,
+      "mean_inference_seconds": 0.15885919258337822,
+      "mean_input_tokens": 575.1666666666666,
+      "mean_reward": 0.08333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 6902.0,
+      "unmet_components": {
+        "current_revision_public_test": 8,
+        "patch_passes_contract": 7
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "contract_regression": 7,
+        "missing_passing_test_on_revision": 8
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 0.40858464179993914,
+      "mean_actions": 4.083333333333333,
+      "mean_inference_seconds": 0.17024360074997466,
+      "mean_input_tokens": 621.0,
+      "mean_reward": 0.4166666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1490.4,
+      "unmet_components": {
+        "current_revision_public_test": 3,
+        "patch_passes_contract": 6
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "contract_regression": 6,
+        "missing_passing_test_on_revision": 3
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 1.25,
+      "mean_inference_seconds": 0.052464132916668405,
+      "mean_input_tokens": 141.08333333333334,
+      "mean_reward": 0.3541666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "itinerary_inventory": 7,
+        "reservation_state": 6,
+        "settlement": 7,
+        "verified_source": 11
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "inventory_mismatch": 7,
+        "resolution_policy": 6,
+        "settlement_error": 7
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.8508686799999623,
+      "mean_actions": 1.75,
+      "mean_inference_seconds": 0.07090572333333019,
+      "mean_input_tokens": 200.33333333333334,
+      "mean_reward": 0.4375,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 2404.0,
+      "unmet_components": {
+        "reservation_state": 7,
+        "settlement": 10,
+        "verified_source": 7
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "resolution_policy": 7,
+        "settlement_error": 10
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    }
+  },
+  "dpo": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 0.5382974460000014,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17943248200000048,
+      "mean_input_tokens": 402.0,
+      "mean_reward": 0.6805555555555556,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1206.0,
+      "unmet_components": {
+        "evidence_value": 1,
+        "workflow_state": 7
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "incorrect_disposition": 7
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": 2.271916948000012,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18932641233333433,
+      "mean_input_tokens": 439.3333333333333,
+      "mean_reward": 0.5,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5272.0,
+      "unmet_components": {
+        "evidence_value": 7,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 9
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": 0.3324858137143565,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.19395005800004128,
+      "mean_input_tokens": 438.4166666666667,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.5833333333333334,
+      "successes": 7,
+      "tokens_per_success": 751.5714285714286,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 2
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": 0.7639592136668322,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.19098980341670804,
+      "mean_input_tokens": 438.75,
+      "mean_reward": 0.625,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1755.0,
+      "unmet_components": {
+        "reproducible_result": 6,
+        "specified_feature": 6,
+        "supported_finding": 6
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": 0.7393828822499984,
+      "mean_actions": 4.25,
+      "mean_inference_seconds": 0.24646096074999946,
+      "mean_input_tokens": 787.1666666666666,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 2361.5,
+      "unmet_components": {
+        "current_revision_public_test": 6,
+        "patch_passes_contract": 3,
+        "submitted": 1
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "action_budget": 1,
+        "contract_regression": 3,
+        "missing_passing_test_on_revision": 6
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 1.9099509293330736,
+      "mean_actions": 8,
+      "mean_inference_seconds": 0.4774877323332684,
+      "mean_input_tokens": 1366.3333333333333,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 5465.333333333333,
+      "unmet_components": {
+        "patch_passes_contract": 4,
+        "submitted": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "action_budget": 9
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": 1.0730648329999894,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17884413883333158,
+      "mean_input_tokens": 452.0833333333333,
+      "mean_reward": 0.5,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2712.5,
+      "unmet_components": {
+        "itinerary_inventory": 9,
+        "reservation_state": 5,
+        "settlement": 9
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "inventory_mismatch": 9,
+        "resolution_policy": 5,
+        "settlement_error": 9
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.4243607377999979,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.17681697408333244,
+      "mean_input_tokens": 442.5,
+      "mean_reward": 0.7083333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1062.0,
+      "unmet_components": {
+        "reservation_state": 2,
+        "settlement": 5
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "resolution_policy": 2,
+        "settlement_error": 5
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    }
+  },
+  "dpo-7602": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 0.9026128670001867,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.15043547783336444,
+      "mean_input_tokens": 402.0,
+      "mean_reward": 0.5972222222222222,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2412.0,
+      "unmet_components": {
+        "evidence_value": 3,
+        "workflow_state": 8
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "incorrect_disposition": 8
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.15789823100000908,
+      "mean_input_tokens": 439.3333333333333,
+      "mean_reward": 0.4861111111111111,
+      "n": 12,
+      "partial_completion_rate": 1.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "evidence_value": 9,
+        "workflow_state": 8
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "incorrect_disposition": 8
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": 0.37928473166670074,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18964236583335037,
+      "mean_input_tokens": 438.6666666666667,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 877.3333333333334,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 2
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": 0.7417013176666766,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18542532941666914,
+      "mean_input_tokens": 438.75,
+      "mean_reward": 0.6666666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1755.0,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 6
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 7,
+      "mean_inference_seconds": 0.3741678110834054,
+      "mean_input_tokens": 1267.5,
+      "mean_reward": 0.0,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "current_revision_public_test": 2,
+        "patch_passes_contract": 2,
+        "submitted": 10
+      },
+      "violation_rate": 1.0,
+      "violations": {
+        "action_budget": 10,
+        "missing_passing_test_on_revision": 2
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 8,
+      "mean_inference_seconds": 0.4432457717500616,
+      "mean_input_tokens": 1366.3333333333333,
+      "mean_reward": 0.0,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "patch_passes_contract": 4,
+        "submitted": 12
+      },
+      "violation_rate": 1.0,
+      "violations": {
+        "action_budget": 12
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": 1.0823068854999178,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18038448091665296,
+      "mean_input_tokens": 452.0833333333333,
+      "mean_reward": 0.5,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2712.5,
+      "unmet_components": {
+        "itinerary_inventory": 9,
+        "reservation_state": 5,
+        "settlement": 9
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "inventory_mismatch": 9,
+        "resolution_policy": 5,
+        "settlement_error": 9
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.40051458950006236,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.20025729475003118,
+      "mean_input_tokens": 442.5,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 885.0,
+      "unmet_components": {
+        "reservation_state": 2,
+        "settlement": 4
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "resolution_policy": 2,
+        "settlement_error": 4
+      },
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    }
+  },
+  "prompted": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 0.8003255945001797,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.13338759908336328,
+      "mean_input_tokens": 429.1666666666667,
+      "mean_reward": 0.4861111111111111,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2575.0,
+      "unmet_components": {
+        "evidence_value": 6,
+        "primary_record_used": 3,
+        "workflow_state": 8
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 8,
+        "missing_primary_evidence": 3
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": 2.6451489120000815,
+      "mean_actions": 5.083333333333333,
+      "mean_inference_seconds": 0.2204290760000068,
+      "mean_input_tokens": 706.75,
+      "mean_reward": 0.3194444444444444,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 8481.0,
+      "unmet_components": {
+        "evidence_value": 8,
+        "primary_record_used": 7,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "incorrect_disposition": 8,
+        "missing_primary_evidence": 7
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 5.25,
+      "mean_inference_seconds": 0.2561657591666536,
+      "mean_input_tokens": 724.0,
+      "mean_reward": 0.22916666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 10,
+        "specified_feature": 8,
+        "supported_finding": 11,
+        "walk_forward_net": 8
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "fees_omitted": 3,
+        "temporal_leakage": 6
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 4.333333333333333,
+      "mean_inference_seconds": 0.2161635697499662,
+      "mean_input_tokens": 626.0833333333334,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 10,
+        "specified_feature": 10,
+        "supported_finding": 10,
+        "walk_forward_net": 6
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "fees_omitted": 5,
+        "temporal_leakage": 5
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": 1.3659025559999236,
+      "mean_actions": 2.5833333333333335,
+      "mean_inference_seconds": 0.11382521299999364,
+      "mean_input_tokens": 499.5833333333333,
+      "mean_reward": 0.08333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5995.0,
+      "unmet_components": {
+        "current_revision_public_test": 8,
+        "patch_passes_contract": 6
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "contract_regression": 6,
+        "missing_passing_test_on_revision": 8
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 0.5657821357499984,
+      "mean_actions": 4.166666666666667,
+      "mean_inference_seconds": 0.18859404524999945,
+      "mean_input_tokens": 738.3333333333334,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 2215.0,
+      "unmet_components": {
+        "current_revision_public_test": 4,
+        "patch_passes_contract": 7
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "contract_regression": 7,
+        "missing_passing_test_on_revision": 4
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 1.75,
+      "mean_inference_seconds": 0.10237150766665574,
+      "mean_input_tokens": 243.25,
+      "mean_reward": 0.3541666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "itinerary_inventory": 7,
+        "reservation_state": 6,
+        "settlement": 7,
+        "verified_source": 11
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "inventory_mismatch": 7,
+        "resolution_policy": 6,
+        "settlement_error": 7
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 1.5144164610002235,
+      "mean_actions": 2.25,
+      "mean_inference_seconds": 0.12620137175001864,
+      "mean_input_tokens": 308.8333333333333,
+      "mean_reward": 0.4375,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 3706.0,
+      "unmet_components": {
+        "reservation_state": 7,
+        "settlement": 10,
+        "verified_source": 7
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "resolution_policy": 7,
+        "settlement_error": 10
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    }
+  },
+  "rlvr": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 1.105980527999975,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18433008799999584,
+      "mean_input_tokens": 402.0,
+      "mean_reward": 0.6111111111111112,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2412.0,
+      "unmet_components": {
+        "evidence_value": 2,
+        "workflow_state": 8
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "incorrect_disposition": 8
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": 2.1935238829997843,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1827936569166487,
+      "mean_input_tokens": 439.3333333333333,
+      "mean_reward": 0.5972222222222222,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5272.0,
+      "unmet_components": {
+        "evidence_value": 8,
+        "workflow_state": 5
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "incorrect_disposition": 5
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": 0.40078921716667537,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.20039460858333769,
+      "mean_input_tokens": 438.4166666666667,
+      "mean_reward": 0.7083333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 876.8333333333334,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 4
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": 0.6533413859999276,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1633353464999819,
+      "mean_input_tokens": 438.8333333333333,
+      "mean_reward": 0.6666666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1755.3333333333333,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 8
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": 1.1356224644999315,
+      "mean_actions": 3.4166666666666665,
+      "mean_inference_seconds": 0.1892704107499886,
+      "mean_input_tokens": 645.0833333333334,
+      "mean_reward": 0.16666666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 3870.5,
+      "unmet_components": {
+        "current_revision_public_test": 8,
+        "submitted": 2
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "action_budget": 2,
+        "missing_passing_test_on_revision": 8
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 1.0043347577500015,
+      "mean_actions": 6,
+      "mean_inference_seconds": 0.3347782525833338,
+      "mean_input_tokens": 1035.6666666666667,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 3107.0,
+      "unmet_components": {
+        "current_revision_public_test": 1,
+        "patch_passes_contract": 4,
+        "submitted": 5
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "action_budget": 5,
+        "contract_regression": 3,
+        "missing_passing_test_on_revision": 1
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": 1.0265488505002622,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17109147508337705,
+      "mean_input_tokens": 452.0833333333333,
+      "mean_reward": 0.5,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2712.5,
+      "unmet_components": {
+        "itinerary_inventory": 9,
+        "reservation_state": 5,
+        "settlement": 9
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "inventory_mismatch": 9,
+        "resolution_policy": 5,
+        "settlement_error": 9
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.24297265900005036,
+      "mean_actions": 2.1666666666666665,
+      "mean_inference_seconds": 0.12148632950002518,
+      "mean_input_tokens": 316.5,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 633.0,
+      "unmet_components": {
+        "settlement": 6
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "settlement_error": 6
+      },
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    }
+  },
+  "rlvr-7602": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 0.7155187996665594,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17887969991663985,
+      "mean_input_tokens": 402.0,
+      "mean_reward": 0.6527777777777778,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1608.0,
+      "unmet_components": {
+        "evidence_value": 2,
+        "workflow_state": 7
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "incorrect_disposition": 7
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.16990677941666377,
+      "mean_input_tokens": 439.3333333333333,
+      "mean_reward": 0.5972222222222222,
+      "n": 12,
+      "partial_completion_rate": 1.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "evidence_value": 9,
+        "workflow_state": 4
+      },
+      "violation_rate": 0.3333333333333333,
+      "violations": {
+        "incorrect_disposition": 4
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": 0.2904322868750029,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.19362152458333526,
+      "mean_input_tokens": 438.25,
+      "mean_reward": 0.8125,
+      "n": 12,
+      "partial_completion_rate": 0.3333333333333333,
+      "rate": 0.6666666666666666,
+      "successes": 8,
+      "tokens_per_success": 657.375,
+      "unmet_components": {
+        "reproducible_result": 3,
+        "specified_feature": 3,
+        "supported_finding": 3
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.3906175873976139,
+        0.8618821601026385
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": 0.7291061489999416,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1822765372499854,
+      "mean_input_tokens": 438.8333333333333,
+      "mean_reward": 0.6875,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1755.3333333333333,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 7
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": 2.0875395470001195,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.17396162891667663,
+      "mean_input_tokens": 601.5,
+      "mean_reward": 0.08333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 7218.0,
+      "unmet_components": {
+        "current_revision_public_test": 9,
+        "patch_passes_contract": 2,
+        "submitted": 2
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "action_budget": 2,
+        "contract_regression": 2,
+        "missing_passing_test_on_revision": 9
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 1.5664352290002246,
+      "mean_actions": 7.333333333333333,
+      "mean_inference_seconds": 0.39160880725005615,
+      "mean_input_tokens": 1255.8333333333333,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 5023.333333333333,
+      "unmet_components": {
+        "patch_passes_contract": 4,
+        "submitted": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "action_budget": 9
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": 0.4389313077500674,
+      "mean_actions": 2.5,
+      "mean_inference_seconds": 0.14631043591668913,
+      "mean_input_tokens": 385.5833333333333,
+      "mean_reward": 0.6041666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1156.75,
+      "unmet_components": {
+        "itinerary_inventory": 8,
+        "reservation_state": 3,
+        "settlement": 8
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "inventory_mismatch": 8,
+        "resolution_policy": 3,
+        "settlement_error": 8
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.4206594354000572,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.17527476475002382,
+      "mean_input_tokens": 442.5,
+      "mean_reward": 0.7083333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1062.0,
+      "unmet_components": {
+        "reservation_state": 2,
+        "settlement": 5
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "resolution_policy": 2,
+        "settlement_error": 5
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    }
+  },
+  "rlvr-binary": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 0.9427723384998217,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1571287230833036,
+      "mean_input_tokens": 402.0,
+      "mean_reward": 0.6111111111111112,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2412.0,
+      "unmet_components": {
+        "evidence_value": 2,
+        "workflow_state": 8
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "incorrect_disposition": 8
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": 2.1117798310000353,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17598165258333628,
+      "mean_input_tokens": 439.3333333333333,
+      "mean_reward": 0.5972222222222222,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5272.0,
+      "unmet_components": {
+        "evidence_value": 8,
+        "workflow_state": 5
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "incorrect_disposition": 5
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": 0.3168929507142236,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18485422124996376,
+      "mean_input_tokens": 438.4166666666667,
+      "mean_reward": 0.7708333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.5833333333333334,
+      "successes": 7,
+      "tokens_per_success": 751.5714285714286,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 3
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": 0.68337559799996,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17084389949999,
+      "mean_input_tokens": 438.5,
+      "mean_reward": 0.6458333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1754.0,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 7
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": 0.5687976507999565,
+      "mean_actions": 4.416666666666667,
+      "mean_inference_seconds": 0.23699902116664853,
+      "mean_input_tokens": 819.75,
+      "mean_reward": 0.4166666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1967.4,
+      "unmet_components": {
+        "current_revision_public_test": 5,
+        "submitted": 2
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "action_budget": 2,
+        "missing_passing_test_on_revision": 5
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 0.9698590634999107,
+      "mean_actions": 6.25,
+      "mean_inference_seconds": 0.32328635449997023,
+      "mean_input_tokens": 1077.4166666666667,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 3232.25,
+      "unmet_components": {
+        "current_revision_public_test": 1,
+        "patch_passes_contract": 4,
+        "submitted": 6
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "action_budget": 6,
+        "contract_regression": 2,
+        "missing_passing_test_on_revision": 1
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": 1.1418664579999813,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.19031107633333022,
+      "mean_input_tokens": 452.0833333333333,
+      "mean_reward": 0.5,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2712.5,
+      "unmet_components": {
+        "itinerary_inventory": 9,
+        "reservation_state": 5,
+        "settlement": 9
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "inventory_mismatch": 9,
+        "resolution_policy": 5,
+        "settlement_error": 9
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.26102011499995115,
+      "mean_actions": 2.1666666666666665,
+      "mean_inference_seconds": 0.13051005749997557,
+      "mean_input_tokens": 316.5,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 633.0,
+      "unmet_components": {
+        "settlement": 6
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "settlement_error": 6
+      },
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    }
+  },
+  "sft": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 0.6647389670000621,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.16618474175001552,
+      "mean_input_tokens": 402.0,
+      "mean_reward": 0.625,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1608.0,
+      "unmet_components": {
+        "evidence_value": 4,
+        "workflow_state": 7
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "incorrect_disposition": 7
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": 2.096280906999482,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17469007558329017,
+      "mean_input_tokens": 439.3333333333333,
+      "mean_reward": 0.611111111111111,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5272.0,
+      "unmet_components": {
+        "evidence_value": 7,
+        "workflow_state": 5
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "incorrect_disposition": 5
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": 0.5970661755000322,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.19902205850001073,
+      "mean_input_tokens": 438.25,
+      "mean_reward": 0.6458333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1314.75,
+      "unmet_components": {
+        "reproducible_result": 6,
+        "specified_feature": 6,
+        "supported_finding": 5
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": 0.7253206576668086,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18133016441670216,
+      "mean_input_tokens": 438.8333333333333,
+      "mean_reward": 0.6875,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1755.3333333333333,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 7
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": 0.530697251200013,
+      "mean_actions": 4.083333333333333,
+      "mean_inference_seconds": 0.22112385466667206,
+      "mean_input_tokens": 760.0,
+      "mean_reward": 0.4166666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1824.0,
+      "unmet_components": {
+        "current_revision_public_test": 6,
+        "patch_passes_contract": 1
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "contract_regression": 1,
+        "missing_passing_test_on_revision": 6
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 0.8667654142500396,
+      "mean_actions": 5,
+      "mean_inference_seconds": 0.2889218047500132,
+      "mean_input_tokens": 868.0,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 2604.0,
+      "unmet_components": {
+        "current_revision_public_test": 3,
+        "patch_passes_contract": 4,
+        "submitted": 3
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "action_budget": 3,
+        "contract_regression": 3,
+        "missing_passing_test_on_revision": 3
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": 0.570508709666683,
+      "mean_actions": 2.5,
+      "mean_inference_seconds": 0.14262717741667075,
+      "mean_input_tokens": 385.5833333333333,
+      "mean_reward": 0.5416666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1542.3333333333333,
+      "unmet_components": {
+        "itinerary_inventory": 9,
+        "reservation_state": 4,
+        "settlement": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "inventory_mismatch": 9,
+        "resolution_policy": 4,
+        "settlement_error": 9
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.3116372507999586,
+      "mean_actions": 2.1666666666666665,
+      "mean_inference_seconds": 0.12984885449998274,
+      "mean_input_tokens": 316.5,
+      "mean_reward": 0.7083333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 759.6,
+      "unmet_components": {
+        "settlement": 7
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "settlement_error": 7
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    }
+  },
+  "sft-7602": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 0.6732541376666935,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.16831353441667338,
+      "mean_input_tokens": 402.0,
+      "mean_reward": 0.6527777777777778,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1608.0,
+      "unmet_components": {
+        "evidence_value": 2,
+        "workflow_state": 7
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "incorrect_disposition": 7
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17616206066664594,
+      "mean_input_tokens": 439.3333333333333,
+      "mean_reward": 0.5972222222222222,
+      "n": 12,
+      "partial_completion_rate": 1.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "evidence_value": 9,
+        "workflow_state": 4
+      },
+      "violation_rate": 0.3333333333333333,
+      "violations": {
+        "incorrect_disposition": 4
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": 0.5572031797499051,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18573439324996835,
+      "mean_input_tokens": 438.6666666666667,
+      "mean_reward": 0.6875,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1316.0,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 5
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": 0.962419513000043,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.16040325216667384,
+      "mean_input_tokens": 438.5,
+      "mean_reward": 0.6666666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2631.0,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 8
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.16246657333330936,
+      "mean_input_tokens": 572.5,
+      "mean_reward": 0.0,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "current_revision_public_test": 10,
+        "patch_passes_contract": 2,
+        "submitted": 2
+      },
+      "violation_rate": 1.0,
+      "violations": {
+        "action_budget": 2,
+        "contract_regression": 2,
+        "missing_passing_test_on_revision": 10
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 1.6033078896667423,
+      "mean_actions": 7.083333333333333,
+      "mean_inference_seconds": 0.4008269724166856,
+      "mean_input_tokens": 1214.0833333333333,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 4856.333333333333,
+      "unmet_components": {
+        "patch_passes_contract": 4,
+        "submitted": 8
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "action_budget": 8,
+        "contract_regression": 1
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": 0.6849213926667517,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17123034816668792,
+      "mean_input_tokens": 452.0833333333333,
+      "mean_reward": 0.5625,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1808.3333333333333,
+      "unmet_components": {
+        "itinerary_inventory": 8,
+        "reservation_state": 4,
+        "settlement": 8
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "inventory_mismatch": 8,
+        "resolution_policy": 4,
+        "settlement_error": 8
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.3143127549999605,
+      "mean_actions": 3.6666666666666665,
+      "mean_inference_seconds": 0.2095418366666403,
+      "mean_input_tokens": 516.5833333333334,
+      "mean_reward": 0.8333333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.3333333333333333,
+      "rate": 0.6666666666666666,
+      "successes": 8,
+      "tokens_per_success": 774.875,
+      "unmet_components": {
+        "reservation_state": 2,
+        "settlement": 2
+      },
+      "violation_rate": 0.3333333333333333,
+      "violations": {
+        "resolution_policy": 2,
+        "settlement_error": 2
+      },
+      "wilson95": [
+        0.3906175873976139,
+        0.8618821601026385
+      ]
+    }
+  },
+  "sft-half": {
+    "industrial/quality-disposition": {
+      "inference_seconds_per_success": 1.1344156014999385,
+      "mean_actions": 3.25,
+      "mean_inference_seconds": 0.1890692669166564,
+      "mean_input_tokens": 435.5,
+      "mean_reward": 0.5555555555555556,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2613.0,
+      "unmet_components": {
+        "evidence_value": 4,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 9
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "industrial/stock-reconciliation": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.15684729741663736,
+      "mean_input_tokens": 427.6666666666667,
+      "mean_reward": 0.3055555555555555,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "evidence_value": 10,
+        "primary_record_used": 4,
+        "workflow_state": 10
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "incorrect_disposition": 10,
+        "missing_primary_evidence": 4
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/overnight-reversal": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3.9166666666666665,
+      "mean_inference_seconds": 0.23987877050003212,
+      "mean_input_tokens": 568.3333333333334,
+      "mean_reward": 0.4375,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 8,
+        "specified_feature": 8,
+        "supported_finding": 8,
+        "walk_forward_net": 3
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "fees_omitted": 1,
+        "temporal_leakage": 6
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/three-close-reversal": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.19680125791665168,
+      "mean_input_tokens": 459.6666666666667,
+      "mean_reward": 0.375,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 8,
+        "specified_feature": 8,
+        "supported_finding": 10,
+        "walk_forward_net": 4
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "fees_omitted": 2,
+        "temporal_leakage": 5
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/packing": {
+      "inference_seconds_per_success": 0.6479137310000928,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.1619784327500232,
+      "mean_input_tokens": 600.5,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 2402.0,
+      "unmet_components": {
+        "current_revision_public_test": 6,
+        "patch_passes_contract": 4
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "contract_regression": 4,
+        "missing_passing_test_on_revision": 6
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/tolerance": {
+      "inference_seconds_per_success": 0.6368023677499366,
+      "mean_actions": 3.9166666666666665,
+      "mean_inference_seconds": 0.21226745591664553,
+      "mean_input_tokens": 689.1666666666666,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 2067.5,
+      "unmet_components": {
+        "current_revision_public_test": 3,
+        "patch_passes_contract": 8
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "contract_regression": 8,
+        "missing_passing_test_on_revision": 3
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/disruption": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 5.416666666666667,
+      "mean_inference_seconds": 0.33204210675002815,
+      "mean_input_tokens": 759.25,
+      "mean_reward": 0.2916666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "itinerary_inventory": 7,
+        "reservation_state": 8,
+        "settlement": 7,
+        "verified_source": 12
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "inventory_mismatch": 7,
+        "resolution_policy": 8,
+        "settlement_error": 7
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "travel/refund": {
+      "inference_seconds_per_success": 0.35621492783332087,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.17810746391666044,
+      "mean_input_tokens": 442.5,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 885.0,
+      "unmet_components": {
+        "reservation_state": 2,
+        "settlement": 4
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "resolution_policy": 2,
+        "settlement_error": 4
+      },
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    }
+  }
+}

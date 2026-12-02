@@ -1,0 +1,37 @@
+{
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "elapsed_s": 39.65426719599998,
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "input_tokens_processed_including_reference": 83861,
+  "libraries": {
+    "peft": "0.15.2",
+    "safetensors": "0.5.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.51.3"
+  },
+  "lr": 8e-05,
+  "manifest_sha256": "ad1c5f4b211504e85176470c139db4236db01dbd729cc46e4fc984349cb31872",
+  "optimizer_steps": 16,
+  "parent_weights_sha256": "b2068bdb8a1048c8326c9a9052e91a9f905043bbe291568ec07600dcac1c7cda",
+  "peak_cuda_bytes_allocated": 2050307072,
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "protocol_sha256": "16f3dc58557407d68ce4d45726509a88241ec16818d89c76da445ce421c78f8a",
+  "python": "3.12.16",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "sampled_trajectories": 128,
+  "seed": 7601,
+  "trainable_parameters": 270336,
+  "training_data": {
+    "demonstrations": 202,
+    "pairs_sha256": "3d1041e24a01e5036a3154474a090dae20fcfd6137fca273d710ff3f4cea0985",
+    "preferences": 104,
+    "sft_sha256": "5e8892d7ff4e267a8beafb53b75c3a9e46f7d66749c84de40dc5b00c88af0597",
+    "source_manifest_sha256": "ad1c5f4b211504e85176470c139db4236db01dbd729cc46e4fc984349cb31872",
+    "synthetic": true,
+    "train_scenarios": 72
+  },
+  "variant": "rlvr-binary",
+  "weights_sha256": "353ec8830c19bcd0a216283f70382f5d99287ff78a4ae9ec4b7df43e591cefda",
+  "zero_reward_variance_groups": 16
+}

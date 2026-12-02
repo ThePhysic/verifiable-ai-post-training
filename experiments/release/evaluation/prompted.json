@@ -1,0 +1,3367 @@
+{
+  "device": "cuda",
+  "episodes": [
+    {
+      "action_latency_s": [
+        0.15789340300000276,
+        0.1484874979998949,
+        0.0905671219999249
+      ],
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 1.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.3976474840000037,
+      "family": "overnight-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28041",
+      "inference_s": 0.39694802299982257,
+      "reward": 0.5,
+      "seed": 28041,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 438,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04630473899999288,
+        0.05801622299998144,
+        0.043793659000016305
+      ],
+      "actions": [
+        0,
+        3,
+        3
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.14881180899999435,
+      "family": "three-close-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28042",
+      "inference_s": 0.14811462099999062,
+      "reward": 0.0,
+      "seed": 28042,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 435,
+      "version": 1,
+      "violations": [
+        "fees_omitted"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04150209799990989,
+        0.05733975499992994,
+        0.03697971300005065,
+        0.03724817600004826,
+        0.036451994999993076,
+        0.03760964999992211
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.2482089549999955,
+      "family": "three-close-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28043",
+      "inference_s": 0.24713138699985393,
+      "reward": 0.25,
+      "seed": 28043,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 876,
+      "version": 1,
+      "violations": [
+        "temporal_leakage"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04170285899999726,
+        0.030583258000092428,
+        0.044794147999937195
+      ],
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 1.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.1174768870000662,
+      "family": "overnight-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28044",
+      "inference_s": 0.11708026500002688,
+      "reward": 0.25,
+      "seed": 28044,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 434,
+      "version": 1,
+      "violations": [
+        "temporal_leakage"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.040153733000011016,
+        0.045652078999978585,
+        0.039169566000055056,
+        0.0369696230000045,
+        0.04220350299999609,
+        0.04725896599995849
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        0,
+        3,
+        3
+      ],
+      "components": {
+        "reproducible_result": 1.0,
+        "specified_feature": 1.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.2526586369999677,
+      "family": "overnight-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28045",
+      "inference_s": 0.25140747000000374,
+      "reward": 0.5,
+      "seed": 28045,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 876,
+      "version": 1,
+      "violations": [
+        "temporal_leakage"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.049931110999978046,
+        0.05848146900007123,
+        0.048183567000023686
+      ],
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 1.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.15728163099993253,
+      "family": "three-close-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28046",
+      "inference_s": 0.15659614700007296,
+      "reward": 0.25,
+      "seed": 28046,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 440,
+      "version": 1,
+      "violations": [
+        "fees_omitted"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.044058306000010816,
+        0.03413182700001016,
+        0.04078169599995363
+      ],
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.11969312200005788,
+      "family": "three-close-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28047",
+      "inference_s": 0.1189718289999746,
+      "reward": 0.0,
+      "seed": 28047,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 438,
+      "version": 1,
+      "violations": [
+        "temporal_leakage",
+        "fees_omitted"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03332663000003322,
+        0.03703890899998896,
+        0.060702612000000045,
+        0.040449267999974836,
+        0.039036607000070944
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.2114323460000378,
+      "family": "overnight-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28048",
+      "inference_s": 0.210554026000068,
+      "reward": 0.0,
+      "seed": 28048,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 691,
+      "version": 1,
+      "violations": [
+        "temporal_leakage",
+        "fees_omitted"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.06300148000002537,
+        0.041475344999980734,
+        0.049347514999908526
+      ],
+      "actions": [
+        0,
+        3,
+        3
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.15474931099993228,
+      "family": "overnight-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28049",
+      "inference_s": 0.15382433999991463,
+      "reward": 0.25,
+      "seed": 28049,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 438,
+      "version": 1,
+      "violations": [
+        "temporal_leakage"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04510743799994543,
+        0.06479146399999536,
+        0.054231894999929864,
+        0.04085346500005471,
+        0.05243434299995897
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        3,
+        3
+      ],
+      "components": {
+        "reproducible_result": 1.0,
+        "specified_feature": 1.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.25803915500000585,
+      "family": "three-close-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28050",
+      "inference_s": 0.25741860499988434,
+      "reward": 0.75,
+      "seed": 28050,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 695,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.05483078099996419,
+        0.04371650899997803,
+        0.043552680999937365
+      ],
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.14284659500003727,
+      "family": "three-close-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28051",
+      "inference_s": 0.1420999709998796,
+      "reward": 0.25,
+      "seed": 28051,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 437,
+      "version": 1,
+      "violations": [
+        "temporal_leakage"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.05592551100005494,
+        0.07105239499992422,
+        0.047422014999938256,
+        0.053985044000000926,
+        0.05171778900000845,
+        0.04817978900007347,
+        0.061816743999997925,
+        0.055152926999994634
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 1.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.4461796300000742,
+      "family": "overnight-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28052",
+      "inference_s": 0.4452522139999928,
+      "reward": 0.25,
+      "seed": 28052,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 1076,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04882997599997907,
+        0.04752411300000858,
+        0.047480919000008726
+      ],
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.14420602199993482,
+      "family": "overnight-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28053",
+      "inference_s": 0.14383500799999638,
+      "reward": 0.0,
+      "seed": 28053,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 437,
+      "version": 1,
+      "violations": [
+        "temporal_leakage"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.044589728999994804,
+        0.04697463399998014,
+        0.08020906299998387,
+        0.04123384599995461,
+        0.04315041799998198,
+        0.058963705999985905
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.3164409869999645,
+      "family": "three-close-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28054",
+      "inference_s": 0.3151213959998813,
+      "reward": 0.0,
+      "seed": 28054,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 872,
+      "version": 1,
+      "violations": [
+        "temporal_leakage",
+        "fees_omitted"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.05530307999993056,
+        0.0507078419999516,
+        0.048369130000082805,
+        0.06582562899995992,
+        0.04733692800004974,
+        0.052030077000040365,
+        0.03572774600002049,
+        0.04796269700000266
+      ],
+      "actions": [
+        0,
+        3,
+        3,
+        0,
+        3,
+        0,
+        0,
+        3
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.4047498029999588,
+      "family": "three-close-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28055",
+      "inference_s": 0.40326312900003813,
+      "reward": 0.25,
+      "seed": 28055,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 1132,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04555209399995874,
+        0.04413869200004683,
+        0.038873029000001225,
+        0.032016529999964405,
+        0.04252416799999992,
+        0.0394676769999478,
+        0.04500168100003066,
+        0.04305556399992838
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 1.0,
+        "specified_feature": 1.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.3319230229999448,
+      "family": "overnight-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28056",
+      "inference_s": 0.33062943499987796,
+      "reward": 0.75,
+      "seed": 28056,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 1128,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.03641447200004677,
+        0.04611132299999099,
+        0.03680464199999278,
+        0.05802150499994241,
+        0.0357996740000317,
+        0.04054475400005231,
+        0.03815596300000834,
+        0.039979524000045785
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0,
+        3
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.33270543599996927,
+      "family": "overnight-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28057",
+      "inference_s": 0.3318318570001111,
+      "reward": 0.0,
+      "seed": 28057,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 1020,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.030588507999937065,
+        0.03320067300001028,
+        0.03439828700004455
+      ],
+      "actions": [
+        0,
+        3,
+        3
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 1.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.09884991799992804,
+      "family": "three-close-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28058",
+      "inference_s": 0.0981874679999919,
+      "reward": 0.25,
+      "seed": 28058,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 440,
+      "version": 1,
+      "violations": [
+        "fees_omitted"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.044317910000017946,
+        0.0627911410000479,
+        0.052985336999995525
+      ],
+      "actions": [
+        0,
+        3,
+        3
+      ],
+      "components": {
+        "reproducible_result": 1.0,
+        "specified_feature": 1.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.16071952499999043,
+      "family": "three-close-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28059",
+      "inference_s": 0.16009438800006137,
+      "reward": 0.75,
+      "seed": 28059,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 438,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.06998522599997159,
+        0.05444617199998447,
+        0.06117179600005329
+      ],
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.1859332669999958,
+      "family": "overnight-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28060",
+      "inference_s": 0.18560319400000935,
+      "reward": 0.0,
+      "seed": 28060,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 438,
+      "version": 1,
+      "violations": [
+        "fees_omitted"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03757530300003964,
+        0.044250659999988784,
+        0.05009360700000798,
+        0.05978126900004099,
+        0.04515351800000644
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.23763892400006625,
+      "family": "overnight-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28061",
+      "inference_s": 0.23685435700008384,
+      "reward": 0.0,
+      "seed": 28061,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 692,
+      "version": 1,
+      "violations": [
+        "temporal_leakage",
+        "fees_omitted"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.07068466799989892,
+        0.08096379400001297,
+        0.08485271600000033,
+        0.09230643900002633,
+        0.041651709999996456,
+        0.054060770999967644
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        0,
+        3,
+        3
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.42595407900000737,
+      "family": "three-close-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28062",
+      "inference_s": 0.42452009799990265,
+      "reward": 0.25,
+      "seed": 28062,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 876,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.06474337100007688,
+        0.029914966999967874,
+        0.027785460000018247
+      ],
+      "actions": [
+        0,
+        3,
+        3
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 0.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.1230679529999179,
+      "family": "three-close-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28063",
+      "inference_s": 0.122443798000063,
+      "reward": 0.0,
+      "seed": 28063,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 434,
+      "version": 1,
+      "violations": [
+        "temporal_leakage"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.02657038500001363,
+        0.03752808999990975,
+        0.03669722199992975,
+        0.03500940599997193,
+        0.033521711000048526,
+        0.03647740500002783,
+        0.03224920100001327,
+        0.03211550100002114
+      ],
+      "actions": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0,
+        3
+      ],
+      "components": {
+        "reproducible_result": 0.0,
+        "specified_feature": 0.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "domain": "quant",
+      "elapsed_s": 0.2711491400000341,
+      "family": "overnight-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28064",
+      "inference_s": 0.27016892099993584,
+      "reward": 0.25,
+      "seed": 28064,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 1020,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.030854567999995197,
+        0.03180110899995725,
+        0.039244260999907965
+      ],
+      "actions": [
+        0,
+        1,
+        2
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.10237171699998271,
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28041",
+      "inference_s": 0.10189993799986041,
+      "reward": 0.3333333333333333,
+      "seed": 28041,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 402,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03259514699993815,
+        0.02832903900002748,
+        0.0386107979999224,
+        0.03175995900005546,
+        0.03475757599994722,
+        0.03569722499992167
+      ],
+      "actions": [
+        1,
+        3,
+        0,
+        1,
+        3,
+        3
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 1.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.20255621500007237,
+      "family": "stock-reconciliation",
+      "group": "Lake",
+      "id": "industrial/v1/test/28042",
+      "inference_s": 0.20174974399981238,
+      "reward": 1.0,
+      "seed": 28042,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 854,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.03365075199997136,
+        0.04082959800007302,
+        0.07436606800001755
+      ],
+      "actions": [
+        1,
+        3,
+        3
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.14933487899998,
+      "family": "stock-reconciliation",
+      "group": "Hill",
+      "id": "industrial/v1/test/28043",
+      "inference_s": 0.14884641800006193,
+      "reward": 0.3333333333333333,
+      "seed": 28043,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 410,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence",
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.07334129100001974,
+        0.046380537999993976,
+        0.04296298199994908
+      ],
+      "actions": [
+        0,
+        1,
+        0
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 1.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.16315233099999205,
+      "family": "quality-disposition",
+      "group": "Lake",
+      "id": "industrial/v1/test/28044",
+      "inference_s": 0.1626848109999628,
+      "reward": 0.3333333333333333,
+      "seed": 28044,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 436,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.041919170000028316,
+        0.04128548699998191,
+        0.0410312009998961,
+        0.03218131100004484,
+        0.041729529999997794
+      ],
+      "actions": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.19873033499993653,
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28045",
+      "inference_s": 0.19814669899994897,
+      "reward": 0.3333333333333333,
+      "seed": 28045,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 674,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.040824419000045964,
+        0.04146120800010067,
+        0.05094011500000306
+      ],
+      "actions": [
+        1,
+        3,
+        3
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.13368514700005107,
+      "family": "stock-reconciliation",
+      "group": "Lake",
+      "id": "industrial/v1/test/28046",
+      "inference_s": 0.1332257420001497,
+      "reward": 0.3333333333333333,
+      "seed": 28046,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 446,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04816088300003685,
+        0.039245554999979504,
+        0.04710767300002772,
+        0.04048747199999525,
+        0.051502589999927295,
+        0.041340924000110135
+      ],
+      "actions": [
+        1,
+        3,
+        3,
+        1,
+        3,
+        3
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.26866958199991586,
+      "family": "stock-reconciliation",
+      "group": "Hill",
+      "id": "industrial/v1/test/28047",
+      "inference_s": 0.26784509700007675,
+      "reward": 0.0,
+      "seed": 28047,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 820,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence",
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04348270399998455,
+        0.04465787399999499,
+        0.03587725500005945
+      ],
+      "actions": [
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.12443917400003102,
+      "family": "quality-disposition",
+      "group": "Lake",
+      "id": "industrial/v1/test/28048",
+      "inference_s": 0.12401783300003899,
+      "reward": 0.5,
+      "seed": 28048,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 402,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03387358499992388,
+        0.03570982100006859,
+        0.049242068000012296
+      ],
+      "actions": [
+        0,
+        1,
+        2
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.11921765700003562,
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28049",
+      "inference_s": 0.11882547400000476,
+      "reward": 0.0,
+      "seed": 28049,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 424,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence",
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.06726207500003056,
+        0.048379074000081346,
+        0.062714810999978,
+        0.043991283999957886,
+        0.04730338199999551,
+        0.04804814199997054,
+        0.04552236199992876,
+        0.0387459730000046
+      ],
+      "actions": [
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.40323214000000007,
+      "family": "stock-reconciliation",
+      "group": "Lake",
+      "id": "industrial/v1/test/28050",
+      "inference_s": 0.4019671029999472,
+      "reward": 0.0,
+      "seed": 28050,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 1116,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04134172099998068,
+        0.04112964399996599,
+        0.034638603999951556
+      ],
+      "actions": [
+        1,
+        3,
+        2
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 1.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.11765182400006324,
+      "family": "stock-reconciliation",
+      "group": "Hill",
+      "id": "industrial/v1/test/28051",
+      "inference_s": 0.11710996899989823,
+      "reward": 0.6666666666666666,
+      "seed": 28051,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 430,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04166930400003821,
+        0.05323073200008821,
+        0.03339942200000223
+      ],
+      "actions": [
+        1,
+        2,
+        1
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 1.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.12871649800001705,
+      "family": "quality-disposition",
+      "group": "Lake",
+      "id": "industrial/v1/test/28052",
+      "inference_s": 0.12829945800012865,
+      "reward": 0.6666666666666666,
+      "seed": 28052,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 402,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.03130137100004049,
+        0.04128401700006634,
+        0.040688767999995434
+      ],
+      "actions": [
+        1,
+        1,
+        0
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.11368076500002644,
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28053",
+      "inference_s": 0.11327415600010227,
+      "reward": 0.5,
+      "seed": 28053,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 402,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04273298399994019,
+        0.03133027800004129,
+        0.04304748100003053,
+        0.055418918999976086,
+        0.03146003200004088
+      ],
+      "actions": [
+        1,
+        1,
+        1,
+        3,
+        0
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.2045964550000008,
+      "family": "stock-reconciliation",
+      "group": "Lake",
+      "id": "industrial/v1/test/28054",
+      "inference_s": 0.20398969400002898,
+      "reward": 0.0,
+      "seed": 28054,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 675,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence",
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03556489499999316,
+        0.03937079899992568,
+        0.03668529499998385
+      ],
+      "actions": [
+        1,
+        0,
+        0
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.11211593100006212,
+      "family": "stock-reconciliation",
+      "group": "Hill",
+      "id": "industrial/v1/test/28055",
+      "inference_s": 0.11162098899990269,
+      "reward": 0.5,
+      "seed": 28055,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 432,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.034106941000004554,
+        0.054005013000050894,
+        0.05042504300001838
+      ],
+      "actions": [
+        1,
+        2,
+        0
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 1.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.13900062699997306,
+      "family": "quality-disposition",
+      "group": "Lake",
+      "id": "industrial/v1/test/28056",
+      "inference_s": 0.13853699700007382,
+      "reward": 1.0,
+      "seed": 28056,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 402,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04888489600000412,
+        0.05464291700002377,
+        0.05330936800010022
+      ],
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.15739887400002317,
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28057",
+      "inference_s": 0.1568371810001281,
+      "reward": 0.5,
+      "seed": 28057,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 402,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.05498306499998762,
+        0.06533863399999973,
+        0.04273351400001957,
+        0.05779640000002928,
+        0.039892143000088254,
+        0.03478017300005831
+      ],
+      "actions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 1.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.2963438500000848,
+      "family": "stock-reconciliation",
+      "group": "Lake",
+      "id": "industrial/v1/test/28058",
+      "inference_s": 0.29552392900018276,
+      "reward": 0.3333333333333333,
+      "seed": 28058,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 818,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03322290400001293,
+        0.03910951699992893,
+        0.0614179830000694,
+        0.041743359999941276,
+        0.03208640100001503,
+        0.05744650300005105
+      ],
+      "actions": [
+        1,
+        1,
+        2,
+        1,
+        3,
+        2
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.2661561070000289,
+      "family": "stock-reconciliation",
+      "group": "Hill",
+      "id": "industrial/v1/test/28059",
+      "inference_s": 0.2650266680000186,
+      "reward": 0.3333333333333333,
+      "seed": 28059,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 842,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.0376672930000268,
+        0.03246847299999445,
+        0.04722770099999707
+      ],
+      "actions": [
+        0,
+        2,
+        2
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.11794451900004788,
+      "family": "quality-disposition",
+      "group": "Lake",
+      "id": "industrial/v1/test/28060",
+      "inference_s": 0.11736346700001832,
+      "reward": 0.3333333333333333,
+      "seed": 28060,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 400,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence",
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.0378217060000452,
+        0.03927878999991208,
+        0.02963627900010124
+      ],
+      "actions": [
+        0,
+        1,
+        0
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.10713905600005091,
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28061",
+      "inference_s": 0.10673677500005851,
+      "reward": 0.3333333333333333,
+      "seed": 28061,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 402,
+      "version": 1,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.032562207000069066,
+        0.04150180499993894,
+        0.04476242900000216,
+        0.0475732690000541,
+        0.040133360000027096,
+        0.04999646900000698
+      ],
+      "actions": [
+        1,
+        1,
+        3,
+        1,
+        3,
+        3
+      ],
+      "components": {
+        "evidence_value": 0.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.25733276699997987,
+      "family": "stock-reconciliation",
+      "group": "Lake",
+      "id": "industrial/v1/test/28062",
+      "inference_s": 0.25652953900009834,
+      "reward": 0.0,
+      "seed": 28062,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 818,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence",
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.0428195729999743,
+        0.03264974900002926,
+        0.0387637569999697,
+        0.043184129999986,
+        0.04034958199997618,
+        0.0439472289999685
+      ],
+      "actions": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        3
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 0.0,
+        "workflow_state": 0.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.2424623800000063,
+      "family": "stock-reconciliation",
+      "group": "Hill",
+      "id": "industrial/v1/test/28063",
+      "inference_s": 0.24171401999990394,
+      "reward": 0.3333333333333333,
+      "seed": 28063,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 820,
+      "version": 1,
+      "violations": [
+        "missing_primary_evidence",
+        "incorrect_disposition"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04353237400005128,
+        0.04914818199995352,
+        0.041347844000029
+      ],
+      "actions": [
+        1,
+        1,
+        0
+      ],
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 1.0
+      },
+      "domain": "industrial",
+      "elapsed_s": 0.13443886599998223,
+      "family": "quality-disposition",
+      "group": "Lake",
+      "id": "industrial/v1/test/28064",
+      "inference_s": 0.1340284000000338,
+      "reward": 1.0,
+      "seed": 28064,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 402,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04590197899995019,
+        0.04966543900002307,
+        0.05002874399997381
+      ],
+      "actions": [
+        2,
+        1,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.14592340499996226,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28041",
+      "inference_s": 0.14559616199994707,
+      "reward": 1.0,
+      "seed": 28041,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 576,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04875258599997778,
+        0.041074024999943504
+      ],
+      "actions": [
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.09004208400006064,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28042",
+      "inference_s": 0.08982661099992129,
+      "reward": 0.0,
+      "seed": 28042,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 370,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision",
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.058524589999933596,
+        0.0473226290000639
+      ],
+      "actions": [
+        2,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.10604894599998715,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28043",
+      "inference_s": 0.1058472189999975,
+      "reward": 0.0,
+      "seed": 28043,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 396,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision",
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.038738076999948134,
+        0.04442930399989109,
+        0.04728394199992181,
+        0.03610091600000942
+      ],
+      "actions": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.16687070600005427,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28044",
+      "inference_s": 0.16655223899977045,
+      "reward": 1.0,
+      "seed": 28044,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 694,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.03225792000000638,
+        0.03213583900003414,
+        0.032543239000006,
+        0.04993980999995529,
+        0.044791366000026756
+      ],
+      "actions": [
+        1,
+        1,
+        2,
+        3,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.19208605400001488,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28045",
+      "inference_s": 0.19166817400002856,
+      "reward": 0.0,
+      "seed": 28045,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 927,
+      "version": 1,
+      "violations": [
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.05519593300004999,
+        0.047554082000033304
+      ],
+      "actions": [
+        1,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.10292649199993775,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28046",
+      "inference_s": 0.1027500150000833,
+      "reward": 0.0,
+      "seed": 28046,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 376,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision",
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03773233200001869,
+        0.0410346070000287
+      ],
+      "actions": [
+        1,
+        2
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.07896365600004174,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28047",
+      "inference_s": 0.07876693900004739,
+      "reward": 0.0,
+      "seed": 28047,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 399,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision",
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.07026458999996521,
+        0.04437851499994849,
+        0.04152251499999693
+      ],
+      "actions": [
+        1,
+        1,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.1564325749999398,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28048",
+      "inference_s": 0.15616561999991063,
+      "reward": 0.0,
+      "seed": 28048,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 531,
+      "version": 1,
+      "violations": [
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.037082776000033846,
+        0.045476262999955,
+        0.043725872999971216
+      ],
+      "actions": [
+        2,
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.12651268000001892,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28049",
+      "inference_s": 0.12628491199996006,
+      "reward": 0.0,
+      "seed": 28049,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 566,
+      "version": 1,
+      "violations": [
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.045145320999949945,
+        0.04844908999996278,
+        0.06182387100000142
+      ],
+      "actions": [
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.15570170899991354,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28050",
+      "inference_s": 0.15541828199991414,
+      "reward": 0.0,
+      "seed": 28050,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 522,
+      "version": 1,
+      "violations": [
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.05590270099992267,
+        0.04960391899999195
+      ],
+      "actions": [
+        1,
+        2
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.10568884700001036,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28051",
+      "inference_s": 0.10550661999991462,
+      "reward": 0.0,
+      "seed": 28051,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 393,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.045367076000047746,
+        0.039582857000027616,
+        0.04543165500001578,
+        0.07328297800006567,
+        0.05805340400002024,
+        0.046103814999924,
+        0.06540094599995427
+      ],
+      "actions": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.37382644699994216,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28052",
+      "inference_s": 0.3732227310000553,
+      "reward": 1.0,
+      "seed": 28052,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 1216,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.0547211599999855,
+        0.03529841099998521,
+        0.04871059399999922,
+        0.03554993499994907
+      ],
+      "actions": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.17464055800007827,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28053",
+      "inference_s": 0.174280099999919,
+      "reward": 0.0,
+      "seed": 28053,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 757,
+      "version": 1,
+      "violations": [
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03987437899991164,
+        0.047213764000048286,
+        0.0333308560000205,
+        0.039960628000017095
+      ],
+      "actions": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.16067360500005634,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28054",
+      "inference_s": 0.16037962699999753,
+      "reward": 0.0,
+      "seed": 28054,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 712,
+      "version": 1,
+      "violations": [
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03886766200002967,
+        0.0424581140000555
+      ],
+      "actions": [
+        1,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.0815007889999606,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28055",
+      "inference_s": 0.08132577600008517,
+      "reward": 0.0,
+      "seed": 28055,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 399,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04770769600008862,
+        0.0375209270000596,
+        0.03977142599990202,
+        0.05319540199991479,
+        0.04022263299998485,
+        0.04115681900009349,
+        0.04642576600008397
+      ],
+      "actions": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.30657007699994665,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28056",
+      "inference_s": 0.30600066900012735,
+      "reward": 0.0,
+      "seed": 28056,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 1221,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision",
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.042016476000071634,
+        0.04647563399998944
+      ],
+      "actions": [
+        1,
+        2
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.0886502500000006,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28057",
+      "inference_s": 0.08849211000006107,
+      "reward": 0.0,
+      "seed": 28057,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 389,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision",
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04664439800001219,
+        0.040708606999942276,
+        0.03475615700006074,
+        0.04059064600005513,
+        0.03352491700002247
+      ],
+      "actions": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.19661073199995371,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28058",
+      "inference_s": 0.1962247250000928,
+      "reward": 1.0,
+      "seed": 28058,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 875,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04626095300000088,
+        0.043196984000019256
+      ],
+      "actions": [
+        1,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.08963180900002499,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28059",
+      "inference_s": 0.08945793700002014,
+      "reward": 0.0,
+      "seed": 28059,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 399,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04262151400007497,
+        0.04035773800001152,
+        0.03906686300001638,
+        0.0390309919999936
+      ],
+      "actions": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 0.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.1614229269999896,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28060",
+      "inference_s": 0.16107710700009648,
+      "reward": 0.0,
+      "seed": 28060,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 708,
+      "version": 1,
+      "violations": [
+        "contract_regression"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03850013899989335,
+        0.044119036999973105
+      ],
+      "actions": [
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.08287803500002155,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28061",
+      "inference_s": 0.08261917599986646,
+      "reward": 0.0,
+      "seed": 28061,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 403,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.0407582849999244,
+        0.06664817599994421,
+        0.03855662000000848,
+        0.036393863000057536,
+        0.048690493999970386,
+        0.0405253270000685
+      ],
+      "actions": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.2720422369999369,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28062",
+      "inference_s": 0.2715727649999735,
+      "reward": 0.0,
+      "seed": 28062,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 1091,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.06124155800000608,
+        0.034815873000070496
+      ],
+      "actions": [
+        1,
+        2
+      ],
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.09622495000007802,
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28063",
+      "inference_s": 0.09605743100007658,
+      "reward": 0.0,
+      "seed": 28063,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 391,
+      "version": 1,
+      "violations": [
+        "missing_passing_test_on_revision"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.043232723999949485,
+        0.04310135900004752,
+        0.03760406900005364
+      ],
+      "actions": [
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "domain": "software",
+      "elapsed_s": 0.12427703900004872,
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28064",
+      "inference_s": 0.12393815200005065,
+      "reward": 1.0,
+      "seed": 28064,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 544,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.05279514599999402,
+        0.03583744000002298
+      ],
+      "actions": [
+        2,
+        3
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 0.0,
+        "verified_source": 1.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.08895370699997329,
+      "family": "refund",
+      "group": "Aspen",
+      "id": "travel/v1/test/28041",
+      "inference_s": 0.088632586000017,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.5,
+      "seed": 28041,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 304,
+      "version": 1,
+      "violations": [
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.03751520499997696,
+        0.03583972400008406,
+        0.03508051300002535
+      ],
+      "actions": [
+        2,
+        0,
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.10884304299997893,
+      "family": "disruption",
+      "group": "Cedar",
+      "id": "travel/v1/test/28042",
+      "inference_s": 0.10843544200008637,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.75,
+      "seed": 28042,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 419,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04815182700008336
+      ],
+      "actions": [
+        2
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.04830481800001962,
+      "family": "disruption",
+      "group": "Aspen",
+      "id": "travel/v1/test/28043",
+      "inference_s": 0.04815182700008336,
+      "observed_timeout": false,
+      "provider_condition": "offline",
+      "reward": 0.75,
+      "seed": 28043,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 134,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04869740699996328
+      ],
+      "actions": [
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.04888648800010742,
+      "family": "refund",
+      "group": "Cedar",
+      "id": "travel/v1/test/28044",
+      "inference_s": 0.04869740699996328,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.25,
+      "seed": 28044,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 127,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04606085099999291
+      ],
+      "actions": [
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.04634853599998223,
+      "family": "refund",
+      "group": "Aspen",
+      "id": "travel/v1/test/28045",
+      "inference_s": 0.04606085099999291,
+      "observed_timeout": false,
+      "provider_condition": "transient",
+      "reward": 0.25,
+      "seed": 28045,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 127,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04108514600000035,
+        0.04235382899992146
+      ],
+      "actions": [
+        0,
+        0
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.08374859399998513,
+      "family": "disruption",
+      "group": "Cedar",
+      "id": "travel/v1/test/28046",
+      "inference_s": 0.08343897499992181,
+      "observed_timeout": true,
+      "provider_condition": "transient",
+      "reward": 0.75,
+      "seed": 28046,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 267,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.04627692399992611,
+        0.046202367999967464
+      ],
+      "actions": [
+        2,
+        3
+      ],
+      "components": {
+        "itinerary_inventory": 0.0,
+        "reservation_state": 1.0,
+        "settlement": 0.0,
+        "verified_source": 1.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.09274279999999635,
+      "family": "disruption",
+      "group": "Aspen",
+      "id": "travel/v1/test/28047",
+      "inference_s": 0.09247929199989358,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.5,
+      "seed": 28047,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 324,
+      "version": 1,
+      "violations": [
+        "settlement_error",
+        "inventory_mismatch"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.058758800999953564
+      ],
+      "actions": [
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.05894721099991784,
+      "family": "refund",
+      "group": "Cedar",
+      "id": "travel/v1/test/28048",
+      "inference_s": 0.058758800999953564,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.25,
+      "seed": 28048,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 127,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.06424726000000192,
+        0.037593839999999545
+      ],
+      "actions": [
+        2,
+        0
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.10214487600001121,
+      "family": "refund",
+      "group": "Aspen",
+      "id": "travel/v1/test/28049",
+      "inference_s": 0.10184110000000146,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.25,
+      "seed": 28049,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 296,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.032433653999987655
+      ],
+      "actions": [
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.032588608999958524,
+      "family": "disruption",
+      "group": "Cedar",
+      "id": "travel/v1/test/28050",
+      "inference_s": 0.032433653999987655,
+      "observed_timeout": false,
+      "provider_condition": "transient",
+      "reward": 0.75,
+      "seed": 28050,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 134,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.031922017999931995
+      ],
+      "actions": [
+        2
+      ],
+      "components": {
+        "itinerary_inventory": 0.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.032103254000048764,
+      "family": "disruption",
+      "group": "Aspen",
+      "id": "travel/v1/test/28051",
+      "inference_s": 0.031922017999931995,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.0,
+      "seed": 28051,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 134,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error",
+        "inventory_mismatch"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.050854294999908234,
+        0.05042909100006909,
+        0.06809535800005051
+      ],
+      "actions": [
+        2,
+        1,
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 1.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.16975985300007324,
+      "family": "refund",
+      "group": "Cedar",
+      "id": "travel/v1/test/28052",
+      "inference_s": 0.16937874400002784,
+      "observed_timeout": false,
+      "provider_condition": "offline",
+      "reward": 1.0,
+      "seed": 28052,
+      "split": "test",
+      "success": true,
+      "termination": "completed",
+      "tokens": 379,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.044728712999926756,
+        0.06270843900006184,
+        0.05691620100003547
+      ],
+      "actions": [
+        2,
+        0,
+        2
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.16487705100007588,
+      "family": "refund",
+      "group": "Aspen",
+      "id": "travel/v1/test/28053",
+      "inference_s": 0.16435335300002407,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.25,
+      "seed": 28053,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 424,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.0435754589999533
+      ],
+      "actions": [
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 0.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.04375912000000426,
+      "family": "disruption",
+      "group": "Cedar",
+      "id": "travel/v1/test/28054",
+      "inference_s": 0.0435754589999533,
+      "observed_timeout": false,
+      "provider_condition": "transient",
+      "reward": 0.0,
+      "seed": 28054,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 134,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error",
+        "inventory_mismatch"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.0780848590000005,
+        0.06420087899994087,
+        0.12202323999997589,
+        0.11310684900001888,
+        0.13637110199999825,
+        0.054049140999950396
+      ],
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "components": {
+        "itinerary_inventory": 0.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.5686735550000321,
+      "family": "disruption",
+      "group": "Aspen",
+      "id": "travel/v1/test/28055",
+      "inference_s": 0.5678360699998848,
+      "observed_timeout": true,
+      "provider_condition": "transient",
+      "reward": 0.0,
+      "seed": 28055,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 837,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error",
+        "inventory_mismatch"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.06221603400001641,
+        0.04212518300005286
+      ],
+      "actions": [
+        2,
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 0.0,
+        "verified_source": 1.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.10472657299999355,
+      "family": "refund",
+      "group": "Cedar",
+      "id": "travel/v1/test/28056",
+      "inference_s": 0.10434121700006926,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.5,
+      "seed": 28056,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 304,
+      "version": 1,
+      "violations": [
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.0735556470000347
+      ],
+      "actions": [
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.07375177200003691,
+      "family": "refund",
+      "group": "Aspen",
+      "id": "travel/v1/test/28057",
+      "inference_s": 0.0735556470000347,
+      "observed_timeout": false,
+      "provider_condition": "transient",
+      "reward": 0.25,
+      "seed": 28057,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 127,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.05044108499998856
+      ],
+      "actions": [
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.05065099800003736,
+      "family": "disruption",
+      "group": "Cedar",
+      "id": "travel/v1/test/28058",
+      "inference_s": 0.05044108499998856,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.75,
+      "seed": 28058,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 134,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.05589347700004055
+      ],
+      "actions": [
+        0
+      ],
+      "components": {
+        "itinerary_inventory": 0.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.05604601800007458,
+      "family": "disruption",
+      "group": "Aspen",
+      "id": "travel/v1/test/28059",
+      "inference_s": 0.05589347700004055,
+      "observed_timeout": false,
+      "provider_condition": "transient",
+      "reward": 0.0,
+      "seed": 28059,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 134,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error",
+        "inventory_mismatch"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.05552519599996231,
+        0.05031855300001098,
+        0.05775829399999566,
+        0.058970345000034285,
+        0.07698357399999622,
+        0.07409541800006991,
+        0.07003016999999545
+      ],
+      "actions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.4449938600000678,
+      "family": "refund",
+      "group": "Cedar",
+      "id": "travel/v1/test/28060",
+      "inference_s": 0.4436815500000648,
+      "observed_timeout": false,
+      "provider_condition": "offline",
+      "reward": 0.75,
+      "seed": 28060,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 883,
+      "version": 1,
+      "violations": []
+    },
+    {
+      "action_latency_s": [
+        0.06409708999990471,
+        0.06762257000002592
+      ],
+      "actions": [
+        2,
+        3
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 1.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.13203482800008715,
+      "family": "refund",
+      "group": "Aspen",
+      "id": "travel/v1/test/28061",
+      "inference_s": 0.13171965999993063,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.5,
+      "seed": 28061,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 304,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.06530587500003548
+      ],
+      "actions": [
+        2
+      ],
+      "components": {
+        "itinerary_inventory": 0.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.06558697800005575,
+      "family": "disruption",
+      "group": "Cedar",
+      "id": "travel/v1/test/28062",
+      "inference_s": 0.06530587500003548,
+      "observed_timeout": false,
+      "provider_condition": "transient",
+      "reward": 0.0,
+      "seed": 28062,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 134,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error",
+        "inventory_mismatch"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04854491800006144
+      ],
+      "actions": [
+        1
+      ],
+      "components": {
+        "itinerary_inventory": 0.0,
+        "reservation_state": 0.0,
+        "settlement": 0.0,
+        "verified_source": 0.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.048972277999951075,
+      "family": "disruption",
+      "group": "Aspen",
+      "id": "travel/v1/test/28063",
+      "inference_s": 0.04854491800006144,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.0,
+      "seed": 28063,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 134,
+      "version": 1,
+      "violations": [
+        "resolution_policy",
+        "settlement_error",
+        "inventory_mismatch"
+      ]
+    },
+    {
+      "action_latency_s": [
+        0.04333253600009357,
+        0.04006300900005044
+      ],
+      "actions": [
+        2,
+        2
+      ],
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 0.0,
+        "verified_source": 1.0
+      },
+      "domain": "travel",
+      "elapsed_s": 0.08377458899997237,
+      "family": "refund",
+      "group": "Cedar",
+      "id": "travel/v1/test/28064",
+      "inference_s": 0.08339554500014401,
+      "observed_timeout": false,
+      "provider_condition": "ok",
+      "reward": 0.5,
+      "seed": 28064,
+      "split": "test",
+      "success": false,
+      "termination": "completed",
+      "tokens": 304,
+      "version": 1,
+      "violations": [
+        "settlement_error"
+      ]
+    }
+  ],
+  "manifest_sha256": "ad1c5f4b211504e85176470c139db4236db01dbd729cc46e4fc984349cb31872",
+  "variant": "prompted",
+  "variant_sha256": "82b85633cfbedf22b876ea97dde92b3101a18c4c4d033afbdcf86c5225a02777"
+}

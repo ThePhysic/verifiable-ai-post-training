@@ -1,0 +1,160 @@
+"""Paired frozen-benchmark evaluation with trace-level, reconstructible metrics."""
+from __future__ import annotations
+
+import gc
+import math
+import random
+import statistics
+import time
+from collections import Counter, defaultdict
+from functools import partial
+
+from .policy import load_policy
+from .study import digest, read, write
+
+
+def timed_action(policy, durations, observation):
+    start = time.monotonic()
+    action = policy(observation)
+    durations.append(time.monotonic() - start)
+    return action
+
+
+def valid_samples(rows, traces):
+    from verirl.core import replay
+
+    examples = {}
+    for row in rows:
+        examples.setdefault((row["domain"], row["success"]), row)
+    if len(examples) != len(traces):
+        return False
+    for row, trace in zip(examples.values(), traces, strict=True):
+        if (trace["scenario"]["id"] != row["id"]
+                or [s["action"] for s in trace["steps"]] != row["actions"]
+                or any(row[k] != v for k, v in trace["outcome"].items())
+                or not replay(trace)):
+            return False
+    return True
+
+
+def evaluate(root, manifest, device):
+    import torch
+
+    from verirl.core import replay, run_episode
+
+    registry = read(root / "registry.json")
+    if digest(manifest) != registry["manifest_sha256"]:
+        raise ValueError("Evaluation manifest does not match the registry")
+    specs = manifest["splits"]["test"]
+    for variant, entry in registry["variants"].items():
+        out = root / entry["evaluation"]
+        trace_path = root / "traces" / f"{variant}.json"
+        reg_hash = digest({"base": registry["base"], "revision": registry["revision"], "variant": entry})
+        if out.exists():
+            old = read(out)
+            if (old["variant_sha256"] != reg_hash or old["manifest_sha256"] != digest(manifest)
+                    or [r["id"] for r in old["episodes"]] != [s["id"] for s in specs]):
+                raise ValueError("Existing evaluation record differs from frozen inputs")
+            if trace_path.is_file() and valid_samples(old["episodes"], read(trace_path)):
+                continue
+        policy = load_policy(variant, root, device)
+        rows = []
+        samples = []
+        for spec in specs:
+            durations = []
+            before = policy.tokens
+
+            trace = run_episode(spec, partial(timed_action, policy, durations))
+            if not replay(trace):
+                raise RuntimeError(f"Replay mismatch for {spec['id']}")
+            verdict = trace["outcome"]
+            steps = trace["steps"]
+            row = {**spec, **verdict, "actions": [r["action"] for r in steps], "tokens": policy.tokens-before,
+                   "inference_s": sum(durations), "action_latency_s": durations, "elapsed_s": trace["elapsed_seconds"],
+                   "termination": trace["termination"]}
+            if spec["domain"] == "travel":
+                from verirl.domains.travel import request
+                row["provider_condition"] = request(spec["split"], spec["seed"]).fault
+                row["observed_timeout"] = any("Provider timeout" in step["observation"]["context"] for step in steps)
+            rows.append(row)
+            if not any(t["scenario"]["domain"] == spec["domain"] and t["outcome"]["success"] == verdict["success"]
+                       for t in samples):
+                samples.append(trace)
+        write(trace_path, samples)
+        write(out, {"variant": variant, "variant_sha256": reg_hash, "manifest_sha256": digest(manifest),
+                    "device": policy.device, "episodes": rows})
+        print(f"Evaluated {variant}: {sum(r['success'] for r in rows)}/{len(rows)}", flush=True)
+        del policy
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+
+def interval(p, n):
+    z = 1.96
+    center = (p + z*z/(2*n)) / (1+z*z/n)
+    margin = z * math.sqrt((p*(1-p) + z*z/(4*n))/n) / (1+z*z/n)
+    return [max(0.0, center-margin), min(1.0, center+margin)]
+
+
+def summarize(rows):
+    n = len(rows)
+    k = sum(r["success"] for r in rows)
+    p = k/n
+    violations = Counter(v for r in rows for v in r["violations"])
+    unmet = Counter(name for r in rows for name, v in r["components"].items() if not v)
+    tokens = sum(r["tokens"] for r in rows)
+    sec = sum(r["inference_s"] for r in rows)
+    return {"n": n, "successes": k, "rate": p, "wilson95": interval(p, n),
+            "partial_completion_rate": sum(not r["success"] and r["reward"] > 0 for r in rows)/n,
+            "violation_rate": sum(bool(r["violations"]) for r in rows)/n, "mean_reward": statistics.mean(r["reward"] for r in rows),
+            "mean_actions": statistics.mean(len(r["actions"]) for r in rows),
+            "tokens_per_success": tokens/k if k else None, "mean_input_tokens": tokens/n,
+            "inference_seconds_per_success": sec/k if k else None, "mean_inference_seconds": sec/n,
+            "violations": dict(violations), "unmet_components": dict(unmet)}
+
+
+def paired(left, right):
+    if [r["id"] for r in left] != [r["id"] for r in right]:
+        raise ValueError("Paired comparison requires identical task IDs")
+    groups = defaultdict(list)
+    for a, b in zip(left, right):
+        groups[a["domain"]].append(int(a["success"]) - int(b["success"]))
+    rng = random.Random(412)
+    samples = sorted(sum(sum(rng.choices(v, k=len(v))) for v in groups.values())/len(left) for _ in range(2500))
+    return {"delta": sum(sum(v) for v in groups.values())/len(left), "paired_bootstrap95": [samples[62], samples[-63]],
+            "improved": sum(a["success"] and not b["success"] for a, b in zip(left, right)),
+            "regressed": sum(b["success"] and not a["success"] for a, b in zip(left, right))}
+
+
+def report(root, cfg):
+    registry = read(root / "registry.json")
+    rows = {name: read(root / entry["evaluation"])["episodes"] for name, entry in registry["variants"].items()}
+    by_domain = {}
+    for name, episodes in rows.items():
+        by_domain[name] = {"all": summarize(episodes)}
+        for domain in cfg["evaluation_domains"]:
+            by_domain[name][domain] = summarize([r for r in episodes if r["domain"] == domain])
+    comparisons = [("prompted", "base"), ("sft-half", "sft"), ("rlvr-binary", "rlvr")]
+    for i, seed in enumerate(cfg["seeds"]):
+        suffix = "" if i == 0 else f"-{seed}"
+        comparisons.extend([("sft"+suffix, "prompted"), ("dpo"+suffix, "sft"+suffix), ("rlvr"+suffix, "sft"+suffix)])
+    deltas = {f"{a} vs {b}": paired(rows[a], rows[b]) for a, b in comparisons}
+    write(root / "metrics.json", {"variants": by_domain, "paired": deltas,
+          "domains": cfg["evaluation_domains"], "manifest_sha256": registry["manifest_sha256"]})
+    families = {name: {family: summarize([r for r in episodes if (r["domain"]+"/"+r["family"]) == family])
+                       for family in sorted({r["domain"]+"/"+r["family"] for r in episodes})}
+                for name, episodes in rows.items()}
+    write(root / "task-families.json", families)
+    sources = {name: {source: summarize([r for r in episodes if (r["domain"]+"/"+r["group"]) == source])
+                      for source in sorted({r["domain"]+"/"+r["group"] for r in episodes})}
+               for name, episodes in rows.items()}
+    write(root / "source-groups.json", sources)
+    faults = {name: {condition: summarize(subset) for condition in ("ok", "transient", "offline")
+                     if (subset := [r for r in episodes if r.get("provider_condition") == condition])}
+              for name, episodes in rows.items()}
+    write(root / "travel-conditions.json", faults)
+
+
+if __name__ == "__main__":
+    raise SystemExit("Use python -m verirl.learning.study evaluate or report")

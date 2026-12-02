@@ -1,0 +1,44 @@
+{
+  "between": {
+    "train-test": {
+      "shared_complete_reference_paths_ignoring_menu_order": 0,
+      "shared_unique_public_turns": 7
+    },
+    "train-validation": {
+      "shared_complete_reference_paths_ignoring_menu_order": 0,
+      "shared_unique_public_turns": 3
+    },
+    "validation-test": {
+      "shared_complete_reference_paths_ignoring_menu_order": 0,
+      "shared_unique_public_turns": 1
+    }
+  },
+  "distinct_preferences": 100,
+  "preference_rows": 104,
+  "scope": "All four reference domains for splits. Three training domains for demonstrations and preferences.",
+  "sft_rows": 202,
+  "splits": {
+    "test": {
+      "conflicting_reference_labels": 0,
+      "distinct_paths_ignoring_menu_order": 95,
+      "distinct_public_turns": 243,
+      "public_turns": 272,
+      "tasks": 96
+    },
+    "train": {
+      "conflicting_reference_labels": 0,
+      "distinct_paths_ignoring_menu_order": 95,
+      "distinct_public_turns": 245,
+      "public_turns": 274,
+      "tasks": 96
+    },
+    "validation": {
+      "conflicting_reference_labels": 0,
+      "distinct_paths_ignoring_menu_order": 32,
+      "distinct_public_turns": 85,
+      "public_turns": 90,
+      "tasks": 32
+    }
+  },
+  "unique_sft_observations": 173
+}

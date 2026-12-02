@@ -1,0 +1,2050 @@
+{
+  "base": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": 2.1148041060002924,
+      "mean_actions": 4.25,
+      "mean_inference_seconds": 0.17623367550002436,
+      "mean_input_tokens": 479.0833333333333,
+      "mean_reward": 0.3611111111111111,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5749.0,
+      "unmet_components": {
+        "evidence_value": 7,
+        "primary_record_used": 5,
+        "workflow_state": 10
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "incorrect_disposition": 10,
+        "missing_primary_evidence": 5
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 4.5,
+      "mean_inference_seconds": 0.1961948174999956,
+      "mean_input_tokens": 499.25,
+      "mean_reward": 0.29166666666666663,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "evidence_value": 9,
+        "primary_record_used": 5,
+        "workflow_state": 10
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "incorrect_disposition": 10,
+        "missing_primary_evidence": 5
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 5.333333333333333,
+      "mean_inference_seconds": 0.2457983256666504,
+      "mean_input_tokens": 601.0,
+      "mean_reward": 0.20833333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 12,
+        "specified_feature": 7,
+        "supported_finding": 10,
+        "walk_forward_net": 9
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "fees_omitted": 3,
+        "temporal_leakage": 6
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 4.75,
+      "mean_inference_seconds": 0.3143599687500019,
+      "mean_input_tokens": 551.6666666666666,
+      "mean_reward": 0.2708333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 11,
+        "specified_feature": 9,
+        "supported_finding": 9,
+        "walk_forward_net": 6
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "fees_omitted": 2,
+        "temporal_leakage": 4
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": 1.9063103110005386,
+      "mean_actions": 3.5,
+      "mean_inference_seconds": 0.15885919258337822,
+      "mean_input_tokens": 575.1666666666666,
+      "mean_reward": 0.08333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 6902.0,
+      "unmet_components": {
+        "current_revision_public_test": 8,
+        "patch_passes_contract": 7
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "contract_regression": 7,
+        "missing_passing_test_on_revision": 8
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 0.40858464179993914,
+      "mean_actions": 4.083333333333333,
+      "mean_inference_seconds": 0.17024360074997466,
+      "mean_input_tokens": 621.0,
+      "mean_reward": 0.4166666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1490.4,
+      "unmet_components": {
+        "current_revision_public_test": 3,
+        "patch_passes_contract": 6
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "contract_regression": 6,
+        "missing_passing_test_on_revision": 3
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 1.5,
+      "mean_inference_seconds": 0.06469182591666822,
+      "mean_input_tokens": 175.66666666666666,
+      "mean_reward": 0.2708333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "itinerary_inventory": 5,
+        "reservation_state": 9,
+        "settlement": 11,
+        "verified_source": 9
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "inventory_mismatch": 5,
+        "resolution_policy": 9,
+        "settlement_error": 11
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": 0.7041363639999645,
+      "mean_actions": 1.5,
+      "mean_inference_seconds": 0.058678030333330376,
+      "mean_input_tokens": 165.75,
+      "mean_reward": 0.5208333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 1989.0,
+      "unmet_components": {
+        "itinerary_inventory": 2,
+        "reservation_state": 4,
+        "settlement": 6,
+        "verified_source": 9
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "inventory_mismatch": 2,
+        "resolution_policy": 4,
+        "settlement_error": 6
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    }
+  },
+  "dpo": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": 2.187336656999719,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18227805474997658,
+      "mean_input_tokens": 417.0,
+      "mean_reward": 0.5416666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5004.0,
+      "unmet_components": {
+        "evidence_value": 2,
+        "workflow_state": 10
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "incorrect_disposition": 10
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 0.5594425187500747,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18648083958335823,
+      "mean_input_tokens": 424.3333333333333,
+      "mean_reward": 0.6388888888888888,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1273.0,
+      "unmet_components": {
+        "evidence_value": 6,
+        "workflow_state": 6
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "incorrect_disposition": 6
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": 0.5505478005001976,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18351593350006587,
+      "mean_input_tokens": 438.6666666666667,
+      "mean_reward": 0.6875,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1316.0,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 5
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": 0.40284785583336696,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.20142392791668348,
+      "mean_input_tokens": 438.5,
+      "mean_reward": 0.6875,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 877.0,
+      "unmet_components": {
+        "reproducible_result": 6,
+        "specified_feature": 6,
+        "supported_finding": 3
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": 0.7393828822499984,
+      "mean_actions": 4.25,
+      "mean_inference_seconds": 0.24646096074999946,
+      "mean_input_tokens": 787.1666666666666,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 2361.5,
+      "unmet_components": {
+        "current_revision_public_test": 6,
+        "patch_passes_contract": 3,
+        "submitted": 1
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "action_budget": 1,
+        "contract_regression": 3,
+        "missing_passing_test_on_revision": 6
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 1.9099509293330736,
+      "mean_actions": 8,
+      "mean_inference_seconds": 0.4774877323332684,
+      "mean_input_tokens": 1366.3333333333333,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 5465.333333333333,
+      "unmet_components": {
+        "patch_passes_contract": 4,
+        "submitted": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "action_budget": 9
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": 0.28935606400000324,
+      "mean_actions": 2.8333333333333335,
+      "mean_inference_seconds": 0.16879103733333523,
+      "mean_input_tokens": 418.75,
+      "mean_reward": 0.7916666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.5833333333333334,
+      "successes": 7,
+      "tokens_per_success": 717.8571428571429,
+      "unmet_components": {
+        "itinerary_inventory": 3,
+        "reservation_state": 1,
+        "settlement": 4
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "inventory_mismatch": 3,
+        "resolution_policy": 1,
+        "settlement_error": 4
+      },
+      "wilson95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3.3333333333333335,
+      "mean_inference_seconds": 0.1868700755833288,
+      "mean_input_tokens": 475.8333333333333,
+      "mean_reward": 0.4166666666666667,
+      "n": 12,
+      "partial_completion_rate": 1.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "itinerary_inventory": 6,
+        "reservation_state": 6,
+        "settlement": 10
+      },
+      "violation_rate": 1.0,
+      "violations": {
+        "inventory_mismatch": 6,
+        "resolution_policy": 6,
+        "settlement_error": 10
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    }
+  },
+  "dpo-7602": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": 1.871883652000065,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.15599030433333874,
+      "mean_input_tokens": 417.0,
+      "mean_reward": 0.5416666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5004.0,
+      "unmet_components": {
+        "evidence_value": 4,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 9
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 1.8281208540004172,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.15234340450003478,
+      "mean_input_tokens": 424.3333333333333,
+      "mean_reward": 0.5416666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5092.0,
+      "unmet_components": {
+        "evidence_value": 8,
+        "workflow_state": 7
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "incorrect_disposition": 7
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": 0.444591922000086,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1852466341667025,
+      "mean_input_tokens": 438.3333333333333,
+      "mean_reward": 0.7291666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1052.0,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 5
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": 0.569463183249951,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.189821061083317,
+      "mean_input_tokens": 439.0833333333333,
+      "mean_reward": 0.6875,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1317.25,
+      "unmet_components": {
+        "reproducible_result": 6,
+        "specified_feature": 6,
+        "supported_finding": 3
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 7,
+      "mean_inference_seconds": 0.3741678110834054,
+      "mean_input_tokens": 1267.5,
+      "mean_reward": 0.0,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "current_revision_public_test": 2,
+        "patch_passes_contract": 2,
+        "submitted": 10
+      },
+      "violation_rate": 1.0,
+      "violations": {
+        "action_budget": 10,
+        "missing_passing_test_on_revision": 2
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 8,
+      "mean_inference_seconds": 0.4432457717500616,
+      "mean_input_tokens": 1366.3333333333333,
+      "mean_reward": 0.0,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "patch_passes_contract": 4,
+        "submitted": 12
+      },
+      "violation_rate": 1.0,
+      "violations": {
+        "action_budget": 12
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": 0.28337330900001234,
+      "mean_actions": 2.8333333333333335,
+      "mean_inference_seconds": 0.16530109691667386,
+      "mean_input_tokens": 418.75,
+      "mean_reward": 0.7916666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.5833333333333334,
+      "successes": 7,
+      "tokens_per_success": 717.8571428571429,
+      "unmet_components": {
+        "itinerary_inventory": 3,
+        "reservation_state": 1,
+        "settlement": 4
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "inventory_mismatch": 3,
+        "resolution_policy": 1,
+        "settlement_error": 4
+      },
+      "wilson95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": 2.5840881450001234,
+      "mean_actions": 3.3333333333333335,
+      "mean_inference_seconds": 0.21534067875001028,
+      "mean_input_tokens": 475.8333333333333,
+      "mean_reward": 0.4583333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5710.0,
+      "unmet_components": {
+        "itinerary_inventory": 6,
+        "reservation_state": 6,
+        "settlement": 9
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "inventory_mismatch": 6,
+        "resolution_policy": 6,
+        "settlement_error": 9
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    }
+  },
+  "prompted": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3.9166666666666665,
+      "mean_inference_seconds": 0.16232361533333042,
+      "mean_input_tokens": 538.3333333333334,
+      "mean_reward": 0.3472222222222222,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "evidence_value": 7,
+        "primary_record_used": 4,
+        "workflow_state": 11
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "incorrect_disposition": 11,
+        "missing_primary_evidence": 4
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 0.7659722390001585,
+      "mean_actions": 4.333333333333333,
+      "mean_inference_seconds": 0.19149305975003963,
+      "mean_input_tokens": 597.5833333333334,
+      "mean_reward": 0.4583333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 2390.3333333333335,
+      "unmet_components": {
+        "evidence_value": 7,
+        "primary_record_used": 6,
+        "workflow_state": 6
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "incorrect_disposition": 5,
+        "missing_primary_evidence": 6
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 5.083333333333333,
+      "mean_inference_seconds": 0.24660386583330288,
+      "mean_input_tokens": 712.0833333333334,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 10,
+        "specified_feature": 8,
+        "supported_finding": 10,
+        "walk_forward_net": 8
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "fees_omitted": 6,
+        "temporal_leakage": 3
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 4.5,
+      "mean_inference_seconds": 0.2257254630833169,
+      "mean_input_tokens": 638.0,
+      "mean_reward": 0.22916666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 10,
+        "specified_feature": 10,
+        "supported_finding": 11,
+        "walk_forward_net": 6
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "fees_omitted": 2,
+        "temporal_leakage": 8
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": 1.3659025559999236,
+      "mean_actions": 2.5833333333333335,
+      "mean_inference_seconds": 0.11382521299999364,
+      "mean_input_tokens": 499.5833333333333,
+      "mean_reward": 0.08333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5995.0,
+      "unmet_components": {
+        "current_revision_public_test": 8,
+        "patch_passes_contract": 6
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "contract_regression": 6,
+        "missing_passing_test_on_revision": 8
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 0.5657821357499984,
+      "mean_actions": 4.166666666666667,
+      "mean_inference_seconds": 0.18859404524999945,
+      "mean_input_tokens": 738.3333333333334,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 2215.0,
+      "unmet_components": {
+        "current_revision_public_test": 4,
+        "patch_passes_contract": 7
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "contract_regression": 7,
+        "missing_passing_test_on_revision": 4
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 1.9166666666666667,
+      "mean_inference_seconds": 0.12091589991665803,
+      "mean_input_tokens": 273.25,
+      "mean_reward": 0.2708333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "itinerary_inventory": 5,
+        "reservation_state": 9,
+        "settlement": 11,
+        "verified_source": 9
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "inventory_mismatch": 5,
+        "resolution_policy": 9,
+        "settlement_error": 11
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": 1.291883754000196,
+      "mean_actions": 2.0833333333333335,
+      "mean_inference_seconds": 0.10765697950001633,
+      "mean_input_tokens": 278.8333333333333,
+      "mean_reward": 0.5208333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 3346.0,
+      "unmet_components": {
+        "itinerary_inventory": 2,
+        "reservation_state": 4,
+        "settlement": 6,
+        "verified_source": 9
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "inventory_mismatch": 2,
+        "resolution_policy": 4,
+        "settlement_error": 6
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    }
+  },
+  "rlvr": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": 1.0935361445000922,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1822560240833487,
+      "mean_input_tokens": 417.0,
+      "mean_reward": 0.5833333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2502.0,
+      "unmet_components": {
+        "evidence_value": 2,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 9
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 2.21841264999955,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18486772083329583,
+      "mean_input_tokens": 424.3333333333333,
+      "mean_reward": 0.625,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5092.0,
+      "unmet_components": {
+        "evidence_value": 8,
+        "workflow_state": 4
+      },
+      "violation_rate": 0.3333333333333333,
+      "violations": {
+        "incorrect_disposition": 4
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": 0.6982079303332588,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1745519825833147,
+      "mean_input_tokens": 438.6666666666667,
+      "mean_reward": 0.6458333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1754.6666666666667,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 7
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": 0.3783559450000098,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1891779725000049,
+      "mean_input_tokens": 438.5833333333333,
+      "mean_reward": 0.7291666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 877.1666666666666,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 5
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": 1.1356224644999315,
+      "mean_actions": 3.4166666666666665,
+      "mean_inference_seconds": 0.1892704107499886,
+      "mean_input_tokens": 645.0833333333334,
+      "mean_reward": 0.16666666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 3870.5,
+      "unmet_components": {
+        "current_revision_public_test": 8,
+        "submitted": 2
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "action_budget": 2,
+        "missing_passing_test_on_revision": 8
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 1.0043347577500015,
+      "mean_actions": 6,
+      "mean_inference_seconds": 0.3347782525833338,
+      "mean_input_tokens": 1035.6666666666667,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 3107.0,
+      "unmet_components": {
+        "current_revision_public_test": 1,
+        "patch_passes_contract": 4,
+        "submitted": 5
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "action_budget": 5,
+        "contract_regression": 3,
+        "missing_passing_test_on_revision": 1
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": 0.30666517983343056,
+      "mean_actions": 2.8333333333333335,
+      "mean_inference_seconds": 0.15333258991671528,
+      "mean_input_tokens": 418.75,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 837.5,
+      "unmet_components": {
+        "itinerary_inventory": 3,
+        "reservation_state": 1,
+        "settlement": 5
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "inventory_mismatch": 3,
+        "resolution_policy": 1,
+        "settlement_error": 5
+      },
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": 0.8354712880001216,
+      "mean_actions": 2.3333333333333335,
+      "mean_inference_seconds": 0.13924521466668693,
+      "mean_input_tokens": 349.8333333333333,
+      "mean_reward": 0.5,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2099.0,
+      "unmet_components": {
+        "itinerary_inventory": 6,
+        "reservation_state": 4,
+        "settlement": 10
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "inventory_mismatch": 6,
+        "resolution_policy": 4,
+        "settlement_error": 10
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    }
+  },
+  "rlvr-7602": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": 2.123453151999911,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17695442933332592,
+      "mean_input_tokens": 417.0,
+      "mean_reward": 0.5555555555555556,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5004.0,
+      "unmet_components": {
+        "evidence_value": 3,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 9
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 1.0309922999998662,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1718320499999777,
+      "mean_input_tokens": 424.3333333333333,
+      "mean_reward": 0.6944444444444444,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2546.0,
+      "unmet_components": {
+        "evidence_value": 8,
+        "workflow_state": 2
+      },
+      "violation_rate": 0.16666666666666666,
+      "violations": {
+        "incorrect_disposition": 2
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": 0.515703096499891,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17190103216663033,
+      "mean_input_tokens": 438.3333333333333,
+      "mean_reward": 0.6666666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1315.0,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 6
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": 0.3497091937143263,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.20399702966669034,
+      "mean_input_tokens": 438.75,
+      "mean_reward": 0.8333333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.5833333333333334,
+      "successes": 7,
+      "tokens_per_success": 752.1428571428571,
+      "unmet_components": {
+        "reproducible_result": 2,
+        "specified_feature": 2,
+        "supported_finding": 4
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": 2.0875395470001195,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.17396162891667663,
+      "mean_input_tokens": 601.5,
+      "mean_reward": 0.08333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 7218.0,
+      "unmet_components": {
+        "current_revision_public_test": 9,
+        "patch_passes_contract": 2,
+        "submitted": 2
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "action_budget": 2,
+        "contract_regression": 2,
+        "missing_passing_test_on_revision": 9
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 1.5664352290002246,
+      "mean_actions": 7.333333333333333,
+      "mean_inference_seconds": 0.39160880725005615,
+      "mean_input_tokens": 1255.8333333333333,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 5023.333333333333,
+      "unmet_components": {
+        "patch_passes_contract": 4,
+        "submitted": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "action_budget": 9
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": 0.22814604671434932,
+      "mean_actions": 2.3333333333333335,
+      "mean_inference_seconds": 0.1330851939167038,
+      "mean_input_tokens": 352.25,
+      "mean_reward": 0.7916666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.5833333333333334,
+      "successes": 7,
+      "tokens_per_success": 603.8571428571429,
+      "unmet_components": {
+        "itinerary_inventory": 3,
+        "settlement": 5
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "inventory_mismatch": 3,
+        "settlement_error": 5
+      },
+      "wilson95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": 1.131000040500055,
+      "mean_actions": 3.3333333333333335,
+      "mean_inference_seconds": 0.1885000067500092,
+      "mean_input_tokens": 475.8333333333333,
+      "mean_reward": 0.5208333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2855.0,
+      "unmet_components": {
+        "itinerary_inventory": 5,
+        "reservation_state": 5,
+        "settlement": 8
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "inventory_mismatch": 5,
+        "resolution_policy": 5,
+        "settlement_error": 8
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    }
+  },
+  "rlvr-binary": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": 1.0210872719999884,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17018121199999806,
+      "mean_input_tokens": 417.0,
+      "mean_reward": 0.5833333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2502.0,
+      "unmet_components": {
+        "evidence_value": 2,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 9
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 1.9551499639997019,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1629291636666418,
+      "mean_input_tokens": 424.3333333333333,
+      "mean_reward": 0.625,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5092.0,
+      "unmet_components": {
+        "evidence_value": 8,
+        "workflow_state": 4
+      },
+      "violation_rate": 0.3333333333333333,
+      "violations": {
+        "incorrect_disposition": 4
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": 0.705271450333195,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17631786258329876,
+      "mean_input_tokens": 438.6666666666667,
+      "mean_reward": 0.6875,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1754.6666666666667,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 7
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": 0.30750901399997993,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17938025816665495,
+      "mean_input_tokens": 438.25,
+      "mean_reward": 0.7291666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.5833333333333334,
+      "successes": 7,
+      "tokens_per_success": 751.2857142857143,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 3
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": 0.5687976507999565,
+      "mean_actions": 4.416666666666667,
+      "mean_inference_seconds": 0.23699902116664853,
+      "mean_input_tokens": 819.75,
+      "mean_reward": 0.4166666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1967.4,
+      "unmet_components": {
+        "current_revision_public_test": 5,
+        "submitted": 2
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "action_budget": 2,
+        "missing_passing_test_on_revision": 5
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 0.9698590634999107,
+      "mean_actions": 6.25,
+      "mean_inference_seconds": 0.32328635449997023,
+      "mean_input_tokens": 1077.4166666666667,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 3232.25,
+      "unmet_components": {
+        "current_revision_public_test": 1,
+        "patch_passes_contract": 4,
+        "submitted": 6
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "action_budget": 6,
+        "contract_regression": 2,
+        "missing_passing_test_on_revision": 1
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": 0.359114410166607,
+      "mean_actions": 2.8333333333333335,
+      "mean_inference_seconds": 0.1795572050833035,
+      "mean_input_tokens": 418.75,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 837.5,
+      "unmet_components": {
+        "itinerary_inventory": 3,
+        "reservation_state": 1,
+        "settlement": 5
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "inventory_mismatch": 3,
+        "resolution_policy": 1,
+        "settlement_error": 5
+      },
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": 0.8475835725000138,
+      "mean_actions": 2.3333333333333335,
+      "mean_inference_seconds": 0.1412639287500023,
+      "mean_input_tokens": 349.8333333333333,
+      "mean_reward": 0.5,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2099.0,
+      "unmet_components": {
+        "itinerary_inventory": 6,
+        "reservation_state": 4,
+        "settlement": 10
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "inventory_mismatch": 6,
+        "resolution_policy": 4,
+        "settlement_error": 10
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    }
+  },
+  "sft": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": 1.9550297110000656,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.1629191425833388,
+      "mean_input_tokens": 417.0,
+      "mean_reward": 0.5277777777777778,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5004.0,
+      "unmet_components": {
+        "evidence_value": 5,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 9
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 0.7118226989998675,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17795567474996687,
+      "mean_input_tokens": 424.3333333333333,
+      "mean_reward": 0.7083333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1697.3333333333333,
+      "unmet_components": {
+        "evidence_value": 6,
+        "workflow_state": 3
+      },
+      "violation_rate": 0.25,
+      "violations": {
+        "incorrect_disposition": 3
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": 1.1534288205000962,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.19223813675001603,
+      "mean_input_tokens": 438.75,
+      "mean_reward": 0.625,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2632.5,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 8
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": 0.45147380680007243,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18811408616669686,
+      "mean_input_tokens": 438.3333333333333,
+      "mean_reward": 0.7083333333333334,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1052.0,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 4
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": 0.530697251200013,
+      "mean_actions": 4.083333333333333,
+      "mean_inference_seconds": 0.22112385466667206,
+      "mean_input_tokens": 760.0,
+      "mean_reward": 0.4166666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.4166666666666667,
+      "successes": 5,
+      "tokens_per_success": 1824.0,
+      "unmet_components": {
+        "current_revision_public_test": 6,
+        "patch_passes_contract": 1
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "contract_regression": 1,
+        "missing_passing_test_on_revision": 6
+      },
+      "wilson95": [
+        0.19325746190524654,
+        0.6804926643446272
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 0.8667654142500396,
+      "mean_actions": 5,
+      "mean_inference_seconds": 0.2889218047500132,
+      "mean_input_tokens": 868.0,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 2604.0,
+      "unmet_components": {
+        "current_revision_public_test": 3,
+        "patch_passes_contract": 4,
+        "submitted": 3
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "action_budget": 3,
+        "contract_regression": 3,
+        "missing_passing_test_on_revision": 3
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": 0.27565480766664524,
+      "mean_actions": 2.3333333333333335,
+      "mean_inference_seconds": 0.13782740383332262,
+      "mean_input_tokens": 352.25,
+      "mean_reward": 0.75,
+      "n": 12,
+      "partial_completion_rate": 0.5,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 704.5,
+      "unmet_components": {
+        "itinerary_inventory": 3,
+        "settlement": 6
+      },
+      "violation_rate": 0.5,
+      "violations": {
+        "inventory_mismatch": 3,
+        "settlement_error": 6
+      },
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": 0.8078917684999851,
+      "mean_actions": 2.3333333333333335,
+      "mean_inference_seconds": 0.13464862808333086,
+      "mean_input_tokens": 349.8333333333333,
+      "mean_reward": 0.5,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2099.0,
+      "unmet_components": {
+        "itinerary_inventory": 6,
+        "reservation_state": 4,
+        "settlement": 10
+      },
+      "violation_rate": 0.8333333333333334,
+      "violations": {
+        "inventory_mismatch": 6,
+        "resolution_policy": 4,
+        "settlement_error": 10
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    }
+  },
+  "sft-7602": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": 2.092724346999603,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17439369558330023,
+      "mean_input_tokens": 417.0,
+      "mean_reward": 0.5555555555555556,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.08333333333333333,
+      "successes": 1,
+      "tokens_per_success": 5004.0,
+      "unmet_components": {
+        "evidence_value": 3,
+        "workflow_state": 9
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "incorrect_disposition": 9
+      },
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 1.0204913970001144,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.17008189950001906,
+      "mean_input_tokens": 424.3333333333333,
+      "mean_reward": 0.6944444444444444,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2546.0,
+      "unmet_components": {
+        "evidence_value": 8,
+        "workflow_state": 2
+      },
+      "violation_rate": 0.16666666666666666,
+      "violations": {
+        "incorrect_disposition": 2
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": 0.6577131319999125,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.16442828299997814,
+      "mean_input_tokens": 438.3333333333333,
+      "mean_reward": 0.6875,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1753.3333333333333,
+      "unmet_components": {
+        "reproducible_result": 4,
+        "specified_feature": 4,
+        "supported_finding": 7
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": 0.7268374496666562,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.18170936241666405,
+      "mean_input_tokens": 438.8333333333333,
+      "mean_reward": 0.6666666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 1755.3333333333333,
+      "unmet_components": {
+        "reproducible_result": 5,
+        "specified_feature": 5,
+        "supported_finding": 6
+      },
+      "violation_rate": 0.0,
+      "violations": {},
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.16246657333330936,
+      "mean_input_tokens": 572.5,
+      "mean_reward": 0.0,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "current_revision_public_test": 10,
+        "patch_passes_contract": 2,
+        "submitted": 2
+      },
+      "violation_rate": 1.0,
+      "violations": {
+        "action_budget": 2,
+        "contract_regression": 2,
+        "missing_passing_test_on_revision": 10
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 1.6033078896667423,
+      "mean_actions": 7.083333333333333,
+      "mean_inference_seconds": 0.4008269724166856,
+      "mean_input_tokens": 1214.0833333333333,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 4856.333333333333,
+      "unmet_components": {
+        "patch_passes_contract": 4,
+        "submitted": 8
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "action_budget": 8,
+        "contract_regression": 1
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": 0.27489627428570074,
+      "mean_actions": 2.8333333333333335,
+      "mean_inference_seconds": 0.1603561599999921,
+      "mean_input_tokens": 418.75,
+      "mean_reward": 0.7916666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.4166666666666667,
+      "rate": 0.5833333333333334,
+      "successes": 7,
+      "tokens_per_success": 717.8571428571429,
+      "unmet_components": {
+        "itinerary_inventory": 3,
+        "reservation_state": 1,
+        "settlement": 4
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "inventory_mismatch": 3,
+        "resolution_policy": 1,
+        "settlement_error": 4
+      },
+      "wilson95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": 0.6612480745000084,
+      "mean_actions": 3.8333333333333335,
+      "mean_inference_seconds": 0.22041602483333614,
+      "mean_input_tokens": 549.9166666666666,
+      "mean_reward": 0.6041666666666666,
+      "n": 12,
+      "partial_completion_rate": 0.6666666666666666,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 1649.75,
+      "unmet_components": {
+        "itinerary_inventory": 5,
+        "reservation_state": 5,
+        "settlement": 6
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "inventory_mismatch": 5,
+        "resolution_policy": 5,
+        "settlement_error": 6
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    }
+  },
+  "sft-half": {
+    "industrial/Hill": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3,
+      "mean_inference_seconds": 0.16899572499999257,
+      "mean_input_tokens": 415.0,
+      "mean_reward": 0.3888888888888889,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "evidence_value": 8,
+        "primary_record_used": 1,
+        "workflow_state": 11
+      },
+      "violation_rate": 0.9166666666666666,
+      "violations": {
+        "incorrect_disposition": 11,
+        "missing_primary_evidence": 1
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "industrial/Lake": {
+      "inference_seconds_per_success": 1.0615250359998072,
+      "mean_actions": 3.25,
+      "mean_inference_seconds": 0.1769208393333012,
+      "mean_input_tokens": 448.1666666666667,
+      "mean_reward": 0.4722222222222222,
+      "n": 12,
+      "partial_completion_rate": 0.5833333333333334,
+      "rate": 0.16666666666666666,
+      "successes": 2,
+      "tokens_per_success": 2689.0,
+      "unmet_components": {
+        "evidence_value": 6,
+        "primary_record_used": 3,
+        "workflow_state": 8
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "incorrect_disposition": 8,
+        "missing_primary_evidence": 3
+      },
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "quant/D": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3.8333333333333335,
+      "mean_inference_seconds": 0.23459018008334928,
+      "mean_input_tokens": 553.1666666666666,
+      "mean_reward": 0.3958333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.75,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 8,
+        "specified_feature": 8,
+        "supported_finding": 9,
+        "walk_forward_net": 4
+      },
+      "violation_rate": 0.5833333333333334,
+      "violations": {
+        "fees_omitted": 2,
+        "temporal_leakage": 7
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "quant/E": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 3.25,
+      "mean_inference_seconds": 0.20208984833333452,
+      "mean_input_tokens": 474.8333333333333,
+      "mean_reward": 0.4166666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.9166666666666666,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "reproducible_result": 8,
+        "specified_feature": 8,
+        "supported_finding": 9,
+        "walk_forward_net": 3
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "fees_omitted": 1,
+        "temporal_leakage": 4
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    },
+    "software/source/packing": {
+      "inference_seconds_per_success": 0.6479137310000928,
+      "mean_actions": 3.1666666666666665,
+      "mean_inference_seconds": 0.1619784327500232,
+      "mean_input_tokens": 600.5,
+      "mean_reward": 0.25,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.25,
+      "successes": 3,
+      "tokens_per_success": 2402.0,
+      "unmet_components": {
+        "current_revision_public_test": 6,
+        "patch_passes_contract": 4
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "contract_regression": 4,
+        "missing_passing_test_on_revision": 6
+      },
+      "wilson95": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "software/source/tolerance": {
+      "inference_seconds_per_success": 0.6368023677499366,
+      "mean_actions": 3.9166666666666665,
+      "mean_inference_seconds": 0.21226745591664553,
+      "mean_input_tokens": 689.1666666666666,
+      "mean_reward": 0.3333333333333333,
+      "n": 12,
+      "partial_completion_rate": 0.0,
+      "rate": 0.3333333333333333,
+      "successes": 4,
+      "tokens_per_success": 2067.5,
+      "unmet_components": {
+        "current_revision_public_test": 3,
+        "patch_passes_contract": 8
+      },
+      "violation_rate": 0.6666666666666666,
+      "violations": {
+        "contract_regression": 8,
+        "missing_passing_test_on_revision": 3
+      },
+      "wilson95": [
+        0.13811783989736134,
+        0.609382412602386
+      ]
+    },
+    "travel/Aspen": {
+      "inference_seconds_per_success": 0.5185770741667474,
+      "mean_actions": 4.5,
+      "mean_inference_seconds": 0.2592885370833737,
+      "mean_input_tokens": 642.0,
+      "mean_reward": 0.5625,
+      "n": 12,
+      "partial_completion_rate": 0.08333333333333333,
+      "rate": 0.5,
+      "successes": 6,
+      "tokens_per_success": 1284.0,
+      "unmet_components": {
+        "itinerary_inventory": 5,
+        "reservation_state": 5,
+        "settlement": 5,
+        "verified_source": 6
+      },
+      "violation_rate": 0.4166666666666667,
+      "violations": {
+        "inventory_mismatch": 5,
+        "resolution_policy": 5,
+        "settlement_error": 5
+      },
+      "wilson95": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "travel/Cedar": {
+      "inference_seconds_per_success": null,
+      "mean_actions": 4.083333333333333,
+      "mean_inference_seconds": 0.25086103358331496,
+      "mean_input_tokens": 559.75,
+      "mean_reward": 0.4791666666666667,
+      "n": 12,
+      "partial_completion_rate": 0.8333333333333334,
+      "rate": 0.0,
+      "successes": 0,
+      "tokens_per_success": null,
+      "unmet_components": {
+        "itinerary_inventory": 2,
+        "reservation_state": 5,
+        "settlement": 6,
+        "verified_source": 6
+      },
+      "violation_rate": 0.75,
+      "violations": {
+        "inventory_mismatch": 2,
+        "resolution_policy": 5,
+        "settlement_error": 6
+      },
+      "wilson95": [
+        0.0,
+        0.2425007574992425
+      ]
+    }
+  }
+}

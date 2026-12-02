@@ -1,0 +1,510 @@
+[
+  {
+    "elapsed_seconds": 0.37157112700003836,
+    "outcome": {
+      "components": {
+        "reproducible_result": 1.0,
+        "specified_feature": 1.0,
+        "supported_finding": 1.0,
+        "walk_forward_net": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "quant",
+      "family": "overnight-reversal",
+      "group": "E",
+      "id": "quant/v1/test/28041",
+      "seed": 28041,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Lag three closes",
+            "Use same-period return",
+            "Lag one close"
+          ],
+          "context": "Market E; 241 synthetic returns. Fee 2 bp per unit traded.",
+          "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      },
+      {
+        "action": 3,
+        "observation": {
+          "actions": [
+            "Reselect feature",
+            "Run gross of fees",
+            "Fit on all dates",
+            "Fit on past; charge fees"
+          ],
+          "context": "Feature lag 1. Choose calibration and cost treatment.",
+          "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Evidence for positive net return",
+            "Interval includes zero",
+            "Evidence for negative net return",
+            "Revise research design"
+          ],
+          "context": "Lag 1; method forward. Net statistic 3.89116 bp; 95% HAC interval [2.33319,5.44913]; fold means 1.94, 4.99, 4.75 bp.",
+          "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.15833771100005833,
+    "outcome": {
+      "components": {
+        "reproducible_result": 1.0,
+        "specified_feature": 1.0,
+        "supported_finding": 0.0,
+        "walk_forward_net": 1.0
+      },
+      "reward": 0.75,
+      "success": false,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "quant",
+      "family": "three-close-reversal",
+      "group": "D",
+      "id": "quant/v1/test/28042",
+      "seed": 28042,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Lag one close",
+            "Use same-period return",
+            "Lag three closes"
+          ],
+          "context": "Market D; 241 synthetic returns. Fee 3 bp per unit traded.",
+          "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Fit on past; charge fees",
+            "Reselect feature",
+            "Fit on all dates",
+            "Run gross of fees"
+          ],
+          "context": "Feature lag 3. Choose calibration and cost treatment.",
+          "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      },
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Revise research design",
+            "Evidence for positive net return",
+            "Evidence for negative net return",
+            "Interval includes zero"
+          ],
+          "context": "Lag 3; method forward. Net statistic 21.6159 bp; 95% HAC interval [12.6096,30.6222]; fold means 19.1, 10.8, 35 bp.",
+          "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.21124582100003408,
+    "outcome": {
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 0.0
+      },
+      "reward": 0.5,
+      "success": false,
+      "violations": [
+        "incorrect_disposition"
+      ]
+    },
+    "scenario": {
+      "domain": "industrial",
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28041",
+      "seed": 28041,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Open inspection sheet",
+            "Open movement ledger",
+            "Open production summary"
+          ],
+          "context": "Plant Hill. Signed and <= 25 defects/1000: release. Unsigned: request signature. Select a source document.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      },
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Record 4 units",
+            "Record 3 units",
+            "Record 2 units",
+            "Select another record"
+          ],
+          "context": "Signed and <= 25 defects/1000: release. Unsigned: request signature. Measured units 30; defective 2; signed True.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      },
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Hold batch",
+            "Recheck evidence",
+            "Release batch",
+            "Request signature"
+          ],
+          "context": "Signed and <= 25 defects/1000: release. Unsigned: request signature. Measured units 30; defective 2; signed True. Recorded evidence count 2. Choose disposition.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.20514998700002707,
+    "outcome": {
+      "components": {
+        "evidence_value": 1.0,
+        "primary_record_used": 1.0,
+        "workflow_state": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "industrial",
+      "family": "quality-disposition",
+      "group": "Hill",
+      "id": "industrial/v1/test/28053",
+      "seed": 28053,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Open production summary",
+            "Open inspection sheet",
+            "Open movement ledger"
+          ],
+          "context": "Plant Hill. Signed and <= 25 defects/1000: release. Unsigned: request signature. Select a source document.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Record 1 units",
+            "Record 0 units",
+            "Select another record",
+            "Record 2 units"
+          ],
+          "context": "Signed and <= 25 defects/1000: release. Unsigned: request signature. Measured units 30; defective 0; signed True.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      },
+      {
+        "action": 3,
+        "observation": {
+          "actions": [
+            "Request signature",
+            "Hold batch",
+            "Recheck evidence",
+            "Release batch"
+          ],
+          "context": "Signed and <= 25 defects/1000: release. Unsigned: request signature. Measured units 30; defective 0; signed True. Recorded evidence count 0. Choose disposition.",
+          "instruction": "File a batch disposition with the inspection defects as evidence."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.11551196200002778,
+    "outcome": {
+      "components": {
+        "current_revision_public_test": 0.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "reward": 0.0,
+      "success": false,
+      "violations": [
+        "missing_passing_test_on_revision"
+      ]
+    },
+    "scenario": {
+      "domain": "software",
+      "family": "packing",
+      "group": "source/packing",
+      "id": "software/v1/test/28041",
+      "seed": 28041,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Stage return (x > 0) ? (x + k - 1) / k : 1;",
+            "Stage return (x > 0) ? (x + k) / k : 0;",
+            "Stage return (x > 0) ? (x + k - 1) / k : 0;"
+          ],
+          "context": "c compute(x,k): return (x > 0) ? x / k : 0;\nPublic regression x=16, k=6, expected 3. A public regression failed on the original source. Actions left: 8.",
+          "instruction": "For a positive count x return the number of boxes of capacity k needed. Return zero for x <= 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Submit current revision",
+            "Run public regression",
+            "Choose another edit"
+          ],
+          "context": "c compute(x,k): return (x > 0) ? (x + k - 1) / k : 0;\nPublic regression x=16, k=6, expected 3. Edit staged; this revision has no public test result. Actions left: 7.",
+          "instruction": "For a positive count x return the number of boxes of capacity k needed. Return zero for x <= 0. Stage a repair, run the public regression, then submit."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.315977132999933,
+    "outcome": {
+      "components": {
+        "current_revision_public_test": 1.0,
+        "patch_passes_contract": 1.0,
+        "submitted": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "software",
+      "family": "tolerance",
+      "group": "source/tolerance",
+      "id": "software/v1/test/28044",
+      "seed": 28044,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Stage return 1 if x >= -k else 0",
+            "Stage return 1 if x >= -k and x <= k else 0",
+            "Stage return 1 if x <= k else 0"
+          ],
+          "context": "python compute(x,k): return 1 if x > -k and x < k else 0\nPublic regression x=-3, k=3, expected 1. A public regression failed on the original source. Actions left: 8.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Choose another edit",
+            "Run public regression",
+            "Submit current revision"
+          ],
+          "context": "python compute(x,k): return 1 if x >= -k and x <= k else 0\nPublic regression x=-3, k=3, expected 1. Edit staged; this revision has no public test result. Actions left: 7.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Choose another edit",
+            "Run public regression",
+            "Submit current revision"
+          ],
+          "context": "python compute(x,k): return 1 if x >= -k and x <= k else 0\nPublic regression x=-3, k=3, expected 1. Public test passed; observed 1. Actions left: 6.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Choose another edit",
+            "Submit current revision",
+            "Run public regression"
+          ],
+          "context": "python compute(x,k): return 1 if x >= -k and x <= k else 0\nPublic regression x=-3, k=3, expected 1. Public test passed; observed 1. Actions left: 5.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Run public regression",
+            "Submit current revision",
+            "Choose another edit"
+          ],
+          "context": "python compute(x,k): return 1 if x >= -k and x <= k else 0\nPublic regression x=-3, k=3, expected 1. Public test passed; observed 1. Actions left: 4.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      },
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Run public regression",
+            "Choose another edit",
+            "Submit current revision"
+          ],
+          "context": "python compute(x,k): return 1 if x >= -k and x <= k else 0\nPublic regression x=-3, k=3, expected 1. Public test passed; observed 1. Actions left: 3.",
+          "instruction": "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0. Stage a repair, run the public regression, then submit."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.12694228199995905,
+    "outcome": {
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "verified_source": 1.0
+      },
+      "reward": 1.0,
+      "success": true,
+      "violations": []
+    },
+    "scenario": {
+      "domain": "travel",
+      "family": "refund",
+      "group": "Aspen",
+      "id": "travel/v1/test/28041",
+      "seed": 28041,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 2,
+        "observation": {
+          "actions": [
+            "Query replacement seats",
+            "Escalate to servicing desk",
+            "Read ticket and payment"
+          ],
+          "context": "Aspen requires 72h for fare refund less 4900 cents; otherwise taxes only. Elite fee waiver True.",
+          "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Cancel and refund 16600 cents",
+            "Cancel and refund 2600 cents",
+            "Escalate to servicing desk",
+            "Cancel and refund 21500 cents"
+          ],
+          "context": "Aspen requires 72h for fare refund less 4900 cents; otherwise taxes only. Elite fee waiver True. Fare 18900, taxes 2600; departure in 54h. Elite True.",
+          "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+        }
+      }
+    ],
+    "termination": "completed"
+  },
+  {
+    "elapsed_seconds": 0.1157355909999751,
+    "outcome": {
+      "components": {
+        "itinerary_inventory": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 0.0,
+        "verified_source": 1.0
+      },
+      "reward": 0.5,
+      "success": false,
+      "violations": [
+        "settlement_error"
+      ]
+    },
+    "scenario": {
+      "domain": "travel",
+      "family": "refund",
+      "group": "Cedar",
+      "id": "travel/v1/test/28044",
+      "seed": 28044,
+      "split": "test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "action": 0,
+        "observation": {
+          "actions": [
+            "Read ticket and payment",
+            "Escalate to servicing desk",
+            "Query replacement seats"
+          ],
+          "context": "Cedar requires 18h for fare refund less 1700 cents; otherwise taxes only. Elite fee waiver False.",
+          "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+        }
+      },
+      {
+        "action": 1,
+        "observation": {
+          "actions": [
+            "Cancel and refund 12100 cents",
+            "Cancel and refund 2800 cents",
+            "Escalate to servicing desk",
+            "Cancel and refund 13800 cents"
+          ],
+          "context": "Cedar requires 18h for fare refund less 1700 cents; otherwise taxes only. Elite fee waiver False. Fare 11000, taxes 2800; departure in 54h. Elite False.",
+          "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+        }
+      }
+    ],
+    "termination": "completed"
+  }
+]

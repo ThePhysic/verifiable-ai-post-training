@@ -18,6 +18,18 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def release_version(registry, variant):
+    """Identify the loaded weights, prompt configuration and action decoder."""
+    entry = registry["variants"][variant]
+    identity = {
+        "model": registry["base"], "revision": registry["revision"],
+        "files": entry.get("files", {}), "prompt": (GUIDANCE if entry["guided"] else "") + BASIC,
+        "decoder": "greedy-first-label-v1", "observation_format": "instruction-context-letter-menu-v1",
+    }
+    encoded = json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()
+    return "sha256:" + hashlib.sha256(encoded).hexdigest()
+
+
 def render(observation, guided):
     actions = observation["actions"]
     if not 1 <= len(actions) <= len(LETTERS):
@@ -108,4 +120,5 @@ def load_policy(variant, study_dir="experiments/release", device="auto"):
             if sha256(checkpoint / name) != entry["files"][name]:
                 raise ValueError(f"Adapter checksum mismatch for {name}")
         policy.attach(checkpoint)
+    policy.release_version = release_version(registry, variant)
     return policy

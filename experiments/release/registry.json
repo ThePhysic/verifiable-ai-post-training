@@ -1,0 +1,96 @@
+{
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Apache-2.0",
+  "manifest_sha256": "ad1c5f4b211504e85176470c139db4236db01dbd729cc46e4fc984349cb31872",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "variants": {
+    "base": {
+      "evaluation": "evaluation/base.json",
+      "guided": false
+    },
+    "dpo": {
+      "adapter": "runs/7601/dpo/checkpoint",
+      "evaluation": "evaluation/dpo.json",
+      "files": {
+        "adapter_config.json": "f39d7e5f476e909f9e0f7a7862fa4c3be4a8b030ba9025584a862135d89e1521",
+        "adapter_model.safetensors": "03f6b7cebd09d4a391add56b9f59c6e80e2c486b6240e6c5b94bcd46b37ca397"
+      },
+      "guided": true,
+      "run": "runs/7601/dpo/run.json"
+    },
+    "dpo-7602": {
+      "adapter": "runs/7602/dpo/checkpoint",
+      "evaluation": "evaluation/dpo-7602.json",
+      "files": {
+        "adapter_config.json": "f39d7e5f476e909f9e0f7a7862fa4c3be4a8b030ba9025584a862135d89e1521",
+        "adapter_model.safetensors": "8ca3948cdf02b5a70c31895b5d67054fc88db9764c06e7d35d24cab890682108"
+      },
+      "guided": true,
+      "run": "runs/7602/dpo/run.json"
+    },
+    "prompted": {
+      "evaluation": "evaluation/prompted.json",
+      "guided": true
+    },
+    "rlvr": {
+      "adapter": "runs/7601/rlvr/checkpoint",
+      "evaluation": "evaluation/rlvr.json",
+      "files": {
+        "adapter_config.json": "f39d7e5f476e909f9e0f7a7862fa4c3be4a8b030ba9025584a862135d89e1521",
+        "adapter_model.safetensors": "5f12e2ae8d6e55b81a7a23ed44d2f9d925d543844abda97d5caa0c863e86871f"
+      },
+      "guided": true,
+      "run": "runs/7601/rlvr/run.json"
+    },
+    "rlvr-7602": {
+      "adapter": "runs/7602/rlvr/checkpoint",
+      "evaluation": "evaluation/rlvr-7602.json",
+      "files": {
+        "adapter_config.json": "f39d7e5f476e909f9e0f7a7862fa4c3be4a8b030ba9025584a862135d89e1521",
+        "adapter_model.safetensors": "29cf800208033530f26c8759abc5db00ae99a494d765b5153224790edd68c711"
+      },
+      "guided": true,
+      "run": "runs/7602/rlvr/run.json"
+    },
+    "rlvr-binary": {
+      "adapter": "runs/7601/rlvr-binary/checkpoint",
+      "evaluation": "evaluation/rlvr-binary.json",
+      "files": {
+        "adapter_config.json": "f39d7e5f476e909f9e0f7a7862fa4c3be4a8b030ba9025584a862135d89e1521",
+        "adapter_model.safetensors": "353ec8830c19bcd0a216283f70382f5d99287ff78a4ae9ec4b7df43e591cefda"
+      },
+      "guided": true,
+      "run": "runs/7601/rlvr-binary/run.json"
+    },
+    "sft": {
+      "adapter": "runs/7601/sft/checkpoint",
+      "evaluation": "evaluation/sft.json",
+      "files": {
+        "adapter_config.json": "f39d7e5f476e909f9e0f7a7862fa4c3be4a8b030ba9025584a862135d89e1521",
+        "adapter_model.safetensors": "b2068bdb8a1048c8326c9a9052e91a9f905043bbe291568ec07600dcac1c7cda"
+      },
+      "guided": true,
+      "run": "runs/7601/sft/run.json"
+    },
+    "sft-7602": {
+      "adapter": "runs/7602/sft/checkpoint",
+      "evaluation": "evaluation/sft-7602.json",
+      "files": {
+        "adapter_config.json": "f39d7e5f476e909f9e0f7a7862fa4c3be4a8b030ba9025584a862135d89e1521",
+        "adapter_model.safetensors": "f195477b1a7bafc43e8a07c5831ab966515a0100a59bd00f740e867568802024"
+      },
+      "guided": true,
+      "run": "runs/7602/sft/run.json"
+    },
+    "sft-half": {
+      "adapter": "runs/7601/sft-half/checkpoint",
+      "evaluation": "evaluation/sft-half.json",
+      "files": {
+        "adapter_config.json": "f39d7e5f476e909f9e0f7a7862fa4c3be4a8b030ba9025584a862135d89e1521",
+        "adapter_model.safetensors": "65a301c650deacbe6bb20165a48542c4ba69f4b57f61e9eadbf6bb4a66c408c4"
+      },
+      "guided": true,
+      "run": "runs/7601/sft-half/run.json"
+    }
+  }
+}
