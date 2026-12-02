@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verirl"
+version = "0.1.0"
+description = "Executable benchmarks and open-weight post-training on verified outcomes"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+verirl = "verirl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"verirl.fixtures" = ["**/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
