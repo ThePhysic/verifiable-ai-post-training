@@ -6,7 +6,7 @@ from verirl.core import run_episode
 from .study import digest, read, write
 
 
-def overlap_report(root):
+def overlap_results(root):
     manifest = read(root / "manifest.json")
     hits = {}
     paths = {}
@@ -37,10 +37,20 @@ def overlap_report(root):
                                   "shared_complete_reference_paths_ignoring_menu_order": len(paths[left] & paths[right])}
     rows = read(root / "demonstrations.json")
     prefs = read(root / "preferences.json")
-    write(root / "overlap.json", {"scope": "All four reference domains for splits. Three training domains for demonstrations and preferences.",
+    reference_domains = {s["domain"] for s in manifest["splits"]["train"]}
+    supervised_domains = {r["scenario"].split("/", 1)[0] for r in rows}
+    scope = (f"{len(reference_domains)} reference domains for splits. "
+             f"{len(supervised_domains)} training domains for demonstrations and preferences.")
+    if (len(reference_domains), len(supervised_domains)) == (4, 3):
+        scope = "All four reference domains for splits. Three training domains for demonstrations and preferences."
+    return {"scope": scope,
           "splits": within, "between": hits,
           "sft_rows": len(rows), "unique_sft_observations": len({digest(r["observation"]) for r in rows}),
-          "preference_rows": len(prefs), "distinct_preferences": len({digest([r["observation"], r["action"], r["rejected"]]) for r in prefs})})
+          "preference_rows": len(prefs), "distinct_preferences": len({digest([r["observation"], r["action"], r["rejected"]]) for r in prefs})}
+
+
+def overlap_report(root):
+    write(root / "overlap.json", overlap_results(root))
 
 
 if __name__ == "__main__":

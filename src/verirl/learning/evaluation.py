@@ -31,10 +31,50 @@ def valid_samples(rows, traces):
     for row, trace in zip(examples.values(), traces, strict=True):
         if (trace["scenario"]["id"] != row["id"]
                 or [s["action"] for s in trace["steps"]] != row["actions"]
+                or trace["termination"] != row.get("termination", "completed")
                 or any(row[k] != v for k, v in trace["outcome"].items())
                 or not replay(trace)):
             return False
     return True
+
+
+def validate_evaluation(record, variant, registry, manifest):
+    """Verify every cached episode before resuming an evaluation or deriving reports."""
+    from verirl.core import make_episode, public_observation, replay
+    from verirl.domains.travel import request
+
+    entry = registry["variants"][variant]
+    identity = digest({"base": registry["base"], "revision": registry["revision"], "variant": entry})
+    if (record["variant"] != variant or record["variant_sha256"] != identity
+            or record["manifest_sha256"] != digest(manifest)):
+        raise ValueError("Evaluation identity differs from frozen inputs")
+    for spec, row in zip(manifest["splits"]["test"], record["episodes"], strict=True):
+        if any(row[k] != v for k, v in spec.items()):
+            raise ValueError("Benchmark scenario mismatch")
+        ep = make_episode(spec)
+        steps = []
+        for action in row["actions"]:
+            obs = public_observation(ep)
+            steps.append({"observation": obs, "action": action})
+            if action is not None:
+                ep.step(action)
+        verdict = {k: row[k] for k in ("success", "reward", "violations", "components")}
+        trace = {"scenario": spec, "steps": steps, "outcome": verdict, "termination": row["termination"]}
+        if not replay(trace):
+            raise ValueError(f"Observed result cannot be reproduced for {variant}: {spec['id']}")
+        times = row["action_latency_s"]
+        timed_out = row["termination"] == "budget_exhausted"
+        if (not len(steps) <= len(times) <= len(steps) + int(timed_out)
+                or any(not math.isfinite(t) or t < 0 for t in times)
+                or not math.isclose(sum(times), row["inference_s"], rel_tol=1e-12)
+                or not math.isfinite(row["elapsed_s"]) or row["elapsed_s"] < row["inference_s"]
+                or type(row["tokens"]) is not int or row["tokens"] < len(times)):
+            raise ValueError("Inconsistent action timing or token telemetry")
+        if spec["domain"] == "travel":
+            condition = request(spec["split"], spec["seed"]).fault
+            saw_timeout = any("Provider timeout" in step["observation"]["context"] for step in steps)
+            if (row["provider_condition"], row["observed_timeout"]) != (condition, saw_timeout):
+                raise ValueError("Travel conditions differ from the replayed episode")
 
 
 def evaluate(root, manifest, device):
@@ -52,9 +92,7 @@ def evaluate(root, manifest, device):
         reg_hash = digest({"base": registry["base"], "revision": registry["revision"], "variant": entry})
         if out.exists():
             old = read(out)
-            if (old["variant_sha256"] != reg_hash or old["manifest_sha256"] != digest(manifest)
-                    or [r["id"] for r in old["episodes"]] != [s["id"] for s in specs]):
-                raise ValueError("Existing evaluation record differs from frozen inputs")
+            validate_evaluation(old, variant, registry, manifest)
             if trace_path.is_file() and valid_samples(old["episodes"], read(trace_path)):
                 continue
         policy = load_policy(variant, root, device)
@@ -127,9 +165,7 @@ def paired(left, right):
             "regressed": sum(b["success"] and not a["success"] for a, b in zip(left, right))}
 
 
-def report(root, cfg):
-    registry = read(root / "registry.json")
-    rows = {name: read(root / entry["evaluation"])["episodes"] for name, entry in registry["variants"].items()}
+def reports(cfg, rows, manifest_sha256):
     by_domain = {}
     for name, episodes in rows.items():
         by_domain[name] = {"all": summarize(episodes)}
@@ -140,20 +176,33 @@ def report(root, cfg):
         suffix = "" if i == 0 else f"-{seed}"
         comparisons.extend([("sft"+suffix, "prompted"), ("dpo"+suffix, "sft"+suffix), ("rlvr"+suffix, "sft"+suffix)])
     deltas = {f"{a} vs {b}": paired(rows[a], rows[b]) for a, b in comparisons}
-    write(root / "metrics.json", {"variants": by_domain, "paired": deltas,
-          "domains": cfg["evaluation_domains"], "manifest_sha256": registry["manifest_sha256"]})
+    metrics = {"variants": by_domain, "paired": deltas,
+               "domains": cfg["evaluation_domains"], "manifest_sha256": manifest_sha256}
     families = {name: {family: summarize([r for r in episodes if (r["domain"]+"/"+r["family"]) == family])
                        for family in sorted({r["domain"]+"/"+r["family"] for r in episodes})}
                 for name, episodes in rows.items()}
-    write(root / "task-families.json", families)
     sources = {name: {source: summarize([r for r in episodes if (r["domain"]+"/"+r["group"]) == source])
                       for source in sorted({r["domain"]+"/"+r["group"] for r in episodes})}
                for name, episodes in rows.items()}
-    write(root / "source-groups.json", sources)
     faults = {name: {condition: summarize(subset) for condition in ("ok", "transient", "offline")
                      if (subset := [r for r in episodes if r.get("provider_condition") == condition])}
               for name, episodes in rows.items()}
-    write(root / "travel-conditions.json", faults)
+    return {"metrics.json": metrics, "task-families.json": families,
+            "source-groups.json": sources, "travel-conditions.json": faults}
+
+
+def report(root, cfg):
+    registry = read(root / "registry.json")
+    manifest = read(root / "manifest.json")
+    if digest(manifest) != registry["manifest_sha256"]:
+        raise ValueError("Evaluation manifest does not match the registry")
+    rows = {}
+    for name, entry in registry["variants"].items():
+        record = read(root / entry["evaluation"])
+        validate_evaluation(record, name, registry, manifest)
+        rows[name] = record["episodes"]
+    for filename, contents in reports(cfg, rows, digest(manifest)).items():
+        write(root / filename, contents)
 
 
 if __name__ == "__main__":

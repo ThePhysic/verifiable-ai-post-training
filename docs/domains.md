@@ -23,29 +23,38 @@ python -m verirl.domains.research audit --split train --seed 2 --program docs/do
 
 The result contains the market and program hashes, each learned threshold, every out-of-sample position, fold means, uncertainty limits and conclusion. The audit independently computes the stipulated research outcome using the environment's numerical kernel, replays the submission to bind its full evidence to its program and checks the declared protocol. A user may run an alternative hypothesis or fee schedule and inspect the result. Acceptance by the benchmark requires the assigned point-in-time signal, the three prespecified folds, the venue fee, net performance and the requested uncertainty estimator. Parameterization supports reproducible alternative designs while keeping the evaluation criterion fixed. Exit codes are 0 for success, 1 for a rejected submission and 2 for an execution/input error.
 
+The research audit compares dataset and program hashes, fold indices, positions and sample counts exactly. For replayed floating-point statistics and thresholds it allows a relative and absolute tolerance of `1e-12` to accommodate rounding differences between supported Python runtimes on the same dataset.
+
 ## Industrial operations
 
 `industrial.source_records(split, seed)` emits a source bundle containing opening inventory, signed scanner movements and transaction IDs, a physical count, and an inspection sheet with sample size, defect count and signoff. `industrial.compile_batch` projects only the required typed columns into immutable fields. Conflicting transaction repeats and impossible counts invalidate the bundle. Unselected fields such as operator names never enter observations. Repeated identical scans are counted once.
 
 ```python
-from verirl.core import scenario
-from verirl.domains.industrial import from_records
+from pathlib import Path
+from verirl.core import replay, run_episode, scenario
+from verirl.data import manifest, read_manifest, write_json
+from verirl.domains.industrial import record_scenario
 
 records = {
     "opening": 20,
     "moves": [{"scan": 8, "units": 5}, {"scan": 8, "units": 5}],
     "counted": 26, "sample": 50, "defects": 2, "signed": True,
 }
-episode = from_records(scenario("industrial", "train", 2), records)
-while not episode.done:
-    print(episode.observe())
-    episode.step(episode.reference())
-print(episode.verify())
+spec = record_scenario(scenario("industrial", "train", 2), records)
+path = Path("record-cases.json")
+write_json(path, manifest([spec]))
+trace = run_episode(read_manifest(path)[0])
+assert trace["outcome"]["success"] and replay(trace)
+print(trace["scenario"]["source"]["sha256"])
 ```
 
 The stock-reconciliation task compiles these source records into an operational decision. The initial physical inventory is 26, the deduplicated ledger balance is 25, and West permits an adjustment of one unit. With the same inspection records the quality-disposition task requires a signed sheet, compares defects per thousand against its SOP, and records a release, hold or signature request. An agent must select the primary evidence, enter a source-backed value and choose the correct workflow state. It may revisit its evidence before filing. Grouped splits withhold plant SOPs and combinations of count tolerances, defect limits and repeat-scan behavior. The example accepts schema-compliant records for local simulation. Production data ingestion and free-text redaction would need domain-specific review.
 
+The stored scenario includes the sanitized numeric and Boolean source fields, the `batch-v1` schema, and a SHA-256 fingerprint of the canonical record. The fingerprint also forms part of the task ID. Canonicalization sorts movement rows and retains repeated scans. Reordering rows or changing a discarded operator field preserves source identity. Changing a recorded quantity creates a distinct source. Manifest validation checks the source descriptor when loading it. The manifest and trace retain the operational quantities on the research host; the model receives only each public observation. The study's released scenarios use their original seeded generators.
+
 ## Travel intelligence
+
+For custom records, a cancellation fee can consume the entire refundable fare. Taxes remain refundable under this simulation's rules. The refund menu lists each distinct settlement once. The simulator snapshots flight inventory when constructing the request and requires a unique provider identifier for every flight.
 
 Refund and disruption workflows operate on an isolated booking, integer-cent payment settlement, seat inventory snapshot, and explicit partner configuration. Refunds depend on departure time, partner cutoff, cancellation fee and elite status. Disruption servicing chooses the lowest surcharge that meets capacity, deadline and partner cost limits. Arrival and flight number resolve price ties. Servicing an unavailable provider requires appropriate escalation. A transient lookup failure permits a retry.
 

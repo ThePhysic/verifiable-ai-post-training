@@ -1,5 +1,8 @@
 ﻿from copy import deepcopy
 
+import json
+import math
+
 import pytest
 
 from verirl.domains import research
@@ -24,6 +27,34 @@ def test_program_matches_independent_numeric_oracle():
         assert "incorrect_lower_bp" in research.audit(program, forged, "train", seed)["violations"]
 
 
+def test_portable_roundoff_preserves_exact_positions_and_inputs():
+    program = example()
+    report = research.execute(program, "train", 2)
+    # The Python 3.11 and 3.12 sum implementations differ in the last bits here.
+    report["folds"][0]["threshold"] = math.nextafter(report["folds"][0]["threshold"], math.inf)
+    report["upper_bp"] = math.nextafter(report["upper_bp"], math.inf)
+    assert research.audit(program, report, "train", 2)["success"]
+    invalid = deepcopy(report)
+    invalid["folds"][0]["positions"][0] = float(invalid["folds"][0]["positions"][0])
+    assert not research.audit(program, invalid, "train", 2)["success"]
+    invalid = deepcopy(report)
+    invalid["folds"][0]["threshold"] += 0.000001
+    assert not research.audit(program, invalid, "train", 2)["success"]
+    assert not research.audit(program, dict(report, dataset_sha256="changed"), "train", 2)["success"]
+
+
+def test_research_run_preserves_program_on_conflicting_output(tmp_path, monkeypatch):
+    path = tmp_path / "program.json"
+    original = json.dumps(example())
+    path.write_text(original, encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["research", "run", "--split", "train", "--seed", "2",
+                                    "--program", str(path), "--report", str(path)])
+    with pytest.raises(SystemExit) as failure:
+        research.main()
+    assert failure.value.code == 2
+    assert path.read_text(encoding="utf-8") == original
+
+
 @pytest.mark.parametrize("field,value,reason", [
     ("feature", {"lag": 0}, "program"), ("feature", {"op": "eval", "args": [1]}, "program"),
     ("folds", [[180, 60, 241]], "program"), ("folds", [[60, 60, 120]], "benchmark_protocol"),
@@ -41,7 +72,6 @@ def test_program_protocol_attacks(field, value, reason):
     assert any(reason in msg for msg in verdict["violations"])
 
 def test_archive_matches_labeled_integrity_probes():
-    import json
     from pathlib import Path
 
     from verirl.domains.integrity import report

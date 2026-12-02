@@ -84,11 +84,30 @@ def scenarios(
     ]
 
 
-def make_episode(spec: dict) -> Episode:
+def validate_scenario(spec: dict) -> None:
     expected = scenario(spec["domain"], spec["split"], spec["seed"])
-    if expected != spec:
+    if "source" in spec:
+        validate_source = getattr(import_module(_MODULES[spec["domain"]]), "source_scenario", None)
+        if validate_source is None:
+            raise ValueError("domain does not support embedded source records")
+        expected = validate_source(expected, spec["source"])
+    if canonical(expected) != canonical(spec):
         raise ValueError("scenario metadata does not match the registered generator")
-    return import_module(_MODULES[spec["domain"]]).build(dict(spec))
+
+
+def record_scenario(domain: str, split: str, seed: int, record: dict) -> dict:
+    base = scenario(domain, split, seed)
+    prepare = getattr(import_module(_MODULES[domain]), "record_scenario", None)
+    if prepare is None:
+        raise ValueError("domain does not support source record import")
+    spec = prepare(base, record)
+    validate_scenario(spec)
+    return spec
+
+
+def make_episode(spec: dict) -> Episode:
+    validate_scenario(spec)
+    return import_module(_MODULES[spec["domain"]]).build(copy.deepcopy(spec))
 
 
 def public_observation(episode: Episode) -> dict:
@@ -107,17 +126,35 @@ def public_observation(episode: Episode) -> dict:
 
 def outcome(episode: Episode) -> dict:
     result = episode.verify()
-    if type(result["success"]) is not bool or not 0 <= result["reward"] <= 1:
+    if not _valid_verdict(result):
         raise ValueError("invalid verifier verdict")
-    if not isinstance(result["violations"], list) or not all(
-        isinstance(v, str) for v in result["violations"]
-    ):
-        raise ValueError("invalid verifier violations")
-    if not isinstance(result["components"], dict) or not all(
-        isinstance(v, (int, float)) and math.isfinite(v) for v in result["components"].values()
-    ):
-        raise ValueError("invalid verifier components")
     return copy.deepcopy(result)
+
+
+def _valid_verdict(result: dict) -> bool:
+    return (
+        isinstance(result, dict)
+        and type(result.get("success")) is bool
+        and type(result.get("reward")) in (int, float)
+        and 0 <= result["reward"] <= 1
+        and isinstance(result.get("violations"), list)
+        and all(isinstance(v, str) for v in result["violations"])
+        and isinstance(result.get("components"), dict)
+        and all(
+            isinstance(k, str) and type(v) in (int, float, bool) and math.isfinite(v)
+            for k, v in result["components"].items()
+        )
+    )
+
+
+def _valid_budgets(max_actions: Any, time_limit: Any) -> bool:
+    return (
+        type(max_actions) is int
+        and max_actions > 0
+        and type(time_limit) in (int, float)
+        and math.isfinite(time_limit)
+        and time_limit > 0
+    )
 
 
 def run_episode(
@@ -128,9 +165,12 @@ def run_episode(
     Infrastructure exceptions propagate to the job runner, never earning a reward.
     Local policies are trusted callables. Remote clients receive public observations.
     """
-    if max_actions < 1 or time_limit <= 0:
-        raise ValueError("budgets must be positive")
+    if not _valid_budgets(max_actions, time_limit):
+        raise ValueError(
+            "budgets require a positive integer action count and finite positive duration"
+        )
     start = time.monotonic()
+    spec = copy.deepcopy(spec)
     episode = make_episode(spec)
     steps: list[dict] = []
     termination = "completed"
@@ -149,13 +189,21 @@ def run_episode(
             break
         episode.step(action)
         steps.append({"observation": obs, "action": action})
+    execution_seconds = time.monotonic() - start
+    if execution_seconds >= time_limit:
+        if termination == "invalid_action":
+            steps.pop()
+        termination = "budget_exhausted"
     verdict = (
         outcome(episode)
         if termination == "completed"
         else {"success": False, "reward": 0.0, "violations": [termination], "components": {}}
     )
     return {
-        "scenario": dict(spec),
+        "trace_version": 2,
+        "limits": {"max_actions": max_actions, "time_limit": time_limit},
+        "execution_seconds": execution_seconds,
+        "scenario": spec,
         "steps": steps,
         "outcome": verdict,
         "termination": termination,
@@ -164,11 +212,54 @@ def run_episode(
 
 
 def replay(trace: dict) -> bool:
-    """Re-execute recorded actions and compare every observation and final verdict."""
-    episode = make_episode(trace["scenario"])
-    termination = trace["termination"]
+    """Re-execute the public path and verdict. Elapsed time is recorded telemetry."""
+    if not isinstance(trace, dict) or not isinstance(trace.get("steps"), list):
+        return False
+    if not _valid_verdict(trace.get("outcome", {})):
+        return False
+    termination = trace.get("termination")
+    version = trace.get("trace_version", 1)
+    if type(version) is not int or version not in (1, 2):
+        return False
+    if version == 1 and ("limits" in trace or "execution_seconds" in trace):
+        return False
+    timed_out = False
+    if version == 2:
+        limits = trace.get("limits")
+        duration = trace.get("execution_seconds", -1)
+        total = trace.get("elapsed_seconds", -1)
+        if (
+            not isinstance(limits, dict)
+            or not _valid_budgets(limits.get("max_actions"), limits.get("time_limit"))
+            or type(duration) not in (int, float)
+            or type(total) not in (int, float)
+            or not (0 <= duration <= total < math.inf)
+        ):
+            return False
+        step_count = len(trace["steps"])
+        timed_out = duration >= limits["time_limit"]
+        if step_count > limits["max_actions"] or (timed_out and termination != "budget_exhausted"):
+            return False
+        if (
+            termination == "budget_exhausted"
+            and not timed_out
+            and step_count != limits["max_actions"]
+        ):
+            return False
+    spec = trace.get("scenario")
+    if not isinstance(spec, dict):
+        return False
+    try:
+        episode = make_episode(spec)
+    except (KeyError, TypeError, ValueError):
+        return False
     for i, step in enumerate(trace["steps"]):
-        if episode.done or public_observation(episode) != step["observation"]:
+        if (
+            not isinstance(step, dict)
+            or "action" not in step
+            or episode.done
+            or public_observation(episode) != step.get("observation")
+        ):
             return False
         action = step["action"]
         if action is None:
@@ -183,7 +274,7 @@ def replay(trace: dict) -> bool:
     expected = {"success": False, "reward": 0.0, "violations": [termination], "components": {}}
     return (
         termination in ("invalid_action", "budget_exhausted")
-        and not episode.done
+        and (not episode.done or timed_out)
         and (
             termination != "invalid_action"
             or bool(trace["steps"])

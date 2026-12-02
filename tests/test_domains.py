@@ -96,6 +96,27 @@ def test_invalid_operational_records_rejected():
         industrial.compile_batch(raw)
 
 
+def test_canonical_record_identity_snapshot_and_tampering():
+    base = scenario("industrial", "train", 2)
+    raw = record()
+    raw["moves"].insert(0, {"scan": 2, "units": -3, "name": "discard"})
+    spec = industrial.record_scenario(base, raw)
+    assert "private-name" not in str(spec) and "discard" not in str(spec)
+    raw["moves"].reverse()
+    raw["operator"] = "another operator"
+    assert industrial.record_scenario(base, raw) == spec
+    raw["counted"] += 1
+    assert industrial.record_scenario(base, raw)["id"] != spec["id"]
+    assert spec["source"]["record"]["counted"] == 58
+    assert industrial.source_scenario(base, spec["source"]) == spec
+    corrupted = {**spec["source"], "sha256": "invalid"}
+    with pytest.raises(ValueError):
+        industrial.source_scenario(base, corrupted)
+    episode = industrial.build(spec)
+    assert finish(episode)["success"]
+    assert episode.posted == 54
+
+
 def test_partner_terms_applied_to_identical_request():
     base = travel.request("train", 0)
     booking = replace(base, hours=30, elite=True, fault="ok", fare=10000, taxes=2000)
@@ -106,6 +127,29 @@ def test_partner_terms_applied_to_identical_request():
         assert episode.status == "cancelled" and episode.cash == refund
         episode.cash += 1
         assert not episode.verify()["success"]
+
+
+def test_fee_is_capped_at_fare_and_duplicate_refund_choices_are_removed():
+    booking = replace(travel.request("train", 0), hours=100, elite=False, fault="ok", fare=100, taxes=50)
+    episode = travel.Travel(scenario("travel", "train", 0), travel.PARTNERS["train"][0], booking)
+    act(episode, "Read ticket and payment")
+    actions = episode.observe()["actions"]
+    assert actions.count("Cancel and refund 50 cents") == 1
+    assert finish(episode)["success"]
+    assert episode.cash == 50
+
+
+def test_provider_inventory_ids_are_independent_of_actions_and_immutable():
+    flights = [travel.Flight("handoff", 12, 100, 1)]
+    booking = replace(travel.request("train", 2), flights=flights, deadline=13, fault="ok")
+    flights.clear()
+    episode = travel.Travel(scenario("travel", "train", 2), travel.PARTNERS["train"][0], booking)
+    assert finish(episode)["success"]
+    assert (episode.status, episode.flight, episode.inventory) == ("rebooked", "handoff", {"handoff": 0})
+    with pytest.raises(ValueError, match="distinct"):
+        replace(booking, flights=booking.flights * 2)
+    with pytest.raises(ValueError):
+        replace(booking.flights[0], seats=-1)
 
 
 @pytest.mark.parametrize("fault", ["transient", "offline"])

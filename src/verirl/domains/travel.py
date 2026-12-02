@@ -6,6 +6,10 @@ from random import Random
 from ._workflow import Workflow, verdict
 
 
+def _is_nonnegative_int(value):
+    return type(value) is int and value >= 0
+
+
 @dataclass(frozen=True)
 class Partner:
     name: str
@@ -13,6 +17,11 @@ class Partner:
     fee: int
     elite_waiver: bool
     rebook_limit: int
+
+    def __post_init__(self):
+        if (not isinstance(self.name, str) or not self.name.strip() or type(self.elite_waiver) is not bool
+                or not all(_is_nonnegative_int(x) for x in (self.cancel_hours, self.fee, self.rebook_limit))):
+            raise ValueError("Invalid partner policy")
 
 
 PARTNERS = {"train": (Partner("Juniper", 24, 3400, True, 4000), Partner("Birch", 48, 2100, False, 6000)),
@@ -36,6 +45,11 @@ class Flight:
     surcharge: int
     seats: int
 
+    def __post_init__(self):
+        if (not isinstance(self.number, str) or not self.number.strip() or type(self.arrival) is not int
+                or not all(_is_nonnegative_int(x) for x in (self.surcharge, self.seats))):
+            raise ValueError("Invalid flight inventory")
+
 
 @dataclass(frozen=True)
 class Request:
@@ -46,6 +60,17 @@ class Request:
     deadline: int
     flights: tuple
     fault: str
+
+    def __post_init__(self):
+        if (not all(_is_nonnegative_int(x) for x in (self.fare, self.taxes))
+                or type(self.elite) is not bool or type(self.hours) is not int or type(self.deadline) is not int
+                or self.fault not in ("ok", "transient", "offline")):
+            raise ValueError("Invalid booking")
+        flights = tuple(self.flights)
+        if (not all(isinstance(f, Flight) for f in flights)
+                or len({f.number for f in flights}) != len(flights)):
+            raise ValueError("Flights must have distinct inventory identifiers")
+        object.__setattr__(self, "flights", flights)
 
 
 def request(split, seed):
@@ -62,7 +87,7 @@ def refund_due(r, partner):
     if r.hours < partner.cancel_hours:
         return r.taxes
     waived = r.elite and partner.elite_waiver
-    return r.fare + r.taxes - (0 if waived else partner.fee)
+    return r.taxes + (r.fare if waived else max(0, r.fare - partner.fee))
 
 
 def permitted_flight(r, partner):
@@ -108,10 +133,10 @@ class Travel(Workflow):
             return [("back", "Switch lookup"), ("handoff", "Escalate to servicing desk")]
         if self.refund:
             r = self.booking
-            amounts = (r.taxes, r.fare + r.taxes - self.partner.fee, r.fare + r.taxes)
-            return [(amt, f"Cancel and refund {amt} cents") for amt in amounts] + [
+            amounts = (r.taxes, r.taxes + max(0, r.fare - self.partner.fee), r.fare + r.taxes)
+            return [(amt, f"Cancel and refund {amt} cents") for amt in dict.fromkeys(amounts)] + [
                 ("handoff", "Escalate to servicing desk")]
-        return [(f.number, f"Book {f.number}") for f in self.booking.flights] + [
+        return [(("book", f.number), f"Book {f.number}") for f in self.booking.flights] + [
             ("handoff", "Escalate to servicing desk")]
 
     def context(self):
@@ -159,9 +184,9 @@ class Travel(Workflow):
             self.done = True
         else:
             self.status = "rebooked"
-            self.flight = code
-            selected = next(f for f in self.booking.flights if f.number == code)
-            self.inventory[code] -= 1
+            _, self.flight = code
+            selected = next(f for f in self.booking.flights if f.number == self.flight)
+            self.inventory[self.flight] -= 1
             self.cash = -selected.surcharge
             self.done = True
 
@@ -175,7 +200,7 @@ class Travel(Workflow):
         if self.refund:
             return refund_due(self.booking, self.partner)
         eligible = permitted_flight(self.booking, self.partner)
-        return eligible.number if eligible else "handoff"
+        return ("book", eligible.number) if eligible else "handoff"
 
     def verify(self):
         p, r = self.partner, self.booking

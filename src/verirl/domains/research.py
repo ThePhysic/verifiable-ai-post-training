@@ -128,7 +128,7 @@ def audit(program, report, split, seed):
                                                    rel_tol=1e-11, abs_tol=1e-11)
                                 for t in range(horizon, len(market))):
         issues.append("hypothesis_alignment")
-    if set(report) != set(submitted) or _sha_safe(report) != _sha(submitted):
+    if not _matches_execution(report, submitted):
         issues.append("execution_evidence")
     expected = quant.backtest(market, horizon, fee)
     for name in ("mean_bp", "lower_bp", "upper_bp"):
@@ -141,11 +141,17 @@ def audit(program, report, split, seed):
     return {"success": not issues, "violations": issues}
 
 
-def _sha_safe(value):
-    try:
-        return _sha(value)
-    except (TypeError, ValueError, OverflowError):
-        return None
+def _matches_execution(value, expected):
+    """Keep identities, positions and schema exact; allow numerical roundoff in estimates."""
+    if isinstance(expected, dict):
+        return (isinstance(value, dict) and value.keys() == expected.keys()
+                and all(_matches_execution(value[k], v) for k, v in expected.items()))
+    if isinstance(expected, list):
+        return (isinstance(value, list) and len(value) == len(expected)
+                and all(_matches_execution(x, y) for x, y in zip(value, expected)))
+    if isinstance(expected, float):
+        return _number(value) and math.isclose(value, expected, rel_tol=1e-12, abs_tol=1e-12)
+    return type(value) is type(expected) and value == expected
 
 
 def _load(path):
@@ -165,6 +171,8 @@ def main():
     parser.add_argument("--report", help="Submission JSON file for audit; output file for run")
     args = parser.parse_args()
     try:
+        if args.command == "run" and args.report and Path(args.program).resolve() == Path(args.report).resolve():
+            parser.error("the evidence output must be separate from the source program")
         program = _load(args.program)
         if args.command == "run":
             result = execute(program, args.split, args.seed)

@@ -33,6 +33,9 @@ python -m verirl.learning.study prepare --study reproduced
 python -m verirl.learning.study train --study reproduced --device cuda
 python -m verirl.learning.study evaluate --study reproduced --device cuda
 python -m verirl.learning.study report --study reproduced
+python -m verirl.learning.overlap --study reproduced
+python -m verirl.learning.uniform --study reproduced
+python -m verirl.learning.audit --study reproduced
 python -m verirl.learning.service_benchmark --study reproduced --device cuda
 ```
 

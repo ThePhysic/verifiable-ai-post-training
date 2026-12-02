@@ -68,7 +68,7 @@ In the warmed HTTP service, base solved 4/32 validation tasks and SFT solved 5/3
 
 ## Reproduction and evidence
 
-The CPU release audit checks the frozen manifest, training-data and adapter digests, SFT parentage, 960 held-out action sequences, 384 online training rollouts and 76 representative full traces. It validates reported environment outcomes by replay. Re-running inference is a separate operation that requires the pinned Qwen weights. Floating-point implementation differences can affect near-tied actions across hardware or library versions.
+The CPU release audit regenerates the frozen manifest, demonstrations and preference pairs. It checks adapter digests, SFT parentage, rollout groups and learning-curve consistency. It replays 960 held-out action sequences, 384 online training rollouts and 76 representative full traces. It then recomputes domain, task-family, source-group and travel-condition results, paired comparisons, and the published overlap and uniform-policy checks. Timing, memory and token totals are recorded measurements. Re-running model inference requires the pinned Qwen weights. Floating-point implementation differences can affect near-tied actions across hardware or library versions.
 
 ```bash
 python -m verirl.learning.audit

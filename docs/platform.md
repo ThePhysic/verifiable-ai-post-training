@@ -25,6 +25,8 @@ flowchart LR
 
 Develop an environment in its own module. Provide `group(split, seed)`, `family(split, seed)`, and `build(spec)`. The returned object implements `observe()`, `step(index)`, `reference()`, `verify()` and a `done` flag. Design content-dependent options, keep answers on the verifier side, put a finite bound on turns and validate completed state independently. Register a trusted module at process startup with `verirl.core.register` or distribute an entry point so new CLI and worker processes discover it.
 
+New trajectories record their action limit, soft execution deadline and measured execution duration through the final tool call. Replay checks the recorded cutoff against those limits. Original release trajectories predate these fields. Their public decisions and verifier outcomes can be replayed; their original wall-clock deadlines cannot be independently reconstructed.
+
 ```toml
 [project.entry-points."verirl.domains"]
 warehouse = "warehouse_sim.tasks"
@@ -44,7 +46,11 @@ verirl replay example.json
 verirl curate training.json --domains quant travel --count 8
 ```
 
+To collect trajectories from a supplied industrial record, run `verirl import-record industrial batch.json tasks.json --split train --seed 2`. The compiler retains only the allowed record fields and binds the source digest to the task ID. The resulting manifest can be evaluated or queued on another worker without access to the original file. A combined manifest rejects identical source records assigned to different splits. [Industrial input example](domains.md)
+
 To collect demonstrations from a registered model or permitted teacher, prepare a **train** manifest and pass a registered policy name or a compatible inference endpoint to `evaluate --policy`. The HTTP adapter sends the three public observation fields to the specified server's `/action` endpoint. It expects an action index and served model identity. Record the teacher revision, terms and collection conditions before using its data. Pass saved evaluation files to `verirl curate training.json --from-evaluations teacher.json reference.json`. Curation replays trajectories, filters for successful demonstrations, deduplicates training examples and scores divergent choices under the same reference continuation before accepting a preference. The released study uses generated reference demonstrations; teacher collection is an additional API path.
+
+Curated rows contain only public training fields. The accompanying `provenance.row_sources` map links each canonical row digest to source trajectory IDs. `provenance.trajectories` resolves each ID to the source scenario and recorded policy identity. Legacy standalone traces may lack policy metadata. Evaluation exports retain the collection policy alongside their traces.
 
 ## Parallel execution
 

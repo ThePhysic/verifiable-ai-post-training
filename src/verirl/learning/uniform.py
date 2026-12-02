@@ -9,7 +9,7 @@ from verirl.core import run_episode
 from .study import digest, read, write
 
 
-def uniform_baseline(root):
+def uniform_results(root):
     manifest = read(root / "manifest.json")
     reps = 16
     n, success = Counter(), Counter()
@@ -19,9 +19,13 @@ def uniform_baseline(root):
             verdict = run_episode(spec, lambda obs, rng=rng: rng.randrange(len(obs["actions"])))["outcome"]
             n[spec["domain"]] += 1
             success[spec["domain"]] += int(verdict["success"])
-    write(root / "uniform.json", {"manifest_sha256": digest(manifest), "independent_draws_per_task": reps,
+    return {"manifest_sha256": digest(manifest), "independent_draws_per_task": reps,
                                  "attempts": dict(n), "successes": dict(success),
-                                 "sampling": "Uniformly over permitted actions at every visited public state."})
+            "sampling": "Uniformly over permitted actions at every visited public state."}
+
+
+def uniform_baseline(root):
+    write(root / "uniform.json", uniform_results(root))
 
 
 if __name__ == "__main__":

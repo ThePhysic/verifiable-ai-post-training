@@ -76,6 +76,13 @@ def test_missing_stale_and_corrupt_evidence_fail_closed():
             audit.lookup(bad, "packing", "c", 2)
 
 
+def test_audit_rejects_evidence_and_timing_path_collision_before_execution(monkeypatch):
+    monkeypatch.setattr("sys.argv", ["audit", "--report", "same.json", "--output", "./same.json"])
+    with pytest.raises(SystemExit) as failure:
+        audit.main()
+    assert failure.value.code == 2
+
+
 def test_budget_and_invalid_action_do_not_submit():
     episode = software.build({"seed": 34, "split": "train"})
     initial = episode.observe()

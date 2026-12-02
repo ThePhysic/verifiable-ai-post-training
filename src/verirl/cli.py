@@ -8,7 +8,15 @@ import time
 from pathlib import Path
 
 from . import coordinator, serving
-from .core import SPLITS, installed_domains, replay, run_episode, scenario, scenarios
+from .core import (
+    SPLITS,
+    installed_domains,
+    record_scenario,
+    replay,
+    run_episode,
+    scenario,
+    scenarios,
+)
 from .data import curate, generate_training, manifest, read_manifest, write_json
 from .jobs import Queue, drain
 
@@ -18,6 +26,14 @@ def parser():
     root = argparse.ArgumentParser(prog="verirl")
     subs = root.add_subparsers(dest="command", required=True)
     subs.add_parser("domains", help="list built-in environment modules")
+    importer = subs.add_parser(
+        "import-record", help="compile a source record into a portable task manifest"
+    )
+    importer.add_argument("domain", choices=domains)
+    importer.add_argument("record", type=Path)
+    importer.add_argument("out", type=Path)
+    importer.add_argument("--split", choices=SPLITS, required=True)
+    importer.add_argument("--seed", type=int, default=0)
 
     demo = subs.add_parser("run", help="run a single scenario and emit its trace")
     demo.add_argument("domain", choices=domains)
@@ -107,8 +123,15 @@ def main(argv=None):
     name = args.command
     if name == "domains":
         print_json(list(installed_domains()))
+    elif name == "import-record":
+        raw_record = json.loads(args.record.read_text(encoding="utf-8"))
+        write_json(
+            args.out, manifest([record_scenario(args.domain, args.split, args.seed, raw_record)])
+        )
     elif name == "run":
-        trace = run_episode(scenario(args.domain, args.split, args.seed), policy(args.policy))
+        selected = policy(args.policy)
+        trace = run_episode(scenario(args.domain, args.split, args.seed), selected)
+        trace["policy"] = policy_metadata(args.policy, selected)
         if args.out:
             write_json(args.out, trace)
         else:
@@ -122,7 +145,12 @@ def main(argv=None):
     elif name == "curate":
         if args.from_evaluations:
             sources = [json.loads(p.read_text(encoding="utf-8")) for p in args.from_evaluations]
-            traces = [t for source in sources for t in source["traces"]]
+            traces = []
+            for source in sources:
+                for trace in source["traces"]:
+                    if trace.get("policy", source["policy"]) != source["policy"]:
+                        raise ValueError("trace policy differs from evaluation source")
+                    traces.append({**trace, "policy": source["policy"]})
             write_json(args.out, {"sources": [s["policy"] for s in sources], **curate(traces)})
         else:
             write_json(args.out, generate_training(args.count, args.seed, args.domains))
@@ -130,15 +158,9 @@ def main(argv=None):
         selected = policy(args.policy)
         rows = read_manifest(args.manifest)
         traces = [run_episode(row, selected) for row in rows]
-        metadata = {
-            "name": args.policy,
-            "served_model": getattr(selected, "model", None),
-            "served_revision": getattr(
-                selected, "release_version", getattr(selected, "version", None)
-            ),
-        }
-        if not isinstance(metadata["served_model"], str):
-            metadata["served_model"] = None
+        metadata = policy_metadata(args.policy, selected)
+        for trace in traces:
+            trace["policy"] = metadata
         write_json(
             args.out,
             {
@@ -170,6 +192,15 @@ def main(argv=None):
         elif name == "coordinator":
             coordinator.serve(queue, os.environ["VERIRL_WORKER_TOKEN"], args.port)
     return 0
+
+
+def policy_metadata(name, selected):
+    model = getattr(selected, "model", None)
+    return {
+        "name": name,
+        "served_model": model if isinstance(model, str) else None,
+        "served_revision": getattr(selected, "release_version", getattr(selected, "version", None)),
+    }
 
 
 if __name__ == "__main__":

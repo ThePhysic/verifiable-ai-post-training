@@ -8,6 +8,7 @@ from pathlib import Path
 
 BASE = "Qwen/Qwen2.5-0.5B-Instruct"
 REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
+CONTEXT_TOKENS = 2048
 LETTERS = string.ascii_uppercase
 GUIDANCE = ("Inspect the available evidence and calculate the consequences before acting. "
             "Follow the stated constraints. If an operation fails, reconsider the remaining tools. ")
@@ -60,11 +61,11 @@ class Policy:
         self.labels = torch.tensor([tokens[0] for tokens in letters], device=self.device)
         self.tokens = 0
 
-    def new_adapter(self):
+    def new_adapter(self, rank=4, alpha=8):
         from peft import LoraConfig, get_peft_model
 
         self.model = get_peft_model(self.model, LoraConfig(
-            r=4, lora_alpha=8, lora_dropout=0.0, target_modules=["q_proj", "v_proj"],
+            r=rank, lora_alpha=alpha, lora_dropout=0.0, target_modules=["q_proj", "v_proj"],
             task_type="CAUSAL_LM", bias="none",
         ))
 
@@ -83,7 +84,7 @@ class Policy:
             tokenize=False, add_generation_prompt=True,
         ) for obs in observations]
         batch = self.tokenizer(texts, padding=True, add_special_tokens=False, return_tensors="pt")
-        if batch.input_ids.shape[1] > 2048:
+        if batch.input_ids.shape[1] > CONTEXT_TOKENS:
             raise ValueError("Observation exceeds the study's 2048-token budget")
         self.tokens += int(batch.attention_mask.sum())
         batch = batch.to(self.device)
@@ -111,14 +112,20 @@ def load_policy(variant, study_dir="experiments/release", device="auto"):
     entry = registry["variants"][variant]
     if (registry["base"], registry["revision"]) != (BASE, REVISION):
         raise ValueError("Incompatible base checkpoint")
-    policy = Policy(device, guided=entry["guided"])
+    if bool(entry.get("adapter")) != bool(entry.get("files")) or (
+            entry.get("run") and not entry.get("adapter")):
+        raise ValueError("Incomplete adapter registry entry")
+    checkpoint = None
     if entry.get("adapter"):
         checkpoint = (root / entry["adapter"]).resolve()
         if not checkpoint.is_relative_to(root.resolve()):
             raise ValueError("Adapter must be inside the study")
         for name in ("adapter_model.safetensors", "adapter_config.json"):
-            if sha256(checkpoint / name) != entry["files"][name]:
+            file = (checkpoint / name).resolve()
+            if not file.is_relative_to(checkpoint) or sha256(file) != entry["files"][name]:
                 raise ValueError(f"Adapter checksum mismatch for {name}")
+    policy = Policy(device, guided=entry["guided"])
+    if checkpoint is not None:
         policy.attach(checkpoint)
     policy.release_version = release_version(registry, variant)
     return policy

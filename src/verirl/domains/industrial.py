@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from random import Random
 
+from verirl.core import digest, scenario as generated_scenario
+
 from ._workflow import Workflow, verdict
 
 
@@ -179,8 +181,41 @@ class Industrial(Workflow):
 
 
 def from_records(scenario, record):
+    """Construct a local episode directly. Use record_scenario for persistence and replay."""
     return Industrial(scenario, record)
 
 
+def record_scenario(base, raw_record):
+    """Bind a validated plant configuration to the allowlisted operational inputs."""
+    template = generated_scenario("industrial", base["split"], base["seed"])
+    if base != template:
+        raise ValueError("Expected a generated industrial scenario template")
+    try:
+        batch = compile_batch(raw_record)
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Incomplete or malformed operational record") from exc
+    # The ledger treats transactions as an unordered multiset. Identical repeated
+    # scans remain visible evidence but the caller's row order cannot change identity.
+    record = {"opening": batch.opening, "counted": batch.counted, "sample": batch.sample,
+              "defects": batch.defects, "signed": batch.signed, "moves": [
+                  {"scan": scan, "units": units} for scan, units in sorted(batch.movements)
+              ]}
+    fingerprint = digest(record)
+    return {**template, "id": f"{template['id']}/records/{fingerprint}",
+            "source": {"schema": "batch-v1", "sha256": fingerprint, "record": record}}
+
+
+def source_scenario(base, source):
+    """Reconstruct a stored record scenario and verify its source lineage."""
+    if not isinstance(source, dict) or set(source) != {"schema", "sha256", "record"}:
+        raise ValueError("Invalid industrial source descriptor")
+    bound = record_scenario(base, source["record"])
+    if source != bound["source"]:
+        raise ValueError("Operational record differs from its canonical source")
+    return bound
+
+
 def build(scenario):
-    return from_records(scenario, source_records(scenario["split"], scenario["seed"]))
+    if "source" in scenario:
+        return Industrial(scenario, scenario["source"]["record"])
+    return Industrial(scenario, source_records(scenario["split"], scenario["seed"]))

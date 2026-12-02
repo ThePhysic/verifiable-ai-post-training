@@ -8,17 +8,19 @@ import random
 import tempfile
 from pathlib import Path
 
-from .core import digest, make_episode, replay, run_episode, scenario, scenarios
+from .core import digest, make_episode, replay, run_episode, scenarios, validate_scenario
 
 
-def write_json(path: Path, data: object) -> None:
+def write_json(path: Path, data: object, *, sort_keys: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
         "w", encoding="utf-8", dir=path.parent, delete=False
     ) as handle:
         tmp = Path(handle.name)
         try:
-            json.dump(data, handle, ensure_ascii=False, indent=2, allow_nan=False)
+            json.dump(
+                data, handle, ensure_ascii=False, indent=2, allow_nan=False, sort_keys=sort_keys
+            )
             handle.write("\n")
         except BaseException:
             handle.close()
@@ -34,7 +36,11 @@ def manifest(rows: list[dict]) -> dict:
     validate_splits(rows)
     return {
         "format": 1,
-        "source": "versioned synthetic scenario generators",
+        "source": (
+            "versioned scenarios with embedded source records"
+            if any("source" in r for r in rows)
+            else "versioned synthetic scenario generators"
+        ),
         "count": len(rows),
         "sha256": digest(rows),
         "scenarios": rows,
@@ -46,21 +52,29 @@ def validate_splits(rows: list[dict]) -> None:
         raise ValueError("empty manifest")
     seen = set()
     assignments: dict[tuple[str, str], str] = {}
+    records: dict[tuple[str, str, str], str] = {}
     for row in rows:
-        if row != scenario(row["domain"], row["split"], row["seed"]):
-            raise ValueError("unrecognized scenario")
+        validate_scenario(row)
         if row["id"] in seen:
             raise ValueError(f"duplicate scenario {row['id']}")
         seen.add(row["id"])
         key = row["domain"], row["group"]
         if assignments.setdefault(key, row["split"]) != row["split"]:
             raise ValueError(f"source group crosses splits: {key}")
+        if "source" in row:
+            source_key = row["domain"], row["source"]["schema"], row["source"]["sha256"]
+            if records.setdefault(source_key, row["split"]) != row["split"]:
+                raise ValueError("identical source record crosses splits")
 
 
 def read_manifest(path: Path) -> list[dict]:
     doc = json.loads(path.read_text(encoding="utf-8"))
     rows = doc["scenarios"]
-    if doc != manifest(rows):
+    if (
+        type(doc.get("format")) is not int
+        or type(doc.get("count")) is not int
+        or doc != manifest(rows)
+    ):
         raise ValueError("manifest integrity failure")
     return rows
 
@@ -73,9 +87,11 @@ def continuation_reward(spec: dict, past: list[dict], action: int) -> float:
     episode.step(action)
     for _ in range(32):
         if episode.done:
-            return episode.verify()["reward"]
+            break
         episode.step(episode.reference())
-    raise ValueError("reference continuation exceeds curation budget")
+    if not episode.done:
+        raise ValueError("reference continuation exceeds curation budget")
+    return episode.verify()["reward"]
 
 
 def curate(traces: list[dict]) -> dict:
@@ -86,10 +102,15 @@ def curate(traces: list[dict]) -> dict:
     """
     demos = {}
     branches: dict[str, dict] = {}
+    sources = {}
+    lineage: dict[str, set[str]] = {}
     for trace in traces:
         if trace["scenario"]["split"] != "train" or not replay(trace):
             raise ValueError("curation requires replayable training trajectories")
         success = trace["outcome"]["success"]
+        source = {"scenario_id": trace["scenario"]["id"], "policy": trace.get("policy")}
+        trace_id = digest([source, trace["steps"], trace["termination"], trace["outcome"]])
+        sources[trace_id] = source
         past: list[dict] = []
         for step in trace["steps"]:
             action = step["action"]
@@ -97,7 +118,9 @@ def curate(traces: list[dict]) -> dict:
                 break
             record = {"history": list(past), "observation": step["observation"], "action": action}
             if success:
-                demos[digest(record)] = record
+                row_id = digest(record)
+                demos[row_id] = record
+                lineage.setdefault(row_id, set()).add(trace_id)
             key = digest([trace["scenario"]["id"], past, step["observation"]])
             entry = branches.setdefault(
                 key,
@@ -106,9 +129,11 @@ def curate(traces: list[dict]) -> dict:
                     "history": list(past),
                     "observation": step["observation"],
                     "actions": {},
+                    "sources": {},
                 },
             )
             entry["actions"].setdefault(action, set()).add(success)
+            entry["sources"].setdefault(action, set()).add(trace_id)
             past.append({"action": action, "observation": step["observation"]})
     pairs = {}
     for item in branches.values():
@@ -125,8 +150,19 @@ def curate(traces: list[dict]) -> dict:
                         "chosen": good,
                         "rejected": bad,
                     }
-                    pairs[digest(pair)] = pair
-    return {"demonstrations": list(demos.values()), "preferences": list(pairs.values())}
+                    row_id = digest(pair)
+                    pairs[row_id] = pair
+                    lineage.setdefault(row_id, set()).update(
+                        item["sources"][good], item["sources"][bad]
+                    )
+    return {
+        "demonstrations": list(demos.values()),
+        "preferences": list(pairs.values()),
+        "provenance": {
+            "trajectories": sources,
+            "row_sources": {key: sorted(ids) for key, ids in lineage.items()},
+        },
+    }
 
 
 def generate_training(count: int, seed: int, domains: list[str]) -> dict:
@@ -134,6 +170,11 @@ def generate_training(count: int, seed: int, domains: list[str]) -> dict:
     traces = []
     for spec in rows:
         rng = random.Random(digest(spec))
-        traces.append(run_episode(spec))
-        traces.append(run_episode(spec, lambda obs: rng.randrange(len(obs["actions"]))))
+        traces.append({**run_episode(spec), "policy": {"name": "reference"}})
+        traces.append(
+            {
+                **run_episode(spec, lambda obs: rng.randrange(len(obs["actions"]))),
+                "policy": {"name": "uniform", "seed": digest(spec)},
+            }
+        )
     return {"manifest": manifest(rows), "trajectories": traces, **curate(traces)}

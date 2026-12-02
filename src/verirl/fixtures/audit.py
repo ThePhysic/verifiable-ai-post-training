@@ -120,6 +120,8 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=3)
     args = parser.parse_args()
+    if args.output.resolve() == args.report.resolve():
+        parser.error("evidence and timing report require separate output paths")
     specs = [(c, lang, i) for c in CONTRACTS for lang in LANGUAGES for i in range(4)]
     start = time.perf_counter()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
