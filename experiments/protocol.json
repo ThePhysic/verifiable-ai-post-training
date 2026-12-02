@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "scenario_seed": 28041,
+  "seeds": [
+    7601,
+    7602
+  ],
+  "counts": {
+    "train": 24,
+    "validation": 8,
+    "test": 24
+  },
+  "training_domains": [
+    "industrial",
+    "quant",
+    "travel"
+  ],
+  "evaluation_domains": [
+    "industrial",
+    "quant",
+    "software",
+    "travel"
+  ],
+  "sft_steps": 64,
+  "dpo_steps": 36,
+  "rl_steps": 32,
+  "sft_batch": 4,
+  "dpo_batch": 4,
+  "rollout_group": 4,
+  "sft_lr": 0.0004,
+  "dpo_lr": 0.00015,
+  "rl_lr": 0.00008,
+  "beta": 0.2,
+  "gradient_clip": 1,
+  "rank": 4,
+  "alpha": 8,
+  "context_tokens": 2048,
+  "endpoint": "Fraction of held-out scenarios with verifier success under greedy constrained decoding.",
+  "comparisons": "Use the same evaluation scenarios for every variant and training seed. Primary contrasts are SFT vs prompted, DPO vs SFT and RLVR vs SFT. Hold all training hyperparameters fixed before opening test outcomes.",
+  "ablations": "First seed only. SFT on half the distinct demonstration scenarios at the same number of optimizer steps. RLVR with binary terminal success instead of composite terminal reward, using identical starting weights, scenario sequence, and sampling seed.",
+  "limits": "Two training seeds characterize run-to-run variation. Synthetic, finite-menu actions. No unrestricted code generation, live integrations, or claims about naturalistic agent behavior."
+}

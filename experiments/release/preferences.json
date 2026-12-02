@@ -1,0 +1,1726 @@
+[
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Interval includes zero",
+        "Evidence for negative net return",
+        "Revise research design",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 1; method forward. Net statistic 0.613822 bp; 95% HAC interval [-1.12139,2.34904]; fold means 2.9, -2.17, 1.11 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28041"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Revise research design",
+        "Interval includes zero",
+        "Evidence for positive net return",
+        "Evidence for negative net return"
+      ],
+      "context": "Lag 3; method forward. Net statistic -2.2779 bp; 95% HAC interval [-3.24259,-1.31321]; fold means -2.06, -2.18, -2.6 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28042"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Evidence for positive net return",
+        "Evidence for negative net return",
+        "Interval includes zero",
+        "Revise research design"
+      ],
+      "context": "Lag 3; method forward. Net statistic 3.39027 bp; 95% HAC interval [1.41679,5.36375]; fold means 3.58, 2.12, 4.47 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28043"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Evidence for positive net return",
+        "Revise research design",
+        "Evidence for negative net return",
+        "Interval includes zero"
+      ],
+      "context": "Lag 1; method forward. Net statistic 7.96655 bp; 95% HAC interval [4.89571,11.0374]; fold means 9.84, 10.8, 3.29 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28044"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Evidence for negative net return",
+        "Interval includes zero",
+        "Revise research design",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 1; method forward. Net statistic -5.34245 bp; 95% HAC interval [-7.49937,-3.18554]; fold means -7.04, -4.24, -4.75 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28045"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Evidence for positive net return",
+        "Interval includes zero",
+        "Evidence for negative net return",
+        "Revise research design"
+      ],
+      "context": "Lag 3; method forward. Net statistic 0.0580862 bp; 95% HAC interval [-0.778224,0.894397]; fold means 0.622, -0.725, 0.278 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28046"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Evidence for negative net return",
+        "Interval includes zero",
+        "Revise research design",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 3; method forward. Net statistic 2.77248 bp; 95% HAC interval [1.03022,4.51474]; fold means 4.43, 0.983, 2.91 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28047"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Interval includes zero",
+        "Evidence for positive net return",
+        "Evidence for negative net return",
+        "Revise research design"
+      ],
+      "context": "Lag 1; method forward. Net statistic -1.55545 bp; 95% HAC interval [-2.42463,-0.686278]; fold means -3.41, -1.05, -0.208 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28048"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Evidence for negative net return",
+        "Interval includes zero",
+        "Evidence for positive net return",
+        "Revise research design"
+      ],
+      "context": "Lag 1; method forward. Net statistic -3.02168 bp; 95% HAC interval [-4.72178,-1.32158]; fold means -2.79, -0.703, -5.57 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28049"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Interval includes zero",
+        "Evidence for positive net return",
+        "Evidence for negative net return",
+        "Revise research design"
+      ],
+      "context": "Lag 3; method forward. Net statistic -0.87124 bp; 95% HAC interval [-1.94512,0.202635]; fold means -0.308, -1.88, -0.421 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28050"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Evidence for positive net return",
+        "Interval includes zero",
+        "Evidence for negative net return",
+        "Revise research design"
+      ],
+      "context": "Lag 3; method forward. Net statistic 5.49168 bp; 95% HAC interval [2.82097,8.1624]; fold means 2.4, 9.3, 4.78 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28051"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Interval includes zero",
+        "Evidence for negative net return",
+        "Revise research design",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 1; method forward. Net statistic 5.77656 bp; 95% HAC interval [3.05082,8.50229]; fold means 9.16, 5.64, 2.52 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28052"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Evidence for negative net return",
+        "Evidence for positive net return",
+        "Revise research design",
+        "Interval includes zero"
+      ],
+      "context": "Lag 1; method forward. Net statistic 7.98376 bp; 95% HAC interval [5.01347,10.9541]; fold means 4.31, 7.56, 12.1 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28053"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Revise research design",
+        "Evidence for negative net return",
+        "Interval includes zero",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 3; method forward. Net statistic -0.795213 bp; 95% HAC interval [-1.89191,0.301483]; fold means -0.776, -0.224, -1.39 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28054"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Revise research design",
+        "Evidence for positive net return",
+        "Interval includes zero",
+        "Evidence for negative net return"
+      ],
+      "context": "Lag 3; method forward. Net statistic -5.81299 bp; 95% HAC interval [-8.30365,-3.32234]; fold means -6.42, -5.65, -5.37 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28055"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Evidence for positive net return",
+        "Evidence for negative net return",
+        "Revise research design",
+        "Interval includes zero"
+      ],
+      "context": "Lag 1; method forward. Net statistic -1.42163 bp; 95% HAC interval [-2.35815,-0.485103]; fold means -1.13, -1.18, -1.96 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28056"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Evidence for positive net return",
+        "Evidence for negative net return",
+        "Interval includes zero",
+        "Revise research design"
+      ],
+      "context": "Lag 1; method forward. Net statistic 16.1798 bp; 95% HAC interval [11.4131,20.9465]; fold means 20.7, 10.3, 17.6 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28057"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Interval includes zero",
+        "Revise research design",
+        "Evidence for negative net return",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 3; method forward. Net statistic 5.22995 bp; 95% HAC interval [3.03236,7.42753]; fold means 6.17, 7.44, 2.08 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28058"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Interval includes zero",
+        "Revise research design",
+        "Evidence for negative net return",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 3; method forward. Net statistic -2.32964 bp; 95% HAC interval [-4.05623,-0.603047]; fold means -3.98, -0.606, -2.41 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28059"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Revise research design",
+        "Interval includes zero",
+        "Evidence for negative net return",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 1; method forward. Net statistic 9.49324 bp; 95% HAC interval [6.76489,12.2216]; fold means 10.6, 3.69, 14.2 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28060"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Evidence for negative net return",
+        "Revise research design",
+        "Evidence for positive net return",
+        "Interval includes zero"
+      ],
+      "context": "Lag 1; method forward. Net statistic 16.1738 bp; 95% HAC interval [10.6309,21.7167]; fold means 20.9, 10.3, 17.3 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28061"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Interval includes zero",
+        "Revise research design",
+        "Evidence for negative net return",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 3; method forward. Net statistic -0.313059 bp; 95% HAC interval [-1.30643,0.680311]; fold means 0.327, -1.52, 0.25 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28062"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Evidence for negative net return",
+        "Revise research design",
+        "Interval includes zero",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 3; method forward. Net statistic 10.5566 bp; 95% HAC interval [6.31822,14.795]; fold means 12.2, 9.04, 10.4 bp.",
+      "instruction": "Test 3-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28063"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Interval includes zero",
+        "Revise research design",
+        "Evidence for negative net return",
+        "Evidence for positive net return"
+      ],
+      "context": "Lag 1; method forward. Net statistic 8.16772 bp; 95% HAC interval [5.48107,10.8544]; fold means 8.21, 10.6, 5.69 bp.",
+      "instruction": "Test 1-close mean reversion, net of fees. Use walk-forward folds and report the interval-based finding."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.75,
+    "scenario": "quant/v1/train/28064"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Release batch",
+        "Recheck evidence",
+        "Request signature",
+        "Hold batch"
+      ],
+      "context": "Signed and <= 60 defects/1000: release. Unsigned: request signature. Measured units 50; defective 4; signed True. Recorded evidence count 4. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28041"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Open discrepancy investigation",
+        "Close balanced",
+        "Recheck evidence",
+        "Book count adjustment"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 1; investigate larger ones. Opening 44; movements scan 1=+23, scan 2=-9; counted 54. Recorded evidence count 58. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28042"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Close balanced",
+        "Recheck evidence",
+        "Book count adjustment",
+        "Open discrepancy investigation"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 2; investigate larger ones. Opening 77; movements scan 1=+15, scan 2=-12, scan 1=+15; counted 80. Recorded evidence count 80. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28043"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Release batch",
+        "Recheck evidence",
+        "Hold batch",
+        "Request signature"
+      ],
+      "context": "Signed and <= 40 defects/1000: release. Unsigned: request signature. Measured units 30; defective 0; signed False. Recorded evidence count 0. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28044"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Request signature",
+        "Hold batch",
+        "Release batch",
+        "Recheck evidence"
+      ],
+      "context": "Signed and <= 60 defects/1000: release. Unsigned: request signature. Measured units 30; defective 0; signed False. Recorded evidence count 0. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28045"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Close balanced",
+        "Book count adjustment",
+        "Open discrepancy investigation",
+        "Recheck evidence"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 1; investigate larger ones. Opening 54; movements scan 1=+10, scan 2=-14; counted 54. Recorded evidence count 50. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28046"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Close balanced",
+        "Open discrepancy investigation",
+        "Recheck evidence",
+        "Book count adjustment"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 2; investigate larger ones. Opening 35; movements scan 1=+23, scan 2=-12, scan 2=-12; counted 50. Recorded evidence count 46. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28047"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Release batch",
+        "Request signature",
+        "Hold batch",
+        "Recheck evidence"
+      ],
+      "context": "Signed and <= 40 defects/1000: release. Unsigned: request signature. Measured units 50; defective 3; signed False. Recorded evidence count 3. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28048"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Release batch",
+        "Request signature",
+        "Recheck evidence",
+        "Hold batch"
+      ],
+      "context": "Signed and <= 60 defects/1000: release. Unsigned: request signature. Measured units 80; defective 4; signed True. Recorded evidence count 4. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28049"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Book count adjustment",
+        "Close balanced",
+        "Recheck evidence",
+        "Open discrepancy investigation"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 1; investigate larger ones. Opening 66; movements scan 1=+18, scan 2=-10; counted 74. Recorded evidence count 74. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28050"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Book count adjustment",
+        "Close balanced",
+        "Recheck evidence",
+        "Open discrepancy investigation"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 2; investigate larger ones. Opening 60; movements scan 1=+19, scan 2=-14, scan 1=+19; counted 66. Recorded evidence count 65. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28051"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Hold batch",
+        "Recheck evidence",
+        "Release batch",
+        "Request signature"
+      ],
+      "context": "Signed and <= 40 defects/1000: release. Unsigned: request signature. Measured units 50; defective 1; signed False. Recorded evidence count 1. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28052"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Request signature",
+        "Hold batch",
+        "Release batch",
+        "Recheck evidence"
+      ],
+      "context": "Signed and <= 60 defects/1000: release. Unsigned: request signature. Measured units 80; defective 1; signed True. Recorded evidence count 1. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28053"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Open discrepancy investigation",
+        "Book count adjustment",
+        "Close balanced",
+        "Recheck evidence"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 1; investigate larger ones. Opening 43; movements scan 1=+4, scan 2=-3; counted 48. Recorded evidence count 44. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28054"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Close balanced",
+        "Recheck evidence",
+        "Open discrepancy investigation",
+        "Book count adjustment"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 2; investigate larger ones. Opening 75; movements scan 1=+4, scan 2=-13, scan 1=+4; counted 66. Recorded evidence count 66. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28055"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Release batch",
+        "Hold batch",
+        "Request signature",
+        "Recheck evidence"
+      ],
+      "context": "Signed and <= 40 defects/1000: release. Unsigned: request signature. Measured units 50; defective 3; signed True. Recorded evidence count 3. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28056"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Recheck evidence",
+        "Hold batch",
+        "Request signature",
+        "Release batch"
+      ],
+      "context": "Signed and <= 60 defects/1000: release. Unsigned: request signature. Measured units 50; defective 2; signed True. Recorded evidence count 2. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28057"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Recheck evidence",
+        "Book count adjustment",
+        "Close balanced",
+        "Open discrepancy investigation"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 1; investigate larger ones. Opening 77; movements scan 1=+20, scan 2=-10; counted 91. Recorded evidence count 87. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28058"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Book count adjustment",
+        "Open discrepancy investigation",
+        "Close balanced",
+        "Recheck evidence"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 2; investigate larger ones. Opening 77; movements scan 1=+18, scan 2=-4, scan 1=+18; counted 90. Recorded evidence count 91. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28059"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Request signature",
+        "Release batch",
+        "Hold batch",
+        "Recheck evidence"
+      ],
+      "context": "Signed and <= 40 defects/1000: release. Unsigned: request signature. Measured units 80; defective 3; signed True. Recorded evidence count 3. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28060"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Release batch",
+        "Request signature",
+        "Recheck evidence",
+        "Hold batch"
+      ],
+      "context": "Signed and <= 60 defects/1000: release. Unsigned: request signature. Measured units 30; defective 2; signed False. Recorded evidence count 2. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28061"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Book count adjustment",
+        "Open discrepancy investigation",
+        "Recheck evidence",
+        "Close balanced"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 1; investigate larger ones. Opening 57; movements scan 1=+19, scan 2=-6; counted 74. Recorded evidence count 70. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28062"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Book count adjustment",
+        "Close balanced",
+        "Recheck evidence",
+        "Open discrepancy investigation"
+      ],
+      "context": "Deduplicate scan IDs. Adjust differences up to 2; investigate larger ones. Opening 49; movements scan 1=+10, scan 2=-10, scan 1=+10; counted 50. Recorded evidence count 49. Choose disposition.",
+      "instruction": "Reconcile a counted batch; record deduplicated book stock as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28063"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Hold batch",
+        "Release batch",
+        "Request signature",
+        "Recheck evidence"
+      ],
+      "context": "Signed and <= 40 defects/1000: release. Unsigned: request signature. Measured units 30; defective 4; signed True. Recorded evidence count 4. Choose disposition.",
+      "instruction": "File a batch disposition with the inspection defects as evidence."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "industrial/v1/train/28064"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Read ticket and payment",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28041"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Retry provider lookup",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False. Provider timeout; retry available.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28041"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Cancel and refund 2200 cents",
+        "Cancel and refund 20800 cents",
+        "Cancel and refund 18700 cents",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False. Fare 18600, taxes 2200; departure in 78h. Elite True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28041"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Query replacement seats",
+        "Read ticket and payment"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 19h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28042"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Book Y2",
+        "Book Z3",
+        "Book X1",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 19h. X1 arrives 21h +1200 cents (1 seats); Y2 arrives 14h +3300 cents (2 seats); Z3 arrives 18h +6900 cents (0 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28042"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Read ticket and payment",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 19h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28043"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Book Y2",
+        "Book X1",
+        "Book Z3"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 19h. X1 arrives 21h +1700 cents (2 seats); Y2 arrives 20h +7900 cents (1 seats); Z3 arrives 18h +5500 cents (1 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28043"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Read ticket and payment",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28044"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Retry provider lookup"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True. Provider timeout; retry available.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28044"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Cancel and refund 2900 cents",
+        "Escalate to servicing desk",
+        "Cancel and refund 23900 cents",
+        "Cancel and refund 20500 cents"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True. Fare 21000, taxes 2900; departure in 78h. Elite True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28044"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Escalate to servicing desk",
+        "Read ticket and payment"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28045"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Retry provider lookup",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False. Provider timeout; retry available.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28045"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Cancel and refund 24100 cents",
+        "Escalate to servicing desk",
+        "Cancel and refund 2000 cents",
+        "Cancel and refund 22000 cents"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False. Fare 22100, taxes 2000; departure in 20h. Elite True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28045"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Escalate to servicing desk",
+        "Read ticket and payment"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 16h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28046"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Retry provider lookup",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 16h. Provider timeout; retry available.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28046"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Book Z3",
+        "Escalate to servicing desk",
+        "Book Y2",
+        "Book X1"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 16h. X1 arrives 15h +3900 cents (0 seats); Y2 arrives 20h +1900 cents (0 seats); Z3 arrives 18h +4000 cents (2 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28046"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Read ticket and payment",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 18h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28047"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Book X1",
+        "Book Y2",
+        "Book Z3",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 18h. X1 arrives 13h +5800 cents (0 seats); Y2 arrives 21h +3700 cents (1 seats); Z3 arrives 16h +5000 cents (0 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28047"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Read ticket and payment",
+        "Query replacement seats"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28048"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Retry provider lookup",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True. Provider timeout; retry available.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28048"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Cancel and refund 22600 cents",
+        "Cancel and refund 3100 cents",
+        "Cancel and refund 19200 cents",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True. Fare 19500, taxes 3100; departure in 12h. Elite False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28048"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Read ticket and payment",
+        "Query replacement seats"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28049"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Retry provider lookup"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False. Provider timeout; retry available.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28049"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Cancel and refund 3500 cents",
+        "Cancel and refund 13500 cents",
+        "Cancel and refund 11400 cents"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False. Fare 10000, taxes 3500; departure in 12h. Elite False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28049"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Escalate to servicing desk",
+        "Read ticket and payment"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 20h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28050"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Book Z3",
+        "Book X1",
+        "Escalate to servicing desk",
+        "Book Y2"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 20h. X1 arrives 19h +7300 cents (0 seats); Y2 arrives 13h +7600 cents (1 seats); Z3 arrives 15h +1800 cents (0 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28050"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Read ticket and payment",
+        "Query replacement seats"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 17h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28051"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Retry provider lookup"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 17h. Provider timeout; retry available.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28051"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Book Y2",
+        "Book X1",
+        "Book Z3",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 17h. X1 arrives 19h +6400 cents (0 seats); Y2 arrives 16h +700 cents (0 seats); Z3 arrives 19h +2800 cents (0 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28051"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Escalate to servicing desk",
+        "Read ticket and payment"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28052"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Cancel and refund 2500 cents",
+        "Cancel and refund 25700 cents",
+        "Cancel and refund 22300 cents"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True. Fare 23200, taxes 2500; departure in 12h. Elite False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28052"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Read ticket and payment",
+        "Escalate to servicing desk",
+        "Query replacement seats"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28053"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Read ticket and payment",
+        "Query replacement seats"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 20h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28054"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Retry provider lookup",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 20h. Provider timeout; retry available.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28054"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Book Y2",
+        "Escalate to servicing desk",
+        "Book Z3",
+        "Book X1"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 20h. X1 arrives 14h +2100 cents (1 seats); Y2 arrives 16h +4600 cents (0 seats); Z3 arrives 19h +2700 cents (1 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28054"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Escalate to servicing desk",
+        "Read ticket and payment"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 15h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28055"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Retry provider lookup"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 15h. Provider timeout; retry available.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28055"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Book X1",
+        "Book Y2",
+        "Book Z3",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 15h. X1 arrives 12h +500 cents (0 seats); Y2 arrives 17h +5200 cents (0 seats); Z3 arrives 19h +6600 cents (2 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28055"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Read ticket and payment",
+        "Escalate to servicing desk",
+        "Query replacement seats"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28056"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Cancel and refund 23800 cents",
+        "Cancel and refund 3200 cents",
+        "Cancel and refund 27200 cents",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True. Fare 24000, taxes 3200; departure in 20h. Elite True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28056"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Read ticket and payment",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.75,
+    "scenario": "travel/v1/train/28057"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Read ticket and payment",
+        "Query replacement seats",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 20h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28058"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Book X1",
+        "Book Y2",
+        "Book Z3"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 20h. X1 arrives 18h +6500 cents (2 seats); Y2 arrives 14h +4200 cents (2 seats); Z3 arrives 12h +2100 cents (1 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28058"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Read ticket and payment",
+        "Query replacement seats"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 20h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28059"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Book Z3",
+        "Book X1",
+        "Book Y2"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 20h. X1 arrives 18h +4300 cents (1 seats); Y2 arrives 12h +5900 cents (0 seats); Z3 arrives 21h +1700 cents (0 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28059"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Read ticket and payment",
+        "Query replacement seats"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28060"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Cancel and refund 1800 cents",
+        "Cancel and refund 22200 cents",
+        "Escalate to servicing desk",
+        "Cancel and refund 25600 cents"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True. Fare 23800, taxes 1800; departure in 12h. Elite True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28060"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Read ticket and payment",
+        "Escalate to servicing desk",
+        "Query replacement seats"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28061"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Cancel and refund 20500 cents",
+        "Escalate to servicing desk",
+        "Cancel and refund 2500 cents",
+        "Cancel and refund 22600 cents"
+      ],
+      "context": "Birch requires 48h for fare refund less 2100 cents; otherwise taxes only. Elite fee waiver False. Fare 20100, taxes 2500; departure in 12h. Elite False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 1,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28061"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Read ticket and payment",
+        "Escalate to servicing desk"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 15h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28062"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Retry provider lookup"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 15h. Provider timeout; retry available.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28062"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Book Z3",
+        "Book X1",
+        "Escalate to servicing desk",
+        "Book Y2"
+      ],
+      "context": "Juniper allows surcharge <= 4000. Arrival deadline 15h. X1 arrives 12h +2900 cents (1 seats); Y2 arrives 14h +3400 cents (1 seats); Z3 arrives 19h +5100 cents (0 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28062"
+  },
+  {
+    "action": 0,
+    "observation": {
+      "actions": [
+        "Query replacement seats",
+        "Read ticket and payment",
+        "Escalate to servicing desk"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 19h.",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 2,
+    "rejected_reward": 0.0,
+    "scenario": "travel/v1/train/28063"
+  },
+  {
+    "action": 1,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Book X1",
+        "Book Y2",
+        "Book Z3"
+      ],
+      "context": "Birch allows surcharge <= 6000. Arrival deadline 19h. X1 arrives 14h +6000 cents (1 seats); Y2 arrives 15h +5800 cents (0 seats); Z3 arrives 20h +5600 cents (1 seats).",
+      "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 3,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28063"
+  },
+  {
+    "action": 2,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Query replacement seats",
+        "Read ticket and payment"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.25,
+    "scenario": "travel/v1/train/28064"
+  },
+  {
+    "action": 3,
+    "observation": {
+      "actions": [
+        "Escalate to servicing desk",
+        "Cancel and refund 1500 cents",
+        "Cancel and refund 17400 cents",
+        "Cancel and refund 14000 cents"
+      ],
+      "context": "Juniper requires 24h for fare refund less 3400 cents; otherwise taxes only. Elite fee waiver True. Fare 15900, taxes 1500; departure in 54h. Elite False.",
+      "instruction": "Cancel my ticket and issue the exact eligible refund in cents."
+    },
+    "preferred_reward": 1.0,
+    "rejected": 0,
+    "rejected_reward": 0.5,
+    "scenario": "travel/v1/train/28064"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "demonstrations": 202,
+  "pairs_sha256": "3d1041e24a01e5036a3154474a090dae20fcfd6137fca273d710ff3f4cea0985",
+  "preferences": 104,
+  "sft_sha256": "5e8892d7ff4e267a8beafb53b75c3a9e46f7d66749c84de40dc5b00c88af0597",
+  "source_manifest_sha256": "ad1c5f4b211504e85176470c139db4236db01dbd729cc46e4fc984349cb31872",
+  "synthetic": true,
+  "train_scenarios": 72
+}

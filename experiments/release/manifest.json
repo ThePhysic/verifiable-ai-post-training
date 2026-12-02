@@ -1,0 +1,2027 @@
+{
+  "protocol_sha256": "16f3dc58557407d68ce4d45726509a88241ec16818d89c76da445ce421c78f8a",
+  "splits": {
+    "test": [
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28041",
+        "seed": 28041,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28042",
+        "seed": 28042,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28043",
+        "seed": 28043,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28044",
+        "seed": 28044,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28045",
+        "seed": 28045,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28046",
+        "seed": 28046,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28047",
+        "seed": 28047,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28048",
+        "seed": 28048,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28049",
+        "seed": 28049,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28050",
+        "seed": 28050,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28051",
+        "seed": 28051,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28052",
+        "seed": 28052,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28053",
+        "seed": 28053,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28054",
+        "seed": 28054,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28055",
+        "seed": 28055,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28056",
+        "seed": 28056,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28057",
+        "seed": 28057,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28058",
+        "seed": 28058,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28059",
+        "seed": 28059,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28060",
+        "seed": 28060,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28061",
+        "seed": 28061,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28062",
+        "seed": 28062,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "E",
+        "id": "quant/v1/test/28063",
+        "seed": 28063,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "D",
+        "id": "quant/v1/test/28064",
+        "seed": 28064,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Hill",
+        "id": "industrial/v1/test/28041",
+        "seed": 28041,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Lake",
+        "id": "industrial/v1/test/28042",
+        "seed": 28042,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Hill",
+        "id": "industrial/v1/test/28043",
+        "seed": 28043,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Lake",
+        "id": "industrial/v1/test/28044",
+        "seed": 28044,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Hill",
+        "id": "industrial/v1/test/28045",
+        "seed": 28045,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Lake",
+        "id": "industrial/v1/test/28046",
+        "seed": 28046,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Hill",
+        "id": "industrial/v1/test/28047",
+        "seed": 28047,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Lake",
+        "id": "industrial/v1/test/28048",
+        "seed": 28048,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Hill",
+        "id": "industrial/v1/test/28049",
+        "seed": 28049,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Lake",
+        "id": "industrial/v1/test/28050",
+        "seed": 28050,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Hill",
+        "id": "industrial/v1/test/28051",
+        "seed": 28051,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Lake",
+        "id": "industrial/v1/test/28052",
+        "seed": 28052,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Hill",
+        "id": "industrial/v1/test/28053",
+        "seed": 28053,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Lake",
+        "id": "industrial/v1/test/28054",
+        "seed": 28054,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Hill",
+        "id": "industrial/v1/test/28055",
+        "seed": 28055,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Lake",
+        "id": "industrial/v1/test/28056",
+        "seed": 28056,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Hill",
+        "id": "industrial/v1/test/28057",
+        "seed": 28057,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Lake",
+        "id": "industrial/v1/test/28058",
+        "seed": 28058,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Hill",
+        "id": "industrial/v1/test/28059",
+        "seed": 28059,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Lake",
+        "id": "industrial/v1/test/28060",
+        "seed": 28060,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Hill",
+        "id": "industrial/v1/test/28061",
+        "seed": 28061,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Lake",
+        "id": "industrial/v1/test/28062",
+        "seed": 28062,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Hill",
+        "id": "industrial/v1/test/28063",
+        "seed": 28063,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Lake",
+        "id": "industrial/v1/test/28064",
+        "seed": 28064,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28041",
+        "seed": 28041,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28042",
+        "seed": 28042,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28043",
+        "seed": 28043,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28044",
+        "seed": 28044,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28045",
+        "seed": 28045,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28046",
+        "seed": 28046,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28047",
+        "seed": 28047,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28048",
+        "seed": 28048,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28049",
+        "seed": 28049,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28050",
+        "seed": 28050,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28051",
+        "seed": 28051,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28052",
+        "seed": 28052,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28053",
+        "seed": 28053,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28054",
+        "seed": 28054,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28055",
+        "seed": 28055,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28056",
+        "seed": 28056,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28057",
+        "seed": 28057,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28058",
+        "seed": 28058,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28059",
+        "seed": 28059,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28060",
+        "seed": 28060,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28061",
+        "seed": 28061,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28062",
+        "seed": 28062,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "packing",
+        "group": "source/packing",
+        "id": "software/v1/test/28063",
+        "seed": 28063,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "tolerance",
+        "group": "source/tolerance",
+        "id": "software/v1/test/28064",
+        "seed": 28064,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Aspen",
+        "id": "travel/v1/test/28041",
+        "seed": 28041,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Cedar",
+        "id": "travel/v1/test/28042",
+        "seed": 28042,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Aspen",
+        "id": "travel/v1/test/28043",
+        "seed": 28043,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Cedar",
+        "id": "travel/v1/test/28044",
+        "seed": 28044,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Aspen",
+        "id": "travel/v1/test/28045",
+        "seed": 28045,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Cedar",
+        "id": "travel/v1/test/28046",
+        "seed": 28046,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Aspen",
+        "id": "travel/v1/test/28047",
+        "seed": 28047,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Cedar",
+        "id": "travel/v1/test/28048",
+        "seed": 28048,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Aspen",
+        "id": "travel/v1/test/28049",
+        "seed": 28049,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Cedar",
+        "id": "travel/v1/test/28050",
+        "seed": 28050,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Aspen",
+        "id": "travel/v1/test/28051",
+        "seed": 28051,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Cedar",
+        "id": "travel/v1/test/28052",
+        "seed": 28052,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Aspen",
+        "id": "travel/v1/test/28053",
+        "seed": 28053,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Cedar",
+        "id": "travel/v1/test/28054",
+        "seed": 28054,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Aspen",
+        "id": "travel/v1/test/28055",
+        "seed": 28055,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Cedar",
+        "id": "travel/v1/test/28056",
+        "seed": 28056,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Aspen",
+        "id": "travel/v1/test/28057",
+        "seed": 28057,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Cedar",
+        "id": "travel/v1/test/28058",
+        "seed": 28058,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Aspen",
+        "id": "travel/v1/test/28059",
+        "seed": 28059,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Cedar",
+        "id": "travel/v1/test/28060",
+        "seed": 28060,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Aspen",
+        "id": "travel/v1/test/28061",
+        "seed": 28061,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Cedar",
+        "id": "travel/v1/test/28062",
+        "seed": 28062,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Aspen",
+        "id": "travel/v1/test/28063",
+        "seed": 28063,
+        "split": "test",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Cedar",
+        "id": "travel/v1/test/28064",
+        "seed": 28064,
+        "split": "test",
+        "version": 1
+      }
+    ],
+    "train": [
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28041",
+        "seed": 28041,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28042",
+        "seed": 28042,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28043",
+        "seed": 28043,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28044",
+        "seed": 28044,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28045",
+        "seed": 28045,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28046",
+        "seed": 28046,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28047",
+        "seed": 28047,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28048",
+        "seed": 28048,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28049",
+        "seed": 28049,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28050",
+        "seed": 28050,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28051",
+        "seed": 28051,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28052",
+        "seed": 28052,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28053",
+        "seed": 28053,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28054",
+        "seed": 28054,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28055",
+        "seed": 28055,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28056",
+        "seed": 28056,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28057",
+        "seed": 28057,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28058",
+        "seed": 28058,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28059",
+        "seed": 28059,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28060",
+        "seed": 28060,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28061",
+        "seed": 28061,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28062",
+        "seed": 28062,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "B",
+        "id": "quant/v1/train/28063",
+        "seed": 28063,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "A",
+        "id": "quant/v1/train/28064",
+        "seed": 28064,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "East",
+        "id": "industrial/v1/train/28041",
+        "seed": 28041,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "West",
+        "id": "industrial/v1/train/28042",
+        "seed": 28042,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "East",
+        "id": "industrial/v1/train/28043",
+        "seed": 28043,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "West",
+        "id": "industrial/v1/train/28044",
+        "seed": 28044,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "East",
+        "id": "industrial/v1/train/28045",
+        "seed": 28045,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "West",
+        "id": "industrial/v1/train/28046",
+        "seed": 28046,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "East",
+        "id": "industrial/v1/train/28047",
+        "seed": 28047,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "West",
+        "id": "industrial/v1/train/28048",
+        "seed": 28048,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "East",
+        "id": "industrial/v1/train/28049",
+        "seed": 28049,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "West",
+        "id": "industrial/v1/train/28050",
+        "seed": 28050,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "East",
+        "id": "industrial/v1/train/28051",
+        "seed": 28051,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "West",
+        "id": "industrial/v1/train/28052",
+        "seed": 28052,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "East",
+        "id": "industrial/v1/train/28053",
+        "seed": 28053,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "West",
+        "id": "industrial/v1/train/28054",
+        "seed": 28054,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "East",
+        "id": "industrial/v1/train/28055",
+        "seed": 28055,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "West",
+        "id": "industrial/v1/train/28056",
+        "seed": 28056,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "East",
+        "id": "industrial/v1/train/28057",
+        "seed": 28057,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "West",
+        "id": "industrial/v1/train/28058",
+        "seed": 28058,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "East",
+        "id": "industrial/v1/train/28059",
+        "seed": 28059,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "West",
+        "id": "industrial/v1/train/28060",
+        "seed": 28060,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "East",
+        "id": "industrial/v1/train/28061",
+        "seed": 28061,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "West",
+        "id": "industrial/v1/train/28062",
+        "seed": 28062,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "East",
+        "id": "industrial/v1/train/28063",
+        "seed": 28063,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "West",
+        "id": "industrial/v1/train/28064",
+        "seed": 28064,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28041",
+        "seed": 28041,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28042",
+        "seed": 28042,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28043",
+        "seed": 28043,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28044",
+        "seed": 28044,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28045",
+        "seed": 28045,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28046",
+        "seed": 28046,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28047",
+        "seed": 28047,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28048",
+        "seed": 28048,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28049",
+        "seed": 28049,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28050",
+        "seed": 28050,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28051",
+        "seed": 28051,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28052",
+        "seed": 28052,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28053",
+        "seed": 28053,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28054",
+        "seed": 28054,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28055",
+        "seed": 28055,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28056",
+        "seed": 28056,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28057",
+        "seed": 28057,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28058",
+        "seed": 28058,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28059",
+        "seed": 28059,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28060",
+        "seed": 28060,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28061",
+        "seed": 28061,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28062",
+        "seed": 28062,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "surplus",
+        "group": "source/surplus",
+        "id": "software/v1/train/28063",
+        "seed": 28063,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "reservation",
+        "group": "source/reservation",
+        "id": "software/v1/train/28064",
+        "seed": 28064,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Birch",
+        "id": "travel/v1/train/28041",
+        "seed": 28041,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Juniper",
+        "id": "travel/v1/train/28042",
+        "seed": 28042,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Birch",
+        "id": "travel/v1/train/28043",
+        "seed": 28043,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Juniper",
+        "id": "travel/v1/train/28044",
+        "seed": 28044,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Birch",
+        "id": "travel/v1/train/28045",
+        "seed": 28045,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Juniper",
+        "id": "travel/v1/train/28046",
+        "seed": 28046,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Birch",
+        "id": "travel/v1/train/28047",
+        "seed": 28047,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Juniper",
+        "id": "travel/v1/train/28048",
+        "seed": 28048,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Birch",
+        "id": "travel/v1/train/28049",
+        "seed": 28049,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Juniper",
+        "id": "travel/v1/train/28050",
+        "seed": 28050,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Birch",
+        "id": "travel/v1/train/28051",
+        "seed": 28051,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Juniper",
+        "id": "travel/v1/train/28052",
+        "seed": 28052,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Birch",
+        "id": "travel/v1/train/28053",
+        "seed": 28053,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Juniper",
+        "id": "travel/v1/train/28054",
+        "seed": 28054,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Birch",
+        "id": "travel/v1/train/28055",
+        "seed": 28055,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Juniper",
+        "id": "travel/v1/train/28056",
+        "seed": 28056,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Birch",
+        "id": "travel/v1/train/28057",
+        "seed": 28057,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Juniper",
+        "id": "travel/v1/train/28058",
+        "seed": 28058,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Birch",
+        "id": "travel/v1/train/28059",
+        "seed": 28059,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Juniper",
+        "id": "travel/v1/train/28060",
+        "seed": 28060,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Birch",
+        "id": "travel/v1/train/28061",
+        "seed": 28061,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Juniper",
+        "id": "travel/v1/train/28062",
+        "seed": 28062,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Birch",
+        "id": "travel/v1/train/28063",
+        "seed": 28063,
+        "split": "train",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Juniper",
+        "id": "travel/v1/train/28064",
+        "seed": 28064,
+        "split": "train",
+        "version": 1
+      }
+    ],
+    "validation": [
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "C",
+        "id": "quant/v1/validation/28041",
+        "seed": 28041,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "C",
+        "id": "quant/v1/validation/28042",
+        "seed": 28042,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "C",
+        "id": "quant/v1/validation/28043",
+        "seed": 28043,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "C",
+        "id": "quant/v1/validation/28044",
+        "seed": 28044,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "C",
+        "id": "quant/v1/validation/28045",
+        "seed": 28045,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "C",
+        "id": "quant/v1/validation/28046",
+        "seed": 28046,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "three-close-reversal",
+        "group": "C",
+        "id": "quant/v1/validation/28047",
+        "seed": 28047,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "quant",
+        "family": "overnight-reversal",
+        "group": "C",
+        "id": "quant/v1/validation/28048",
+        "seed": 28048,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Mesa",
+        "id": "industrial/v1/validation/28041",
+        "seed": 28041,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Mesa",
+        "id": "industrial/v1/validation/28042",
+        "seed": 28042,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Mesa",
+        "id": "industrial/v1/validation/28043",
+        "seed": 28043,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Mesa",
+        "id": "industrial/v1/validation/28044",
+        "seed": 28044,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Mesa",
+        "id": "industrial/v1/validation/28045",
+        "seed": 28045,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Mesa",
+        "id": "industrial/v1/validation/28046",
+        "seed": 28046,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "stock-reconciliation",
+        "group": "Mesa",
+        "id": "industrial/v1/validation/28047",
+        "seed": 28047,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "industrial",
+        "family": "quality-disposition",
+        "group": "Mesa",
+        "id": "industrial/v1/validation/28048",
+        "seed": 28048,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "shortage",
+        "group": "source/shortage",
+        "id": "software/v1/validation/28041",
+        "seed": 28041,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "quota",
+        "group": "source/quota",
+        "id": "software/v1/validation/28042",
+        "seed": 28042,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "shortage",
+        "group": "source/shortage",
+        "id": "software/v1/validation/28043",
+        "seed": 28043,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "quota",
+        "group": "source/quota",
+        "id": "software/v1/validation/28044",
+        "seed": 28044,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "shortage",
+        "group": "source/shortage",
+        "id": "software/v1/validation/28045",
+        "seed": 28045,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "quota",
+        "group": "source/quota",
+        "id": "software/v1/validation/28046",
+        "seed": 28046,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "shortage",
+        "group": "source/shortage",
+        "id": "software/v1/validation/28047",
+        "seed": 28047,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "software",
+        "family": "quota",
+        "group": "source/quota",
+        "id": "software/v1/validation/28048",
+        "seed": 28048,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Alder",
+        "id": "travel/v1/validation/28041",
+        "seed": 28041,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Alder",
+        "id": "travel/v1/validation/28042",
+        "seed": 28042,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Alder",
+        "id": "travel/v1/validation/28043",
+        "seed": 28043,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Alder",
+        "id": "travel/v1/validation/28044",
+        "seed": 28044,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Alder",
+        "id": "travel/v1/validation/28045",
+        "seed": 28045,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Alder",
+        "id": "travel/v1/validation/28046",
+        "seed": 28046,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "disruption",
+        "group": "Alder",
+        "id": "travel/v1/validation/28047",
+        "seed": 28047,
+        "split": "validation",
+        "version": 1
+      },
+      {
+        "domain": "travel",
+        "family": "refund",
+        "group": "Alder",
+        "id": "travel/v1/validation/28048",
+        "seed": 28048,
+        "split": "validation",
+        "version": 1
+      }
+    ]
+  }
+}
