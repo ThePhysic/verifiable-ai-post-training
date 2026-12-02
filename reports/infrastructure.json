@@ -1,0 +1,101 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.0",
+  "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "reference_policy": true,
+  "task_count": 16,
+  "initialization": {
+    "quant": {
+      "n": 64,
+      "median_ms": 0.0036999117583036423,
+      "p95_ms": 0.007400056347250938
+    },
+    "industrial": {
+      "n": 64,
+      "median_ms": 0.020750099793076515,
+      "p95_ms": 0.02559996210038662
+    },
+    "software": {
+      "n": 64,
+      "median_ms": 0.014049932360649109,
+      "p95_ms": 0.04109996370971203
+    },
+    "travel": {
+      "n": 64,
+      "median_ms": 0.02484989818185568,
+      "p95_ms": 0.038899946957826614
+    }
+  },
+  "queue": [
+    {
+      "workers": 1,
+      "attempts": 16,
+      "seconds": 4.136419899994507,
+      "tasks_per_second": 3.8680792537578803
+    },
+    {
+      "workers": 4,
+      "attempts": 16,
+      "seconds": 1.1150749998632818,
+      "tasks_per_second": 14.34881061987915
+    }
+  ],
+  "failure_injection": {
+    "tries": 2,
+    "state": "complete",
+    "late_result_accepted": false,
+    "worker_killed_after_claim": true,
+    "recovery_seconds": 1.3036158001050353
+  },
+  "example": {
+    "scenario": {
+      "id": "travel/v1/validation/5003",
+      "version": 1,
+      "domain": "travel",
+      "seed": 5003,
+      "split": "validation",
+      "group": "Alder",
+      "family": "disruption"
+    },
+    "steps": [
+      {
+        "observation": {
+          "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible.",
+          "context": "Alder allows surcharge <= 5000. Arrival deadline 18h.",
+          "actions": [
+            "Query replacement seats",
+            "Read ticket and payment",
+            "Escalate to servicing desk"
+          ]
+        },
+        "action": 0
+      },
+      {
+        "observation": {
+          "instruction": "Move my disrupted booking to the cheapest eligible flight by my deadline. Break ties by arrival then flight number; escalate if infeasible.",
+          "context": "Alder allows surcharge <= 5000. Arrival deadline 18h. X1 arrives 15h +5400 cents (2 seats); Y2 arrives 21h +3700 cents (1 seats); Z3 arrives 13h +700 cents (2 seats).",
+          "actions": [
+            "Book X1",
+            "Escalate to servicing desk",
+            "Book Z3",
+            "Book Y2"
+          ]
+        },
+        "action": 2
+      }
+    ],
+    "outcome": {
+      "success": true,
+      "reward": 1.0,
+      "components": {
+        "verified_source": 1.0,
+        "reservation_state": 1.0,
+        "settlement": 1.0,
+        "itinerary_inventory": 1.0
+      },
+      "violations": []
+    },
+    "termination": "completed",
+    "elapsed_seconds": 0.0002862000837922096
+  }
+}

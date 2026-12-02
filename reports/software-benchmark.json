@@ -1,0 +1,37 @@
+{
+  "cached_episode_initialization": {
+    "median": 1.8149963580071926e-05,
+    "n": 600,
+    "p95": 0.0005546000320464373,
+    "unit": "seconds"
+  },
+  "cached_reference_replay": {
+    "median": 4.5199994929134846e-05,
+    "n": 600,
+    "p95": 0.0006558999884873629,
+    "unit": "seconds"
+  },
+  "fresh_container_and_probe": {
+    "median": 0.7494920999743044,
+    "n": 8,
+    "p95": 0.7753242000471801,
+    "unit": "seconds"
+  },
+  "host": "Windows",
+  "image": "python@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6",
+  "observed_container_profile": {
+    "caps": 0,
+    "cpu": "100000 100000",
+    "fresh": true,
+    "interfaces": [
+      "lo"
+    ],
+    "memory": "402653184",
+    "no_new_privileges": 1,
+    "pids": "48",
+    "root_readonly": true,
+    "seccomp": 2,
+    "uid": 65534
+  },
+  "python": "3.13.0"
+}

@@ -1,0 +1,588 @@
+{
+  "backend": "linux/amd64 Docker",
+  "candidates_per_second": 2.156536677581377,
+  "catalog_digest": "5472f263ebaf774f3c27becf427d850780a191f6a28cdfed7714da0cebc315b1",
+  "engine": "29.9.1",
+  "image": "python@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6",
+  "median_container_seconds": 1.280123250093311,
+  "sources": [
+    {
+      "contract": "reservation",
+      "index": 0,
+      "language": "python",
+      "passed": 441,
+      "seconds": 1.2183038999792188,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 1,
+      "language": "python",
+      "passed": 432,
+      "seconds": 1.2888571000657976,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 2,
+      "language": "python",
+      "passed": 225,
+      "seconds": 1.1273272999096662,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 3,
+      "language": "python",
+      "passed": 432,
+      "seconds": 1.23822409985587,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 0,
+      "language": "c",
+      "passed": 441,
+      "seconds": 0.9710049999412149,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 1,
+      "language": "c",
+      "passed": 432,
+      "seconds": 1.0118358999025077,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 2,
+      "language": "c",
+      "passed": 225,
+      "seconds": 1.0099990998860449,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 3,
+      "language": "c",
+      "passed": 432,
+      "seconds": 0.9893308999016881,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 0,
+      "language": "cpp",
+      "passed": 441,
+      "seconds": 1.794042400084436,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 1,
+      "language": "cpp",
+      "passed": 432,
+      "seconds": 1.7794315998908132,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 2,
+      "language": "cpp",
+      "passed": 225,
+      "seconds": 1.6244835001416504,
+      "tests": 441
+    },
+    {
+      "contract": "reservation",
+      "index": 3,
+      "language": "cpp",
+      "passed": 432,
+      "seconds": 1.885741800069809,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 0,
+      "language": "python",
+      "passed": 441,
+      "seconds": 1.264301700051874,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 1,
+      "language": "python",
+      "passed": 270,
+      "seconds": 1.3180703001562506,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 2,
+      "language": "python",
+      "passed": 171,
+      "seconds": 1.4465799001045525,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 3,
+      "language": "python",
+      "passed": 270,
+      "seconds": 1.4106393000110984,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 0,
+      "language": "c",
+      "passed": 441,
+      "seconds": 1.109756699996069,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 1,
+      "language": "c",
+      "passed": 270,
+      "seconds": 1.125155400019139,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 2,
+      "language": "c",
+      "passed": 171,
+      "seconds": 0.9555571000091732,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 3,
+      "language": "c",
+      "passed": 270,
+      "seconds": 0.9976711000781506,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 0,
+      "language": "cpp",
+      "passed": 441,
+      "seconds": 1.568708200007677,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 1,
+      "language": "cpp",
+      "passed": 270,
+      "seconds": 1.6089459001086652,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 2,
+      "language": "cpp",
+      "passed": 171,
+      "seconds": 1.6486440000589937,
+      "tests": 441
+    },
+    {
+      "contract": "surplus",
+      "index": 3,
+      "language": "cpp",
+      "passed": 270,
+      "seconds": 1.7410878001246601,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 0,
+      "language": "python",
+      "passed": 441,
+      "seconds": 1.1457048000302166,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 1,
+      "language": "python",
+      "passed": 432,
+      "seconds": 1.1614306000992656,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 2,
+      "language": "python",
+      "passed": 225,
+      "seconds": 1.0991122999694198,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 3,
+      "language": "python",
+      "passed": 270,
+      "seconds": 1.11153499991633,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 0,
+      "language": "c",
+      "passed": 441,
+      "seconds": 0.8964354998897761,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 1,
+      "language": "c",
+      "passed": 432,
+      "seconds": 1.1361895999871194,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 2,
+      "language": "c",
+      "passed": 225,
+      "seconds": 1.1066938999574631,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 3,
+      "language": "c",
+      "passed": 270,
+      "seconds": 1.0916211002040654,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 0,
+      "language": "cpp",
+      "passed": 441,
+      "seconds": 1.5723854000680149,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 1,
+      "language": "cpp",
+      "passed": 432,
+      "seconds": 1.5740112999919802,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 2,
+      "language": "cpp",
+      "passed": 225,
+      "seconds": 1.5506418999284506,
+      "tests": 441
+    },
+    {
+      "contract": "quota",
+      "index": 3,
+      "language": "cpp",
+      "passed": 270,
+      "seconds": 1.9220652000512928,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 0,
+      "language": "python",
+      "passed": 441,
+      "seconds": 1.179812900023535,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 1,
+      "language": "python",
+      "passed": 189,
+      "seconds": 1.1820167999248952,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 2,
+      "language": "python",
+      "passed": 261,
+      "seconds": 1.4183147000148892,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 3,
+      "language": "python",
+      "passed": 180,
+      "seconds": 1.4039320999290794,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 0,
+      "language": "c",
+      "passed": 441,
+      "seconds": 1.104035799857229,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 1,
+      "language": "c",
+      "passed": 189,
+      "seconds": 1.282338600140065,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 2,
+      "language": "c",
+      "passed": 261,
+      "seconds": 1.1128797000274062,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 3,
+      "language": "c",
+      "passed": 180,
+      "seconds": 1.113927299855277,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 0,
+      "language": "cpp",
+      "passed": 441,
+      "seconds": 1.6373238998930901,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 1,
+      "language": "cpp",
+      "passed": 189,
+      "seconds": 1.6842428999952972,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 2,
+      "language": "cpp",
+      "passed": 261,
+      "seconds": 1.617848200025037,
+      "tests": 441
+    },
+    {
+      "contract": "shortage",
+      "index": 3,
+      "language": "cpp",
+      "passed": 180,
+      "seconds": 2.1301287000533193,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 0,
+      "language": "python",
+      "passed": 441,
+      "seconds": 1.377420699922368,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 1,
+      "language": "python",
+      "passed": 423,
+      "seconds": 1.378236599965021,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 2,
+      "language": "python",
+      "passed": 270,
+      "seconds": 1.3483092000242323,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 3,
+      "language": "python",
+      "passed": 270,
+      "seconds": 1.364361000014469,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 0,
+      "language": "c",
+      "passed": 441,
+      "seconds": 1.0948566999286413,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 1,
+      "language": "c",
+      "passed": 423,
+      "seconds": 1.4392770999111235,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 2,
+      "language": "c",
+      "passed": 270,
+      "seconds": 1.2479520000051707,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 3,
+      "language": "c",
+      "passed": 270,
+      "seconds": 1.2779079000465572,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 0,
+      "language": "cpp",
+      "passed": 441,
+      "seconds": 2.1428119000047445,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 1,
+      "language": "cpp",
+      "passed": 423,
+      "seconds": 1.9871110999956727,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 2,
+      "language": "cpp",
+      "passed": 270,
+      "seconds": 1.9820380001328886,
+      "tests": 441
+    },
+    {
+      "contract": "tolerance",
+      "index": 3,
+      "language": "cpp",
+      "passed": 270,
+      "seconds": 1.8004661998711526,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 0,
+      "language": "python",
+      "passed": 441,
+      "seconds": 1.2249877001158893,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 1,
+      "language": "python",
+      "passed": 291,
+      "seconds": 1.213566099992022,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 2,
+      "language": "python",
+      "passed": 375,
+      "seconds": 1.1524239000864327,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 3,
+      "language": "python",
+      "passed": 216,
+      "seconds": 1.179958499968052,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 0,
+      "language": "c",
+      "passed": 441,
+      "seconds": 0.9703840999864042,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 1,
+      "language": "c",
+      "passed": 291,
+      "seconds": 1.1479975001420826,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 2,
+      "language": "c",
+      "passed": 375,
+      "seconds": 1.1024916998576373,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 3,
+      "language": "c",
+      "passed": 216,
+      "seconds": 1.090032200096175,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 0,
+      "language": "cpp",
+      "passed": 441,
+      "seconds": 1.6267704998608679,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 1,
+      "language": "cpp",
+      "passed": 291,
+      "seconds": 1.4477919000200927,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 2,
+      "language": "cpp",
+      "passed": 375,
+      "seconds": 1.4519861000590026,
+      "tests": 441
+    },
+    {
+      "contract": "packing",
+      "index": 3,
+      "language": "cpp",
+      "passed": 216,
+      "seconds": 1.3170670000836253,
+      "tests": 441
+    }
+  ],
+  "wall_seconds": 33.386865499895066,
+  "workers": 3
+}

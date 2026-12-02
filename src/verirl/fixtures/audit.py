@@ -68,18 +68,23 @@ def observations(contract, language, index):
     return lookup(load_table(), contract, language, index)
 
 
-def execute(spec):
-    contract, language, index = spec
-    container = "verirl-fixture-" + uuid.uuid4().hex
-    command = [
-        "docker", "run", "--rm", "-i", "--pull=never", "--platform=linux/amd64", "--name", container,
+def container_command(container, script, *, interactive=False):
+    return [
+        "docker", "run", "--rm", *(["-i"] if interactive else []), "--pull=never",
+        "--platform=linux/amd64", "--name", container,
         "--network=none", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
         "--user=65534:65534", "--cpus=1", "--memory=384m", "--memory-swap=384m",
         "--pids-limit=48", "--ulimit", "fsize=2097152:2097152", "--ulimit", "cpu=15:15",
         "--log-driver=none", "--tmpfs", "/work:rw,exec,nosuid,nodev,size=48m,uid=65534,gid=65534",
         "-w", "/work", "-e", "TMPDIR=/work", "-e", "ASAN_OPTIONS=detect_leaks=0",
-        "--entrypoint", "python", IMAGE, "-I", "-c", DRIVER,
+        "--entrypoint", "python", IMAGE, "-I", "-c", script,
     ]
+
+
+def execute(spec):
+    contract, language, index = spec
+    container = "verirl-fixture-" + uuid.uuid4().hex
+    command = container_command(container, DRIVER, interactive=True)
     payload = {"language": language, "source": source(*spec),
                "cases": "".join(f"{x} {k}\n" for x, k in CASES)}
     start = time.perf_counter()

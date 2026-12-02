@@ -8,6 +8,7 @@ import math
 import time
 from collections.abc import Callable, Iterable
 from importlib import import_module
+from importlib.metadata import entry_points
 from typing import Any, Protocol
 
 DOMAINS = ("quant", "industrial", "software", "travel")
@@ -33,6 +34,16 @@ def register(domain: str, module: str) -> None:
     _MODULES[domain] = module
 
 
+def installed_domains() -> tuple[str, ...]:
+    """Discover installed domain modules in command-line and worker processes."""
+    for entry in entry_points(group="verirl.domains"):
+        if entry.name not in _MODULES:
+            register(entry.name, entry.value)
+        elif _MODULES[entry.name] != entry.value:
+            raise ValueError(f"conflicting domain entry point: {entry.name}")
+    return tuple(_MODULES)
+
+
 def canonical(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"),
                       ensure_ascii=False, allow_nan=False).encode()
@@ -43,6 +54,8 @@ def digest(value: Any) -> str:
 
 
 def scenario(domain: str, split: str, seed: int) -> dict:
+    if domain not in _MODULES:
+        installed_domains()
     if split not in SPLITS or domain not in _MODULES or type(seed) is not int or seed < 0:
         raise ValueError("unknown domain, split or invalid seed")
     mod = import_module(_MODULES[domain])
@@ -55,7 +68,7 @@ def scenarios(split: str, count_per_domain: int = 16, seed: int = 0,
               domains: Iterable[str] | None = None) -> list[dict]:
     if count_per_domain < 1 or split not in SPLITS:
         raise ValueError("provide a valid split and a positive scenario count")
-    return [scenario(domain, split, i) for domain in (_MODULES if domains is None else domains)
+    return [scenario(domain, split, i) for domain in (installed_domains() if domains is None else domains)
             for i in range(seed, seed + count_per_domain)]
 
 
