@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from urllib.parse import quote
 
-from .core import run_episode
+from .learning.evaluation import reconstruct_trace
 from .learning.study import digest
 
 
@@ -47,15 +47,7 @@ def collect(study, output):
             raise ValueError(f"Unbound evaluation for {name}")
         rows = []
         for spec, record in zip(specs, evaluation["episodes"], strict=True):
-            if any(record[k] != v for k, v in spec.items()):
-                raise ValueError("Evaluation differs from frozen test cohort")
-            actions = record["actions"]
-            sequence = iter(actions)
-            trace = run_episode(spec, lambda _: next(sequence))
-            if (next(sequence, None) is not None or trace["termination"] != record["termination"]
-                    or any(record[k] != v for k, v in trace["outcome"].items())
-                    or [step["action"] for step in trace["steps"]] != actions):
-                raise ValueError(f"Evaluation failed deterministic replay: {spec['id']}")
+            trace = reconstruct_trace(spec, record)
             steps = []
             for step in trace["steps"]:
                 observation = step["observation"]

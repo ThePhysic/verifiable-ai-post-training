@@ -47,3 +47,35 @@ def test_escape_data_and_restrict_provenance_paths(tmp_path):
     assert "innerHTML" not in html
     with pytest.raises(ValueError, match="out-of-study"):
         explorer._artifact(tmp_path.resolve(), "../evaluation.json")
+
+
+@pytest.mark.parametrize("timeout_after_final_step", [False, True])
+def test_budgeted_evaluation_round_trip_to_explorer(tmp_path, monkeypatch, timeout_after_final_step):
+    from verirl import core
+    from verirl.domains.industrial import Industrial
+    from verirl.learning.evaluation import compact_episode, reconstruct_trace, validate_evaluation
+
+    evaluation = fixture(tmp_path)
+    spec = scenario("industrial", "test", 1241)
+    clock = [0.0]
+    step = Industrial.step
+
+    def advance(episode, action):
+        step(episode, action)
+        if timeout_after_final_step and episode.done:
+            clock[0] = 2.0
+
+    monkeypatch.setattr(core.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(Industrial, "step", advance)
+    trace = run_episode(spec, max_actions=32 if timeout_after_final_step else 1, time_limit=1.0)
+    assert trace["termination"] == "budget_exhausted"
+    row = compact_episode(trace, tokens=12, durations=[0.0] * len(trace["steps"]))
+    assert reconstruct_trace(spec, row) == trace
+    evaluation["episodes"] = [row]
+    (tmp_path / "evaluation.json").write_text(json.dumps(evaluation), encoding="utf8")
+    registry = json.loads((tmp_path / "registry.json").read_text())
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    validate_evaluation(evaluation, "demo", registry, manifest)
+    display = explorer.collect(tmp_path, tmp_path / "explorer.html")["models"][0]["episodes"][0]
+    assert display["termination"] == "budget_exhausted" and display["outcome"] == trace["outcome"]
+    assert len(display["steps"]) == (3 if timeout_after_final_step else 1)

@@ -94,6 +94,11 @@ def print_json(value):
     print(json.dumps(value, indent=2, ensure_ascii=True, allow_nan=False))
 
 
+def check_destination(output: Path, inputs) -> None:
+    if any(output.resolve() == path.resolve() for path in inputs):
+        raise ValueError("output would overwrite an input file")
+
+
 def work(queue, args):
     if args.poll is not None and not 0.1 <= args.poll <= 3600:
         raise ValueError("poll interval must be between 0.1 and 3600 seconds")
@@ -124,6 +129,7 @@ def main(argv=None):
     if name == "domains":
         print_json(list(installed_domains()))
     elif name == "import-record":
+        check_destination(args.out, [args.record])
         raw_record = json.loads(args.record.read_text(encoding="utf-8"))
         write_json(
             args.out, manifest([record_scenario(args.domain, args.split, args.seed, raw_record)])
@@ -144,6 +150,7 @@ def main(argv=None):
         write_json(args.out, manifest(scenarios(args.split, args.count, args.seed, args.domains)))
     elif name == "curate":
         if args.from_evaluations:
+            check_destination(args.out, args.from_evaluations)
             sources = [json.loads(p.read_text(encoding="utf-8")) for p in args.from_evaluations]
             traces = []
             for source in sources:
@@ -155,6 +162,7 @@ def main(argv=None):
         else:
             write_json(args.out, generate_training(args.count, args.seed, args.domains))
     elif name == "evaluate":
+        check_destination(args.out, [args.manifest])
         selected = policy(args.policy)
         rows = read_manifest(args.manifest)
         traces = [run_episode(row, selected) for row in rows]

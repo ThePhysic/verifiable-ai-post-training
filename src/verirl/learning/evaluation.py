@@ -12,6 +12,8 @@ from functools import partial
 from .policy import load_policy
 from .study import digest, read, write
 
+TRACE_FIELDS = ("trace_version", "limits", "execution_seconds")
+
 
 def timed_action(policy, durations, observation):
     start = time.monotonic()
@@ -32,15 +34,57 @@ def valid_samples(rows, traces):
         if (trace["scenario"]["id"] != row["id"]
                 or [s["action"] for s in trace["steps"]] != row["actions"]
                 or trace["termination"] != row.get("termination", "completed")
+                or ("elapsed_s" in row and trace.get("elapsed_seconds") != row["elapsed_s"])
+                or any(row[k] != trace.get(k) for k in TRACE_FIELDS if k in row)
                 or any(row[k] != v for k, v in trace["outcome"].items())
                 or not replay(trace)):
             return False
     return True
 
 
+def compact_episode(trace, tokens, durations):
+    steps = trace["steps"]
+    row = {**trace["scenario"], **trace["outcome"], "actions": [s["action"] for s in steps],
+           "termination": trace["termination"], "elapsed_s": trace["elapsed_seconds"],
+           "tokens": tokens, "inference_s": sum(durations), "action_latency_s": durations,
+           **{k: trace[k] for k in TRACE_FIELDS if k in trace}}
+    if row["domain"] == "travel":
+        from verirl.domains.travel import request
+        row["provider_condition"] = request(row["split"], row["seed"]).fault
+        row["observed_timeout"] = any("Provider timeout" in s["observation"]["context"] for s in steps)
+    return row
+
+
+def reconstruct_trace(spec, row):
+    """Recreate public observations from the recorded action prefix and replay its verdict."""
+    from verirl.core import make_episode, outcome, public_observation, replay
+
+    if any(row[k] != v for k, v in spec.items()):
+        raise ValueError("Benchmark scenario mismatch")
+    episode = make_episode(spec)
+    steps = []
+    for action in row["actions"]:
+        if episode.done:
+            raise ValueError(f"Action after termination during replay: {spec['id']}")
+        observation = public_observation(episode)
+        steps.append({"observation": observation, "action": action})
+        if action is not None:
+            episode.step(action)
+    trace = {"scenario": spec, "steps": steps, "termination": row["termination"],
+             "outcome": {k: row[k] for k in ("success", "reward", "violations", "components")},
+             **{k: row[k] for k in TRACE_FIELDS if k in row}}
+    if "elapsed_s" in row:
+        trace["elapsed_seconds"] = row["elapsed_s"]
+    if not replay(trace):
+        raise ValueError(f"Evaluation failed deterministic replay: {spec['id']}")
+    if trace["termination"] == "completed":
+        # Restore the verifier's component order for displays from sorted JSON artifacts.
+        trace["outcome"] = outcome(episode)
+    return trace
+
+
 def validate_evaluation(record, variant, registry, manifest):
     """Verify every cached episode before resuming an evaluation or deriving reports."""
-    from verirl.core import make_episode, public_observation, replay
     from verirl.domains.travel import request
 
     entry = registry["variants"][variant]
@@ -49,19 +93,7 @@ def validate_evaluation(record, variant, registry, manifest):
             or record["manifest_sha256"] != digest(manifest)):
         raise ValueError("Evaluation identity differs from frozen inputs")
     for spec, row in zip(manifest["splits"]["test"], record["episodes"], strict=True):
-        if any(row[k] != v for k, v in spec.items()):
-            raise ValueError("Benchmark scenario mismatch")
-        ep = make_episode(spec)
-        steps = []
-        for action in row["actions"]:
-            obs = public_observation(ep)
-            steps.append({"observation": obs, "action": action})
-            if action is not None:
-                ep.step(action)
-        verdict = {k: row[k] for k in ("success", "reward", "violations", "components")}
-        trace = {"scenario": spec, "steps": steps, "outcome": verdict, "termination": row["termination"]}
-        if not replay(trace):
-            raise ValueError(f"Observed result cannot be reproduced for {variant}: {spec['id']}")
+        steps = reconstruct_trace(spec, row)["steps"]
         times = row["action_latency_s"]
         timed_out = row["termination"] == "budget_exhausted"
         if (not len(steps) <= len(times) <= len(steps) + int(timed_out)
@@ -106,14 +138,7 @@ def evaluate(root, manifest, device):
             if not replay(trace):
                 raise RuntimeError(f"Replay mismatch for {spec['id']}")
             verdict = trace["outcome"]
-            steps = trace["steps"]
-            row = {**spec, **verdict, "actions": [r["action"] for r in steps], "tokens": policy.tokens-before,
-                   "inference_s": sum(durations), "action_latency_s": durations, "elapsed_s": trace["elapsed_seconds"],
-                   "termination": trace["termination"]}
-            if spec["domain"] == "travel":
-                from verirl.domains.travel import request
-                row["provider_condition"] = request(spec["split"], spec["seed"]).fault
-                row["observed_timeout"] = any("Provider timeout" in step["observation"]["context"] for step in steps)
+            row = compact_episode(trace, policy.tokens-before, durations)
             rows.append(row)
             if not any(t["scenario"]["domain"] == spec["domain"] and t["outcome"]["success"] == verdict["success"]
                        for t in samples):
