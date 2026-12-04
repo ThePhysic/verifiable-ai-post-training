@@ -41,9 +41,14 @@ def collect(study, output):
     for name, entry in registry["variants"].items():
         path = _artifact(study, entry["evaluation"])
         evaluation = _read(path)
-        expected_id = digest({"base": registry["base"], "revision": registry["revision"], "variant": entry})
-        if (evaluation["variant_sha256"] != expected_id or evaluation["variant"] != name
-                or evaluation["manifest_sha256"] != frozen):
+        expected_id = digest(
+            {"base": registry["base"], "revision": registry["revision"], "variant": entry}
+        )
+        if (
+            evaluation["variant_sha256"] != expected_id
+            or evaluation["variant"] != name
+            or evaluation["manifest_sha256"] != frozen
+        ):
             raise ValueError(f"Unbound evaluation for {name}")
         rows = []
         for spec, record in zip(specs, evaluation["episodes"], strict=True):
@@ -56,10 +61,19 @@ def collect(study, output):
                     known[key] = len(observations)
                     observations.append(observation)
                 steps.append([known[key], step["action"]])
-            rows.append({"id": spec["id"], "domain": spec["domain"], "family": spec["family"],
-                         "group": spec["group"], "steps": steps, "outcome": trace["outcome"],
-                         "termination": trace["termination"], "tokens": record["tokens"],
-                         "seconds": record["inference_s"]})
+            rows.append(
+                {
+                    "id": spec["id"],
+                    "domain": spec["domain"],
+                    "family": spec["family"],
+                    "group": spec["group"],
+                    "steps": steps,
+                    "outcome": trace["outcome"],
+                    "termination": trace["termination"],
+                    "tokens": record["tokens"],
+                    "seconds": record["inference_s"],
+                }
+            )
         item = {"name": name, "episodes": rows, "evaluation": _link(path, output), "curve": []}
         if "run" in entry:
             run = _artifact(study, entry["run"])
@@ -67,20 +81,31 @@ def collect(study, output):
             if info["manifest_sha256"] != frozen:
                 raise ValueError("Run references a different manifest")
             curve = run.with_name("curve.json")
-            item.update(run=_link(run, output), seed=info["seed"], curve=_read(curve),
-                        curve_source=_link(curve, output))
+            item.update(
+                run=_link(run, output),
+                seed=info["seed"],
+                curve=_read(curve),
+                curve_source=_link(curve, output),
+            )
         models.append(item)
-    return {"base": registry["base"], "revision": registry["revision"],
-            "manifest": _link(study / "manifest.json", output), "digest": frozen,
-            "registry": _link(study / "registry.json", output), "models": models,
-            "observations": observations}
+    return {
+        "base": registry["base"],
+        "revision": registry["revision"],
+        "manifest": _link(study / "manifest.json", output),
+        "digest": frozen,
+        "registry": _link(study / "registry.json", output),
+        "models": models,
+        "observations": observations,
+    }
 
 
 def render(data):
     # JSON script data must not contain an HTML end-tag even inside a JSON string.
     payload = json.dumps(data, allow_nan=False, ensure_ascii=True, separators=(",", ":"))
-    return PAGE.replace("__STUDY_JSON__", payload.replace("<", "\\u003c")
-                        .replace(">", "\\u003e").replace("&", "\\u0026"))
+    return PAGE.replace(
+        "__STUDY_JSON__",
+        payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"),
+    )
 
 
 def main(argv=None):
@@ -94,7 +119,7 @@ def main(argv=None):
     print(args.out)
 
 
-PAGE = r'''<!doctype html>
+PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Post-training study explorer</title>
@@ -326,7 +351,7 @@ footer {
   }
 }
 </style></head><body>
-<header><div><h1>Post-training study explorer</h1><p id="study"></p><p id="provenance"></p></div></header>
+<header><div><h1>Post-training study explorer</h1><p id="study"></p><p>Replay recorded model decisions in four synthetic domains. Inspect task outcomes, tool responses, and verifier scores.</p><p id="provenance"></p></div></header>
 <main><section aria-label="Benchmark filters" class="filters"><label>Domain<select id="domain"></select></label><label>Task family<select id="family"></select></label></section>
 <div class="grid"><div><section><h2>Verified task success</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Successful</th><th>Rate</th><th>95% interval</th></tr></thead><tbody id="summary"></tbody></table></div><p class="detail">Wilson intervals over the selected held-out scenarios. Choose a model to inspect its run.</p></section>
 <section><h2>Training history</h2><div id="learning"></div></section></div>
@@ -586,6 +611,18 @@ $("provenance").append(
   document.createTextNode(" · "),
   link("Model registry", data.registry),
 );
+if (data.demo) {
+  $("provenance").append(
+    document.createTextNode(" · "),
+    link("Benchmark metrics", "./evidence/metrics.json"),
+    document.createTextNode(" · "),
+    link("Benchmark figure (PDF)", "./benchmark-summary.pdf"),
+    document.createTextNode(" · "),
+    link("Attribution", "./NOTICE.md"),
+    document.createTextNode(" · "),
+    link("Rights notice", "./LICENSE.txt"),
+  );
+}
 $("stamp").append(
   document.createTextNode("Base revision "),
   node("code", data.revision),
@@ -606,7 +643,7 @@ $("family").onchange = refresh;
 $("model").onchange = refresh;
 $("status").onchange = episodes;
 $("episode").onchange = trace;
-</script></body></html>'''
+</script></body></html>"""
 
 
 if __name__ == "__main__":

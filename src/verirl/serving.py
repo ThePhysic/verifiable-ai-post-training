@@ -1,4 +1,5 @@
 """Bounded local HTTP action inference with a warm, restartable model process."""
+
 from __future__ import annotations
 
 import json
@@ -7,16 +8,24 @@ import multiprocessing as mp
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from multiprocessing.connection import Connection
+from multiprocessing.process import BaseProcess
+from typing import TypedDict
 
 
 def validate_observation(obs: dict) -> None:
     if not isinstance(obs, dict) or set(obs) != {"instruction", "context", "actions"}:
         raise ValueError("expected instruction, context and actions")
-    if not all(isinstance(obs[k], str) and len(obs[k]) <= 65536 for k in ("instruction", "context")):
+    if not all(
+        isinstance(obs[k], str) and len(obs[k]) <= 65536 for k in ("instruction", "context")
+    ):
         raise ValueError("invalid text")
     actions = obs["actions"]
-    if not isinstance(actions, list) or not 1 <= len(actions) <= 26 or not all(
-            isinstance(s, str) and 0 < len(s) <= 8192 for s in actions):
+    if (
+        not isinstance(actions, list)
+        or not 1 <= len(actions) <= 26
+        or not all(isinstance(s, str) and 0 < len(s) <= 8192 for s in actions)
+    ):
         raise ValueError("invalid action menu")
 
 
@@ -31,11 +40,15 @@ def _child(conn, variant: str, study: str, device: str):
             version = "first-action-v1"
         else:
             from .learning.policy import load_policy
+
             policy = load_policy(variant, study_dir=study, device=device)
             version = policy.release_version
-        cuda = None
-        if getattr(policy, "device", "cpu").startswith("cuda"):
-            from torch import cuda
+        model_device = getattr(policy, "device", "cpu")
+        memory_allocated = None
+        if model_device.startswith("cuda"):
+            from torch.cuda import max_memory_allocated
+
+            memory_allocated = max_memory_allocated
         conn.send(("ready", version))
         while True:
             obs = conn.recv()
@@ -48,7 +61,7 @@ def _child(conn, variant: str, study: str, device: str):
                 continue
             if type(action) is not int or not 0 <= action < len(obs["actions"]):
                 raise ValueError("invalid model action")
-            peak = cuda.max_memory_allocated(policy.device) if cuda is not None else None
+            peak = memory_allocated(model_device) if memory_allocated is not None else None
             conn.send(("action", (action, tokens, peak)))
     except (EOFError, BrokenPipeError):
         pass
@@ -58,16 +71,34 @@ def _child(conn, variant: str, study: str, device: str):
         conn.close()
 
 
+class InferenceStats(TypedDict):
+    requests: int
+    errors: int
+    input_tokens: int
+    cuda_peak_allocated_bytes: int | None
+    inference_seconds: float
+    busy_requests: int
+    invalid_observations: int
+
+
 class Engine:
     def __init__(self, variant: str, study: str, device: str, timeout: float):
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("invalid inference timeout")
         self.variant, self.study, self.device, self.timeout = variant, study, device, timeout
         self.lock = threading.RLock()
-        self.process = self.conn = None
-        self.version = None
-        self.stats = {"requests": 0, "errors": 0, "input_tokens": 0, "cuda_peak_allocated_bytes": None,
-                      "inference_seconds": 0.0, "busy_requests": 0, "invalid_observations": 0}
+        self.process: BaseProcess | None = None
+        self.conn: Connection | None = None
+        self.version: str | None = None
+        self.stats: InferenceStats = {
+            "requests": 0,
+            "errors": 0,
+            "input_tokens": 0,
+            "cuda_peak_allocated_bytes": None,
+            "inference_seconds": 0.0,
+            "busy_requests": 0,
+            "invalid_observations": 0,
+        }
         self.stats_lock = threading.Lock()
 
     def start(self):
@@ -75,8 +106,9 @@ class Engine:
             self.close()
             ctx = mp.get_context("spawn")
             self.conn, child = ctx.Pipe()
-            self.process = ctx.Process(target=_child, args=(child, self.variant, self.study, self.device),
-                                       daemon=True)
+            self.process = ctx.Process(
+                target=_child, args=(child, self.variant, self.study, self.device), daemon=True
+            )
             try:
                 try:
                     self.process.start()
@@ -103,7 +135,8 @@ class Engine:
                         self.process.kill()
                     self.process.join()
                 self.process.close()
-            self.conn = self.process = None
+            self.conn = None
+            self.process = None
 
     def ready(self):
         process = self.process
@@ -127,10 +160,13 @@ class Engine:
         try:
             if not self.ready():
                 self.start()
-            self.conn.send(obs)
-            if not self.conn.poll(self.timeout):
+            conn = self.conn
+            if conn is None:
+                raise RuntimeError("model connection unavailable")
+            conn.send(obs)
+            if not conn.poll(self.timeout):
                 raise TimeoutError("model timeout")
-            status, value = self.conn.recv()
+            status, value = conn.recv()
             if status == "invalid":
                 raise ValueError("observation exceeded the model budget")
             if status != "action":
@@ -139,8 +175,15 @@ class Engine:
             with self.stats_lock:
                 self.stats["input_tokens"] += tokens
                 if peak is not None:
-                    self.stats["cuda_peak_allocated_bytes"] = max(self.stats["cuda_peak_allocated_bytes"] or 0, peak)
-            return {"action": action, "model": self.variant, "model_version": self.version, "input_tokens": tokens}
+                    self.stats["cuda_peak_allocated_bytes"] = max(
+                        self.stats["cuda_peak_allocated_bytes"] or 0, peak
+                    )
+            return {
+                "action": action,
+                "model": self.variant,
+                "model_version": self.version,
+                "input_tokens": tokens,
+            }
         except Exception as exc:
             if not isinstance(exc, ValueError):
                 self.close()
@@ -187,12 +230,16 @@ def handler(engine: Engine):
                 self.respond(200, {"alive": True})
             elif self.path == "/ready":
                 ready = engine.ready()
-                self.respond(200 if ready else 503, {"ready": ready, "model": engine.variant,
-                                                     "model_version": engine.version})
+                self.respond(
+                    200 if ready else 503,
+                    {"ready": ready, "model": engine.variant, "model_version": engine.version},
+                )
             elif self.path == "/metrics":
                 with engine.stats_lock:
                     stats = dict(engine.stats)
-                self.respond(200, {"model": engine.variant, "model_version": engine.version, **stats})
+                self.respond(
+                    200, {"model": engine.variant, "model_version": engine.version, **stats}
+                )
             else:
                 self.respond(404, {"error": "unknown endpoint"})
 
@@ -211,6 +258,7 @@ def handler(engine: Engine):
                 self.respond(504, {"error": "inference timed out"})
             except (RuntimeError, OSError, EOFError):
                 self.respond(503, {"error": "model unavailable"})
+
     return Handler
 
 
@@ -222,4 +270,3 @@ def serve(variant: str, study: str, device: str, port: int, timeout: float):
             server.serve_forever()
     finally:
         engine.close()
-

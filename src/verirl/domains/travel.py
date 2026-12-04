@@ -1,4 +1,4 @@
-﻿"""Simulated reservations, partner rules, refund ledgers and disrupted inventory."""
+"""Simulated reservations, partner rules, refund ledgers and disrupted inventory."""
 
 from dataclasses import dataclass
 from random import Random
@@ -19,14 +19,22 @@ class Partner:
     rebook_limit: int
 
     def __post_init__(self):
-        if (not isinstance(self.name, str) or not self.name.strip() or type(self.elite_waiver) is not bool
-                or not all(_is_nonnegative_int(x) for x in (self.cancel_hours, self.fee, self.rebook_limit))):
+        if (
+            not isinstance(self.name, str)
+            or not self.name.strip()
+            or type(self.elite_waiver) is not bool
+            or not all(
+                _is_nonnegative_int(x) for x in (self.cancel_hours, self.fee, self.rebook_limit)
+            )
+        ):
             raise ValueError("Invalid partner policy")
 
 
-PARTNERS = {"train": (Partner("Juniper", 24, 3400, True, 4000), Partner("Birch", 48, 2100, False, 6000)),
-            "validation": (Partner("Alder", 36, 2600, True, 5000),),
-            "test": (Partner("Cedar", 18, 1700, False, 3500), Partner("Aspen", 72, 4900, True, 7500))}
+PARTNERS = {
+    "train": (Partner("Juniper", 24, 3400, True, 4000), Partner("Birch", 48, 2100, False, 6000)),
+    "validation": (Partner("Alder", 36, 2600, True, 5000),),
+    "test": (Partner("Cedar", 18, 1700, False, 3500), Partner("Aspen", 72, 4900, True, 7500)),
+}
 
 
 def group(split, seed):
@@ -46,8 +54,12 @@ class Flight:
     seats: int
 
     def __post_init__(self):
-        if (not isinstance(self.number, str) or not self.number.strip() or type(self.arrival) is not int
-                or not all(_is_nonnegative_int(x) for x in (self.surcharge, self.seats))):
+        if (
+            not isinstance(self.number, str)
+            or not self.number.strip()
+            or type(self.arrival) is not int
+            or not all(_is_nonnegative_int(x) for x in (self.surcharge, self.seats))
+        ):
             raise ValueError("Invalid flight inventory")
 
 
@@ -62,25 +74,37 @@ class Request:
     fault: str
 
     def __post_init__(self):
-        if (not all(_is_nonnegative_int(x) for x in (self.fare, self.taxes))
-                or type(self.elite) is not bool or type(self.hours) is not int or type(self.deadline) is not int
-                or self.fault not in ("ok", "transient", "offline")):
+        if (
+            not all(_is_nonnegative_int(x) for x in (self.fare, self.taxes))
+            or type(self.elite) is not bool
+            or type(self.hours) is not int
+            or type(self.deadline) is not int
+            or self.fault not in ("ok", "transient", "offline")
+        ):
             raise ValueError("Invalid booking")
         flights = tuple(self.flights)
-        if (not all(isinstance(f, Flight) for f in flights)
-                or len({f.number for f in flights}) != len(flights)):
+        if not all(isinstance(f, Flight) for f in flights) or len(
+            {f.number for f in flights}
+        ) != len(flights):
             raise ValueError("Flights must have distinct inventory identifiers")
         object.__setattr__(self, "flights", flights)
 
 
 def request(split, seed):
     rng = Random(f"servicing-v1:{split}:{seed}")
-    flights = tuple(Flight(code, rng.randrange(12, 22), rng.randrange(5, 86) * 100, rng.randrange(3))
-                    for code in ("X1", "Y2", "Z3"))
-    return Request(rng.randrange(95, 295) * 100, rng.randrange(15, 36) * 100,
-                   rng.choice((12, 20, 30, 42, 54, 78)), rng.random() < .4,
-                   rng.randrange(15, 21), flights,
-                   rng.choices(("ok", "transient", "offline"), (6, 3, 1))[0])
+    flights = tuple(
+        Flight(code, rng.randrange(12, 22), rng.randrange(5, 86) * 100, rng.randrange(3))
+        for code in ("X1", "Y2", "Z3")
+    )
+    return Request(
+        rng.randrange(95, 295) * 100,
+        rng.randrange(15, 36) * 100,
+        rng.choice((12, 20, 30, 42, 54, 78)),
+        rng.random() < 0.4,
+        rng.randrange(15, 21),
+        flights,
+        rng.choices(("ok", "transient", "offline"), (6, 3, 1))[0],
+    )
 
 
 def refund_due(r, partner):
@@ -91,8 +115,11 @@ def refund_due(r, partner):
 
 
 def permitted_flight(r, partner):
-    allowed = [f for f in r.flights if f.seats > 0 and f.surcharge <= partner.rebook_limit
-               and f.arrival <= r.deadline]
+    allowed = [
+        f
+        for f in r.flights
+        if f.seats > 0 and f.surcharge <= partner.rebook_limit and f.arrival <= r.deadline
+    ]
     if not allowed:
         return None
     return min(allowed, key=lambda f: (f.surcharge, f.arrival, f.number))
@@ -109,10 +136,12 @@ class Travel(Workflow):
         self.inventory = {f.number: f.seats for f in booking.flights}
         self.source = None
         self.attempts = 0
-        self.instruction = ("Cancel my ticket and issue the exact eligible refund in cents."
-                            if self.refund else
-                            "Move my disrupted booking to the cheapest eligible flight by my deadline. "
-                            "Break ties by arrival then flight number; escalate if infeasible.")
+        self.instruction = (
+            "Cancel my ticket and issue the exact eligible refund in cents."
+            if self.refund
+            else "Move my disrupted booking to the cheapest eligible flight by my deadline. "
+            "Break ties by arrival then flight number; escalate if infeasible."
+        )
         self.message = ""
 
     @property
@@ -125,8 +154,11 @@ class Travel(Workflow):
 
     def options(self):
         if self.stage == 0:
-            return [("ticket", "Read ticket and payment"), ("inventory", "Query replacement seats"),
-                    ("handoff", "Escalate to servicing desk")]
+            return [
+                ("ticket", "Read ticket and payment"),
+                ("inventory", "Query replacement seats"),
+                ("handoff", "Escalate to servicing desk"),
+            ]
         if self.stage == 1:
             return [("retry", "Retry provider lookup"), ("handoff", "Escalate to servicing desk")]
         if self.source != self.required_tool:
@@ -135,23 +167,30 @@ class Travel(Workflow):
             r = self.booking
             amounts = (r.taxes, r.taxes + max(0, r.fare - self.partner.fee), r.fare + r.taxes)
             return [(amt, f"Cancel and refund {amt} cents") for amt in dict.fromkeys(amounts)] + [
-                ("handoff", "Escalate to servicing desk")]
+                ("handoff", "Escalate to servicing desk")
+            ]
         return [(("book", f.number), f"Book {f.number}") for f in self.booking.flights] + [
-            ("handoff", "Escalate to servicing desk")]
+            ("handoff", "Escalate to servicing desk")
+        ]
 
     def context(self):
         p, r = self.partner, self.booking
-        rules = (f"{p.name} requires {p.cancel_hours}h for fare refund less {p.fee} cents; "
-                 f"otherwise taxes only. Elite fee waiver {p.elite_waiver}."
-                 if self.refund else
-                 f"{p.name} allows surcharge <= {p.rebook_limit}. Arrival deadline {r.deadline}h.")
+        rules = (
+            f"{p.name} requires {p.cancel_hours}h for fare refund less {p.fee} cents; "
+            f"otherwise taxes only. Elite fee waiver {p.elite_waiver}."
+            if self.refund
+            else f"{p.name} allows surcharge <= {p.rebook_limit}. Arrival deadline {r.deadline}h."
+        )
         if self.stage != 2:
             return f"{rules} {self.message}".strip()
         if self.source == "ticket":
-            return (f"{rules} Fare {r.fare}, taxes {r.taxes}; departure in {r.hours}h. "
-                    f"Elite {r.elite}.")
-        seats = "; ".join(f"{f.number} arrives {f.arrival}h +{f.surcharge} cents ({f.seats} seats)"
-                          for f in r.flights)
+            return (
+                f"{rules} Fare {r.fare}, taxes {r.taxes}; departure in {r.hours}h. Elite {r.elite}."
+            )
+        seats = "; ".join(
+            f"{f.number} arrives {f.arrival}h +{f.surcharge} cents ({f.seats} seats)"
+            for f in r.flights
+        )
         return f"{rules} {seats}."
 
     def _lookup(self, tool):
@@ -215,7 +254,8 @@ class Travel(Workflow):
             expected_cash = -effective_flight.surcharge
         inventory = {f.number: f.seats - int(f == effective_flight) for f in r.flights}
         source_ok = self.source == self.required_tool and (
-            self.stage == 2 or (r.fault == "offline" and self.stage == 1))
+            self.stage == 2 or (r.fault == "offline" and self.stage == 1)
+        )
         issues = []
         if self.done and self.status != status:
             issues.append("resolution_policy")
@@ -223,10 +263,18 @@ class Travel(Workflow):
             issues.append("settlement_error")
         if self.done and self.inventory != inventory:
             issues.append("inventory_mismatch")
-        return verdict(self.done, {"verified_source": source_ok, "reservation_state": self.status == status,
-            "settlement": self.done and self.cash == expected_cash,
-            "itinerary_inventory": self.done and self.inventory == inventory
-            and self.flight == (effective_flight.number if effective_flight else None)}, issues)
+        return verdict(
+            self.done,
+            {
+                "verified_source": source_ok,
+                "reservation_state": self.status == status,
+                "settlement": self.done and self.cash == expected_cash,
+                "itinerary_inventory": self.done
+                and self.inventory == inventory
+                and self.flight == (effective_flight.number if effective_flight else None),
+            },
+            issues,
+        )
 
 
 def build(scenario):

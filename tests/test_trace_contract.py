@@ -72,8 +72,15 @@ def test_curated_rows_retain_all_contributing_policies():
 
 
 def test_imported_record_survives_cli_replay_and_split_checks(tmp_path):
-    record = {"opening": 12, "moves": [{"scan": 1, "units": 2}], "counted": 14,
-              "sample": 5, "defects": 0, "signed": True, "operator": "discard this field"}
+    record = {
+        "opening": 12,
+        "moves": [{"scan": 1, "units": 2}],
+        "counted": 14,
+        "sample": 5,
+        "defects": 0,
+        "signed": True,
+        "operator": "discard this field",
+    }
     raw, tasks, out = (tmp_path / name for name in ("raw.json", "tasks.json", "evaluation.json"))
     raw.write_text(json.dumps(record), encoding="utf-8")
     with pytest.raises(ValueError, match="overwrite"):
@@ -83,7 +90,7 @@ def test_imported_record_survives_cli_replay_and_split_checks(tmp_path):
     raw.unlink()
     assert "discard this field" not in tasks.read_text(encoding="utf-8")
     assert main(["evaluate", str(tasks), "--out", str(out)]) == 0
-    trace, = json.loads(out.read_text(encoding="utf-8"))["traces"]
+    (trace,) = json.loads(out.read_text(encoding="utf-8"))["traces"]
     assert trace["outcome"]["success"] and core.replay(trace)
     with pytest.raises(ValueError, match="record crosses splits"):
         manifest([trace["scenario"], core.record_scenario("industrial", "test", 0, record)])

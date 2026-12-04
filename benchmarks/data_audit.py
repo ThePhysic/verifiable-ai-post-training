@@ -1,10 +1,11 @@
 """Inspect source reuse and observable overlap on the frozen scenario manifest."""
+
 import argparse
-from collections import defaultdict
 import json
-from pathlib import Path
 import re
 import statistics
+from collections import defaultdict
+from pathlib import Path
 
 from verirl.core import DOMAINS, digest, replay, run_episode
 from verirl.data import validate_splits, write_json
@@ -12,8 +13,7 @@ from verirl.data import validate_splits, write_json
 
 def tokens(steps):
     text = " ".join(
-        " ".join([o["instruction"], o["context"], *sorted(o["actions"])])
-        for o in steps
+        " ".join([o["instruction"], o["context"], *sorted(o["actions"])]) for o in steps
     ).casefold()
     words = re.findall(r"[\w.-]+", text)
     return set(zip(words, words[1:], words[2:]))
@@ -49,15 +49,16 @@ def main():
         train = signals["train"]
         evals = signals["test"]
         nearest = [max(similarity(a[2], b[2]) for b in train) for a in evals]
-        results[domain] = {"source_groups": {k: sorted(v) for k, v in groups.items()},
-                           "solved_and_replayed": {k: len(v) for k, v in signals.items()},
-                           "test_paths_matching_train": sum(a[0] in {b[0] for b in train} for a in evals),
-                           "test_initial_states_matching_train": sum(a[1] in {b[1] for b in train} for a in evals),
-                           "test_median_nearest_train_trigram_jaccard": statistics.median(nearest),
-                           "test_max_nearest_train_trigram_jaccard": max(nearest)}
+        results[domain] = {
+            "source_groups": {k: sorted(v) for k, v in groups.items()},
+            "solved_and_replayed": {k: len(v) for k, v in signals.items()},
+            "test_paths_matching_train": sum(a[0] in {b[0] for b in train} for a in evals),
+            "test_initial_states_matching_train": sum(a[1] in {b[1] for b in train} for a in evals),
+            "test_median_nearest_train_trigram_jaccard": statistics.median(nearest),
+            "test_max_nearest_train_trigram_jaccard": max(nearest),
+        }
     write_json(args.out, {"manifest": digest(frozen), "domains": results})
 
 
 if __name__ == "__main__":
     main()
-

@@ -1,5 +1,7 @@
 # Qwen action-policy adapters
 
+[Project overview](../README.md) · [Results and limitations](../reports/training.md) · [Dataset card](dataset-card.md) · [Deployment](deployment.md)
+
 The adapters select an environment tool from a bounded menu. Each decision is one output token from Qwen2.5-0.5B-Instruct at revision `7ae557604adf67be50417f59c2c2f167def9a775`. The policy applies the model's chat template, computes the next-token logits for the letters assigned to available actions, then samples during reinforcement learning or takes the largest logit during evaluation. Illegal action tokens have zero probability. The interface measures action selection on public state, including error recovery. It does not evaluate unrestricted code generation, natural-language explanations or tool argument synthesis.
 
 ### Model and data

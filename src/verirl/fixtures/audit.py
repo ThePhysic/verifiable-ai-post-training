@@ -40,7 +40,18 @@ subprocess.run(run,input=job['cases'].encode(),check=True,timeout=5)
 
 @cache
 def evidence_key(contract, language, index):
-    return digest([2, contract, language, source(contract, language, index), IMAGE, DRIVER, CASES, oracle(contract)])
+    return digest(
+        [
+            2,
+            contract,
+            language,
+            source(contract, language, index),
+            IMAGE,
+            DRIVER,
+            CASES,
+            oracle(contract),
+        ]
+    )
 
 
 def lookup(table, contract, language, index):
@@ -48,7 +59,9 @@ def lookup(table, contract, language, index):
     key = evidence_key(contract, language, index)
     row = table.get(key, {})
     if row.get("digest") != digest([key, row.get("observations")]):
-        raise RuntimeError("Missing or damaged fixture evidence; rebuild with verirl.fixtures.audit")
+        raise RuntimeError(
+            "Missing or damaged fixture evidence; rebuild with verirl.fixtures.audit"
+        )
     try:
         values = json.loads(zlib.decompress(base64.b64decode(row["observations"], validate=True)))
     except (ValueError, zlib.error) as error:
@@ -70,14 +83,42 @@ def observations(contract, language, index):
 
 def container_command(container, script, *, interactive=False):
     return [
-        "docker", "run", "--rm", *(["-i"] if interactive else []), "--pull=never",
-        "--platform=linux/amd64", "--name", container,
-        "--network=none", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
-        "--user=65534:65534", "--cpus=1", "--memory=384m", "--memory-swap=384m",
-        "--pids-limit=48", "--ulimit", "fsize=2097152:2097152", "--ulimit", "cpu=15:15",
-        "--log-driver=none", "--tmpfs", "/work:rw,exec,nosuid,nodev,size=48m,uid=65534,gid=65534",
-        "-w", "/work", "-e", "TMPDIR=/work", "-e", "ASAN_OPTIONS=detect_leaks=0",
-        "--entrypoint", "python", IMAGE, "-I", "-c", script,
+        "docker",
+        "run",
+        "--rm",
+        *(["-i"] if interactive else []),
+        "--pull=never",
+        "--platform=linux/amd64",
+        "--name",
+        container,
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=48",
+        "--ulimit",
+        "fsize=2097152:2097152",
+        "--ulimit",
+        "cpu=15:15",
+        "--log-driver=none",
+        "--tmpfs",
+        "/work:rw,exec,nosuid,nodev,size=48m,uid=65534,gid=65534",
+        "-w",
+        "/work",
+        "-e",
+        "TMPDIR=/work",
+        "-e",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "--entrypoint",
+        "python",
+        IMAGE,
+        "-I",
+        "-c",
+        script,
     ]
 
 
@@ -85,13 +126,25 @@ def execute(spec):
     contract, language, index = spec
     container = "verirl-fixture-" + uuid.uuid4().hex
     command = container_command(container, DRIVER, interactive=True)
-    payload = {"language": language, "source": source(*spec),
-               "cases": "".join(f"{x} {k}\n" for x, k in CASES)}
+    payload = {
+        "language": language,
+        "source": source(*spec),
+        "cases": "".join(f"{x} {k}\n" for x, k in CASES),
+    }
     start = time.perf_counter()
     try:
-        result = subprocess.run(command, input=json.dumps(payload), check=False, capture_output=True, text=True, timeout=40)
+        result = subprocess.run(
+            command,
+            input=json.dumps(payload),
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=40,
+        )
     except subprocess.TimeoutExpired:
-        subprocess.run(["docker", "rm", "-f", container], check=False, capture_output=True, timeout=20)
+        subprocess.run(
+            ["docker", "rm", "-f", container], check=False, capture_output=True, timeout=20
+        )
         raise
     if result.returncode or result.stderr or len(result.stdout) > 8192:
         raise RuntimeError(f"Isolated audit failed for {spec}: {result.stderr[:2048]}")
@@ -101,14 +154,25 @@ def execute(spec):
     packed = base64.b64encode(zlib.compress(json.dumps(values).encode())).decode()
     key = evidence_key(*spec)
     row = {"observations": packed, "digest": digest([key, packed])}
-    return key, row, {"contract": contract, "language": language, "index": index,
-                      "passed": sum(a == b for a, b in zip(values, oracle(contract), strict=True)),
-                      "tests": len(CASES), "seconds": time.perf_counter() - start}
+    return (
+        key,
+        row,
+        {
+            "contract": contract,
+            "language": language,
+            "index": index,
+            "passed": sum(a == b for a, b in zip(values, oracle(contract), strict=True)),
+            "tests": len(CASES),
+            "seconds": time.perf_counter() - start,
+        },
+    )
 
 
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=path.parent, delete=False) as tmp:
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", newline="\n", dir=path.parent, delete=False
+    ) as tmp:
         json.dump(value, tmp, sort_keys=True, indent=2)
         tmp.write("\n")
     os.replace(tmp.name, path)
@@ -133,14 +197,24 @@ def main():
     # Every deliberately incorrect edit must be distinguished by at least one case.
     if any((r["passed"] == r["tests"]) != (r["index"] == 0) for r in checks):
         raise RuntimeError("Regression corpus did not distinguish the owned control edits")
-    info = subprocess.check_output(["docker", "version", "--format", "{{.Server.Version}}"], text=True).strip()
+    info = subprocess.check_output(
+        ["docker", "version", "--format", "{{.Server.Version}}"], text=True
+    ).strip()
     write_json(args.output, table)
-    write_json(args.report, {
-        "backend": "linux/amd64 Docker", "engine": info, "image": IMAGE, "workers": args.workers,
-        "catalog_digest": digest(table), "wall_seconds": elapsed, "candidates_per_second": len(checks)/elapsed,
-        "median_container_seconds": statistics.median(c["seconds"] for c in checks),
-        "sources": checks,
-    })
+    write_json(
+        args.report,
+        {
+            "backend": "linux/amd64 Docker",
+            "engine": info,
+            "image": IMAGE,
+            "workers": args.workers,
+            "catalog_digest": digest(table),
+            "wall_seconds": elapsed,
+            "candidates_per_second": len(checks) / elapsed,
+            "median_container_seconds": statistics.median(c["seconds"] for c in checks),
+            "sources": checks,
+        },
+    )
 
 
 if __name__ == "__main__":

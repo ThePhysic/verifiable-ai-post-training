@@ -18,8 +18,11 @@ def test_worker_completion_requires_submitted_policy(tmp_path):
     job = queue.submit(spec, "random")
     ticket = queue.claim("cpu")
     wrong = run_episode(spec)
-    for policy in (None, {"name": "reference", "model_version": None},
-                   {"name": "random", "model_version": "other"}):
+    for policy in (
+        None,
+        {"name": "reference", "model_version": None},
+        {"name": "random", "model_version": "other"},
+    ):
         if policy is not None:
             wrong["policy"] = policy
         with pytest.raises(ValueError, match="result policy"):
@@ -54,8 +57,9 @@ def test_http_collection_requires_versioned_identity(monkeypatch):
     client = HTTPPolicy("http://127.0.0.1:8080")
     obs = {"instruction": "choose", "context": "", "actions": ["a"]}
     response = {"action": 0, "model": "sft"}
-    monkeypatch.setattr(client.opener, "open",
-                        lambda *args, **kwargs: io.BytesIO(json.dumps(response).encode()))
+    monkeypatch.setattr(
+        client.opener, "open", lambda *args, **kwargs: io.BytesIO(json.dumps(response).encode())
+    )
     with pytest.raises(ValueError, match="version"):
         client(obs)
     response["model_version"] = "revision-1"

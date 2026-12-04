@@ -12,7 +12,7 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from .core import canonical, digest, replay, run_episode, validate_scenario
+from .core import Policy, canonical, digest, replay, run_episode, validate_scenario
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs(
@@ -182,17 +182,26 @@ class Queue:
 
 def execute(payload: dict) -> dict:
     name = payload["policy"]
+    policy: Policy | None
     if name == "random":
         rng = random.Random(digest(payload["scenario"]))
-        policy = lambda obs: rng.randrange(len(obs["actions"]))
+
+        def random_action(obs):
+            return rng.randrange(len(obs["actions"]))
+
+        policy = random_action
     elif name == "reference":
         policy = None
     else:
         from .learning.policy import load_policy
 
-        policy = load_policy(name)
-        if payload.get("model_version", policy.release_version) != policy.release_version:
+        registered_policy = load_policy(name)
+        if (
+            payload.get("model_version", registered_policy.release_version)
+            != registered_policy.release_version
+        ):
             raise RuntimeError("worker model differs from submitted release")
+        policy = registered_policy
     trace = run_episode(payload["scenario"], policy)
     trace["policy"] = {"name": name, "model_version": payload.get("model_version")}
     return trace

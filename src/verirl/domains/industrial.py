@@ -1,17 +1,19 @@
-﻿"""Compile synthetic inspection and inventory records into batch decisions."""
+"""Compile synthetic inspection and inventory records into batch decisions."""
 
 from dataclasses import dataclass
 from random import Random
 
-from verirl.core import digest, scenario as generated_scenario
+from verirl.core import digest
+from verirl.core import scenario as generated_scenario
 
 from ._workflow import Workflow, verdict
 
-
 # Defective-unit limit per 1000, inventory tolerance in units, repeated scan.
-PLANTS = {"train": (("West", 40, 1, False), ("East", 60, 2, True)),
-          "validation": (("Mesa", 30, 0, True),),
-          "test": (("Lake", 55, 0, True), ("Hill", 25, 3, False))}
+PLANTS = {
+    "train": (("West", 40, 1, False), ("East", 60, 2, True)),
+    "validation": (("Mesa", 30, 0, True),),
+    "test": (("Lake", 55, 0, True), ("Hill", 25, 3, False)),
+}
 
 
 def group(split, seed):
@@ -39,6 +41,7 @@ def compile_batch(record):
     Extra columns (including operator/customer fields) are intentionally dropped.
     Conflicting repeats and impossible counts make the source task invalid.
     """
+
     def integer(value):
         if type(value) is not int:
             raise ValueError("Expected an integer count")
@@ -51,10 +54,16 @@ def compile_batch(record):
     signed = record["signed"]
     events = tuple((integer(event["scan"]), integer(event["units"])) for event in record["moves"])
     unique = dict(events)
-    if (opening < 0 or counted < 0 or sample <= 0 or not 0 <= defects <= sample
-            or type(signed) is not bool or not events
-            or any(k < 0 or v != unique[k] for k, v in events)
-            or opening + sum(unique.values()) < 0):
+    if (
+        opening < 0
+        or counted < 0
+        or sample <= 0
+        or not 0 <= defects <= sample
+        or type(signed) is not bool
+        or not events
+        or any(k < 0 or v != unique[k] for k, v in events)
+        or opening + sum(unique.values()) < 0
+    ):
         raise ValueError("Invalid or contradictory batch records")
     return Batch(opening, events, counted, sample, defects, signed)
 
@@ -66,9 +75,14 @@ def source_records(split, seed):
     moves = [{"scan": 1, "units": received}, {"scan": 2, "units": -shipped}]
     if duplicate:
         moves.append(dict(moves[rng.randrange(2)]))
-    return {"opening": opening, "moves": moves, "counted": opening + received - shipped
-            + rng.choice((-4, -1, 0, 1, 4)), "sample": rng.choice((30, 50, 80)),
-            "defects": rng.randrange(5), "signed": rng.random() > .20}
+    return {
+        "opening": opening,
+        "moves": moves,
+        "counted": opening + received - shipped + rng.choice((-4, -1, 0, 1, 4)),
+        "sample": rng.choice((30, 50, 80)),
+        "defects": rng.randrange(5),
+        "signed": rng.random() > 0.20,
+    }
 
 
 def ledger_units(batch):
@@ -90,13 +104,17 @@ class Industrial(Workflow):
     def __init__(self, scenario, record):
         super().__init__(scenario)
         self.batch = compile_batch(record)
-        _, self.max_rate, self.tolerance, _ = PLANTS[self.split][self.seed % len(PLANTS[self.split])]
+        _, self.max_rate, self.tolerance, _ = PLANTS[self.split][
+            self.seed % len(PLANTS[self.split])
+        ]
         self.document = None
         self.posted = None
         self.status = "pending"
-        self.instruction = ("File a batch disposition with the inspection defects as evidence."
-                            if self.quality else
-                            "Reconcile a counted batch; record deduplicated book stock as evidence.")
+        self.instruction = (
+            "File a batch disposition with the inspection defects as evidence."
+            if self.quality
+            else "Reconcile a counted batch; record deduplicated book stock as evidence."
+        )
         self.message = ""
 
     @property
@@ -105,19 +123,28 @@ class Industrial(Workflow):
 
     def options(self):
         if self.stage == 0:
-            return [("qa", "Open inspection sheet"), ("ledger", "Open movement ledger"),
-                    ("summary", "Open production summary")]
+            return [
+                ("qa", "Open inspection sheet"),
+                ("ledger", "Open movement ledger"),
+                ("summary", "Open production summary"),
+            ]
         if self.stage == 1:
             center = self.batch.defects if self.quality else ledger_units(self.batch)
             # Offer nearby values without revealing which value is the center.
             # The correct position in the numeric range varies across records.
             start = max(0, center - Random(f"candidates:{self.split}:{self.seed}").randrange(3))
             return [(x, f"Record {x} units") for x in range(start, start + 3)] + [
-                ("back", "Select another record")]
-        codes = (("release", "Release batch"), ("hold", "Hold batch"), ("review", "Request signature")
-                 ) if self.quality else (
-                 ("balanced", "Close balanced"), ("adjust", "Book count adjustment"),
-                 ("investigate", "Open discrepancy investigation"))
+                ("back", "Select another record")
+            ]
+        codes = (
+            (("release", "Release batch"), ("hold", "Hold batch"), ("review", "Request signature"))
+            if self.quality
+            else (
+                ("balanced", "Close balanced"),
+                ("adjust", "Book count adjustment"),
+                ("investigate", "Open discrepancy investigation"),
+            )
+        )
         return list(codes) + [("back", "Recheck evidence")]
 
     def _summary(self):
@@ -130,9 +157,11 @@ class Industrial(Workflow):
         return "Production summary: shift completed; no inspection counts or ledger entries."
 
     def context(self):
-        sop = (f"Signed and <= {self.max_rate} defects/1000: release. Unsigned: request signature."
-               if self.quality else
-               f"Deduplicate scan IDs. Adjust differences up to {self.tolerance}; investigate larger ones.")
+        sop = (
+            f"Signed and <= {self.max_rate} defects/1000: release. Unsigned: request signature."
+            if self.quality
+            else f"Deduplicate scan IDs. Adjust differences up to {self.tolerance}; investigate larger ones."
+        )
         if self.document:
             return f"{sop} {self._summary()} {self.message}".strip()
         return f"Plant {self.group}. {sop} Select a source document."
@@ -175,9 +204,15 @@ class Industrial(Workflow):
             issues.append("missing_primary_evidence")
         if self.status != "pending" and self.status != expected:
             issues.append("incorrect_disposition")
-        return verdict(self.done, {"primary_record_used": source_ok,
-            "evidence_value": self.posted == evidence,
-            "workflow_state": self.status == expected}, issues)
+        return verdict(
+            self.done,
+            {
+                "primary_record_used": source_ok,
+                "evidence_value": self.posted == evidence,
+                "workflow_state": self.status == expected,
+            },
+            issues,
+        )
 
 
 def from_records(scenario, record):
@@ -196,13 +231,20 @@ def record_scenario(base, raw_record):
         raise ValueError("Incomplete or malformed operational record") from exc
     # The ledger treats transactions as an unordered multiset. Identical repeated
     # scans remain visible evidence but the caller's row order cannot change identity.
-    record = {"opening": batch.opening, "counted": batch.counted, "sample": batch.sample,
-              "defects": batch.defects, "signed": batch.signed, "moves": [
-                  {"scan": scan, "units": units} for scan, units in sorted(batch.movements)
-              ]}
+    record = {
+        "opening": batch.opening,
+        "counted": batch.counted,
+        "sample": batch.sample,
+        "defects": batch.defects,
+        "signed": batch.signed,
+        "moves": [{"scan": scan, "units": units} for scan, units in sorted(batch.movements)],
+    }
     fingerprint = digest(record)
-    return {**template, "id": f"{template['id']}/records/{fingerprint}",
-            "source": {"schema": "batch-v1", "sha256": fingerprint, "record": record}}
+    return {
+        **template,
+        "id": f"{template['id']}/records/{fingerprint}",
+        "source": {"schema": "batch-v1", "sha256": fingerprint, "record": record},
+    }
 
 
 def source_scenario(base, source):

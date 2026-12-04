@@ -23,24 +23,60 @@ class Contract:
 
 
 CONTRACTS = {
-    "reservation": Contract("Return 1 if a request x is between zero and capacity k inclusive, else 0.", (
-        ("x >= 0 && x <= k", "1", "0"), ("x >= 0 && x < k", "1", "0"),
-        ("x <= k", "1", "0"), ("x > 0 && x <= k", "1", "0"))),
-    "surplus": Contract("Return the positive surplus of supply x above quota k, else zero.", (
-        ("x > k", "x - k", "0"), ("x > k", "x", "0"),
-        ("x > k", "x - k", "k"), ("x > k", "x - k - 1", "0"))),
-    "quota": Contract("Return the smaller of demand x and quota k. Negative demand is an error, signaled by -1.", (
-        ("x < 0", "-1", "min(x,k)"), ("x <= 0", "-1", "min(x,k)"),
-        ("x < 0", "0", "min(x,k)"), ("x < 0", "-1", "min(x,k + 1)"))),
-    "shortage": Contract("Return the number of units missing from target k given signed balance x, floored at zero.", (
-        ("x < k", "k - x", "0"), ("x < k", "k", "0"),
-        ("x < k", "k - x", "x"), ("x < k", "k - x + 1", "0"))),
-    "tolerance": Contract("Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0.", (
-        ("x >= -k && x <= k", "1", "0"), ("x > -k && x < k", "1", "0"),
-        ("x <= k", "1", "0"), ("x >= -k", "1", "0"))),
-    "packing": Contract("For a positive count x return the number of boxes of capacity k needed. Return zero for x <= 0.", (
-        ("x > 0", "(x + k - 1) / k", "0"), ("x > 0", "x / k", "0"),
-        ("x > 0", "(x + k) / k", "0"), ("x > 0", "(x + k - 1) / k", "1"))),
+    "reservation": Contract(
+        "Return 1 if a request x is between zero and capacity k inclusive, else 0.",
+        (
+            ("x >= 0 && x <= k", "1", "0"),
+            ("x >= 0 && x < k", "1", "0"),
+            ("x <= k", "1", "0"),
+            ("x > 0 && x <= k", "1", "0"),
+        ),
+    ),
+    "surplus": Contract(
+        "Return the positive surplus of supply x above quota k, else zero.",
+        (
+            ("x > k", "x - k", "0"),
+            ("x > k", "x", "0"),
+            ("x > k", "x - k", "k"),
+            ("x > k", "x - k - 1", "0"),
+        ),
+    ),
+    "quota": Contract(
+        "Return the smaller of demand x and quota k. Negative demand is an error, signaled by -1.",
+        (
+            ("x < 0", "-1", "min(x,k)"),
+            ("x <= 0", "-1", "min(x,k)"),
+            ("x < 0", "0", "min(x,k)"),
+            ("x < 0", "-1", "min(x,k + 1)"),
+        ),
+    ),
+    "shortage": Contract(
+        "Return the number of units missing from target k given signed balance x, floored at zero.",
+        (
+            ("x < k", "k - x", "0"),
+            ("x < k", "k", "0"),
+            ("x < k", "k - x", "x"),
+            ("x < k", "k - x + 1", "0"),
+        ),
+    ),
+    "tolerance": Contract(
+        "Return 1 if signed measurement x is within the inclusive interval [-k,k], else 0.",
+        (
+            ("x >= -k && x <= k", "1", "0"),
+            ("x > -k && x < k", "1", "0"),
+            ("x <= k", "1", "0"),
+            ("x >= -k", "1", "0"),
+        ),
+    ),
+    "packing": Contract(
+        "For a positive count x return the number of boxes of capacity k needed. Return zero for x <= 0.",
+        (
+            ("x > 0", "(x + k - 1) / k", "0"),
+            ("x > 0", "x / k", "0"),
+            ("x > 0", "(x + k) / k", "0"),
+            ("x > 0", "(x + k - 1) / k", "1"),
+        ),
+    ),
 }
 
 
@@ -65,7 +101,9 @@ def expected(contract, x, k):
 def edit(contract, language, index):
     condition, ok, other = CONTRACTS[contract].replacements[index]
     if language == "python":
-        return f"return {ok} if {condition} else {other}".replace("&&", "and").replace(" / ", " // ")
+        return f"return {ok} if {condition} else {other}".replace("&&", "and").replace(
+            " / ", " // "
+        )
     if language not in ("c", "cpp"):
         raise ValueError("Unknown language")
     return f"return ({condition}) ? {ok} : {other};"
@@ -92,7 +130,9 @@ def source(contract, language, index):
 
 
 def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
 
 
 @cache

@@ -17,9 +17,13 @@ def group(split, seed):
 
 @cache
 def regressions(contract, language, index):
-    return tuple(i for i, (actual, required) in enumerate(
-        zip(observations(contract, language, index), oracle(contract), strict=True)
-    ) if actual != required)
+    return tuple(
+        i
+        for i, (actual, required) in enumerate(
+            zip(observations(contract, language, index), oracle(contract), strict=True)
+        )
+        if actual != required
+    )
 
 
 class Episode:
@@ -55,8 +59,12 @@ class Episode:
         name, index = action
         if name == "edit":
             return "Stage " + edit(self.contract, self.language, index)
-        return {"test": "Run public regression", "revise": "Choose another edit", "keep": "Keep current revision",
-                "submit": "Submit current revision"}[name]
+        return {
+            "test": "Run public regression",
+            "revise": "Choose another edit",
+            "keep": "Keep current revision",
+            "submit": "Submit current revision",
+        }[name]
 
     def observe(self):
         x, k = CASES[self.case]
@@ -127,8 +135,12 @@ class Episode:
         if self.done and not self.submitted:
             violations.append("action_budget")
         success = all(checks.values())
-        return {"success": success, "reward": float(success) if self.submitted else 0.0,
-                "violations": violations, "components": checks}
+        return {
+            "success": success,
+            "reward": float(success) if self.submitted else 0.0,
+            "violations": violations,
+            "components": checks,
+        }
 
 
 def build(scenario):

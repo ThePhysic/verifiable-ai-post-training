@@ -2,3 +2,4 @@
 *.pt binary
 *.safetensors binary
 *.png binary
+*.pdf binary

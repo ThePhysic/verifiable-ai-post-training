@@ -1,7 +1,6 @@
-﻿from copy import deepcopy
-
 import json
 import math
+from copy import deepcopy
 
 import pytest
 
@@ -9,9 +8,13 @@ from verirl.domains import research
 
 
 def example():
-    return {"feature": {"op": "sum", "args": [{"lag": i} for i in (1, 2, 3)]},
-            "direction": "reversal", "folds": [[a, a, b] for a, b in research.FOLDS],
-            "fee_bp": 1, "hac_lags": 4}
+    return {
+        "feature": {"op": "sum", "args": [{"lag": i} for i in (1, 2, 3)]},
+        "direction": "reversal",
+        "folds": [[a, a, b] for a, b in research.FOLDS],
+        "fee_bp": 1,
+        "hac_lags": 4,
+    }
 
 
 def test_program_matches_independent_numeric_oracle():
@@ -40,27 +43,49 @@ def test_portable_roundoff_preserves_exact_positions_and_inputs():
     invalid = deepcopy(report)
     invalid["folds"][0]["threshold"] += 0.000001
     assert not research.audit(program, invalid, "train", 2)["success"]
-    assert not research.audit(program, dict(report, dataset_sha256="changed"), "train", 2)["success"]
+    assert not research.audit(program, dict(report, dataset_sha256="changed"), "train", 2)[
+        "success"
+    ]
 
 
 def test_research_run_preserves_program_on_conflicting_output(tmp_path, monkeypatch):
     path = tmp_path / "program.json"
     original = json.dumps(example())
     path.write_text(original, encoding="utf-8")
-    monkeypatch.setattr("sys.argv", ["research", "run", "--split", "train", "--seed", "2",
-                                    "--program", str(path), "--report", str(path)])
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "research",
+            "run",
+            "--split",
+            "train",
+            "--seed",
+            "2",
+            "--program",
+            str(path),
+            "--report",
+            str(path),
+        ],
+    )
     with pytest.raises(SystemExit) as failure:
         research.main()
     assert failure.value.code == 2
     assert path.read_text(encoding="utf-8") == original
 
 
-@pytest.mark.parametrize("field,value,reason", [
-    ("feature", {"lag": 0}, "program"), ("feature", {"op": "eval", "args": [1]}, "program"),
-    ("folds", [[180, 60, 241]], "program"), ("folds", [[60, 60, 120]], "benchmark_protocol"),
-    ("fee_bp", 0, "benchmark_protocol"), ("feature", {"lag": 2}, "hypothesis_alignment"),
-    ("direction", "momentum", "benchmark_protocol"), ("hac_lags", 0, "benchmark_protocol"),
-])
+@pytest.mark.parametrize(
+    "field,value,reason",
+    [
+        ("feature", {"lag": 0}, "program"),
+        ("feature", {"op": "eval", "args": [1]}, "program"),
+        ("folds", [[180, 60, 241]], "program"),
+        ("folds", [[60, 60, 120]], "benchmark_protocol"),
+        ("fee_bp", 0, "benchmark_protocol"),
+        ("feature", {"lag": 2}, "hypothesis_alignment"),
+        ("direction", "momentum", "benchmark_protocol"),
+        ("hac_lags", 0, "benchmark_protocol"),
+    ],
+)
 def test_program_protocol_attacks(field, value, reason):
     program = dict(example(), **{field: value})
     try:
@@ -70,6 +95,7 @@ def test_program_protocol_attacks(field, value, reason):
     verdict = research.audit(program, report, "train", 2)
     assert not verdict["success"]
     assert any(reason in msg for msg in verdict["violations"])
+
 
 def test_archive_matches_labeled_integrity_probes():
     from pathlib import Path

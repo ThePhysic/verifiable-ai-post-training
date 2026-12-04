@@ -70,8 +70,11 @@ def test_superficially_correct_edit_fails_independent_regressions():
 def test_missing_stale_and_corrupt_evidence_fail_closed():
     key = audit.evidence_key("packing", "c", 2)
     table = audit.load_table()
-    for bad in ({}, {key: table[audit.evidence_key("packing", "cpp", 2)]},
-                {key: dict(table[key], observations="edited")}):
+    for bad in (
+        {},
+        {key: table[audit.evidence_key("packing", "cpp", 2)]},
+        {key: dict(table[key], observations="edited")},
+    ):
         with pytest.raises(RuntimeError):
             audit.lookup(bad, "packing", "c", 2)
 

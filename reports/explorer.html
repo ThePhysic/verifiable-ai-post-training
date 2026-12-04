@@ -230,7 +230,7 @@ footer {
   }
 }
 </style></head><body>
-<header><div><h1>Post-training study explorer</h1><p id="study"></p><p id="provenance"></p></div></header>
+<header><div><h1>Post-training study explorer</h1><p id="study"></p><p>Replay recorded model decisions in four synthetic domains. Inspect task outcomes, tool responses, and verifier scores.</p><p id="provenance"></p></div></header>
 <main><section aria-label="Benchmark filters" class="filters"><label>Domain<select id="domain"></select></label><label>Task family<select id="family"></select></label></section>
 <div class="grid"><div><section><h2>Verified task success</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Successful</th><th>Rate</th><th>95% interval</th></tr></thead><tbody id="summary"></tbody></table></div><p class="detail">Wilson intervals over the selected held-out scenarios. Choose a model to inspect its run.</p></section>
 <section><h2>Training history</h2><div id="learning"></div></section></div>
@@ -490,6 +490,18 @@ $("provenance").append(
   document.createTextNode(" · "),
   link("Model registry", data.registry),
 );
+if (data.demo) {
+  $("provenance").append(
+    document.createTextNode(" · "),
+    link("Benchmark metrics", "./evidence/metrics.json"),
+    document.createTextNode(" · "),
+    link("Benchmark figure (PDF)", "./benchmark-summary.pdf"),
+    document.createTextNode(" · "),
+    link("Attribution", "./NOTICE.md"),
+    document.createTextNode(" · "),
+    link("Rights notice", "./LICENSE.txt"),
+  );
+}
 $("stamp").append(
   document.createTextNode("Base revision "),
   node("code", data.revision),

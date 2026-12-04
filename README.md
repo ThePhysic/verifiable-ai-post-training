@@ -1,58 +1,93 @@
-# Verifiable AI Post-Training & Reinforcement Learning Platform
+# VeriRL · Verifiable language-model post-training
 
-This repository connects open-weight language-model training to executable tasks in quantitative research, industrial operations, software correctness and travel servicing. Each model decision selects a tool with concrete arguments from a shuffled menu. The tool changes the simulation, and a verifier checks the outcome. The release includes a frozen benchmark, eight trained Qwen2.5-0.5B-Instruct LoRA adapters, their training records, and the decisions that produced each reported score.
+[![Verify](https://github.com/ThePhysic/verifiable-ai-post-training/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ThePhysic/verifiable-ai-post-training/actions/workflows/checks.yml)
+[![Python 3.11–3.12](https://img.shields.io/badge/Python-3.11%E2%80%933.12-3776AB)](pyproject.toml)
+[![PyTorch 2.6](https://img.shields.io/badge/PyTorch-2.6-EE4C2C)](experiments/requirements.txt)
 
-**Research result.** Supervised fine-tuning increased verified task completions from 9/96 for the prompted baseline to 28/96 and 23/96 across two training seeds. The incremental effect of preference optimization and online reinforcement learning changed direction across seeds. The strongest claim this study supports is improved bounded tool selection after supervised training on these synthetic workflows. [Research report](reports/training.md) · [Study protocol](experiments/protocol.json) · [Model card](docs/model-card.md)
+VeriRL tests how open-weight post-training changes tool use in quantitative research, industrial operations, defensive software correctness, and travel servicing. A model selects an action from the current tool menu, the simulator executes it, and a verifier checks the resulting state and evidence.
 
-| Policy | Quantitative /24 | Industrial /24 | Software /24 | Travel /24 | Overall /96 |
-|---|---:|---:|---:|---:|---:|
-| Original instruction model | 0 | 1 | 6 | 1 | 8 |
-| Guided prompt | 0 | 3 | 5 | 1 | 9 |
-| SFT, seed 7601 | 7 | 4 | 9 | 8 | 28 |
-| SFT → DPO, seed 7601 | 10 | 5 | 7 | 7 | 29 |
-| SFT → RLVR, seed 7601 | 9 | 3 | 6 | 8 | 26 |
-| SFT, seed 7602 | 6 | 3 | 3 | 11 | 23 |
-| SFT → DPO, seed 7602 | 9 | 2 | 0 | 8 | 19 |
-| SFT → RLVR, seed 7602 | 11 | 3 | 4 | 9 | 27 |
+**Supervised fine-tuning raised verified completions from 9/96 to 28/96 and 23/96 across two training seeds.** Direct preference optimization (DPO) and reinforcement learning from verifiable rewards (RLVR) showed inconsistent incremental gains. A fresh run reproduced all eight Qwen2.5-0.5B-Instruct adapters byte for byte and matched all 960 held-out decisions on the tested stack. [Research report](reports/training.md) · [Reproduction evidence](reports/reproduction.json)
 
-Every row uses the same 96 scenarios. Software was held out of training entirely. The other three domains hold out source groups. Shared workflow templates, small sample sizes and partial reuse of intermediate public states limit generalization. The report gives paired uncertainty estimates, the half-dataset and binary-reward ablations, failure analysis and measured compute. [Source and overlap audit](docs/dataset-card.md) · [Per-policy results](experiments/release/evaluation) · [Offline trajectory explorer](reports/explorer.html)
+**[Open the public trajectory explorer](https://thephysic.github.io/verifiable-ai-post-training/)** · [CPU quick start](#cpu-quick-start) · [Study and implementation map](#study-and-implementation-map)
 
-## Reproduce a verified outcome
+## Results on the frozen benchmark
 
-Use Python 3.11 or 3.12. From this checkout, activate a fresh virtual environment and run the following commands. These checks use the bundled fixture evidence and run on CPU.
+| Policy | Seed 7601 | Seed 7602 |
+|---|---:|---:|
+| Original instruction model | 8/96 | Same baseline |
+| Guided prompt | 9/96 | Same baseline |
+| Supervised fine-tuning (SFT) | **28/96** | **23/96** |
+| SFT + DPO | 29/96 | 19/96 |
+| SFT + RLVR | 26/96 | 27/96 |
+
+The paired SFT gains were **+19.8** and **+14.6 percentage points**. The paired intervals for DPO and RLVR crossed zero relative to their SFT parents. The study measures bounded action selection on synthetic workflows with shared templates. Quantitative, industrial, and travel evaluations hold out source groups. Software correctness was held out of all training. [Domain results, ablations, and limitations](reports/training.md#held-out-outcomes)
+
+![Two-panel benchmark figure showing higher SFT success rates and paired DPO and RLVR intervals crossing zero.](reports/benchmark-summary.png)
+
+The left panel shows 95% Wilson intervals for success. The right panel shows paired 95% bootstrap intervals conditional on the benchmark's source groups. [Vector PDF](reports/benchmark-summary.pdf) · [Recorded metrics](experiments/release/metrics.json) · [Figure source](experiments/plot.py)
+
+## Inspect a recorded decision
+
+Compare all ten evaluated policies, filter by domain or task family, and open a success or failure to inspect its tool responses and verifier scores. Every displayed path was reconstructed from recorded actions and the frozen environment.
+
+[![Explorer screenshot showing the model comparison, a training curve, and a recorded travel episode](reports/explorer-overview.png)](https://thephysic.github.io/verifiable-ai-post-training/)
+
+[Public demo](https://thephysic.github.io/verifiable-ai-post-training/) · [Expanded episode screenshot](reports/explorer-episode.png) · [Offline HTML](reports/explorer.html) · [Explorer guide](docs/explorer.md)
+
+## CPU quick start
+
+Activate a Python 3.11 or 3.12 virtual environment and run these commands from the checkout. The CPU install needs no Docker, accelerator, or model weights.
 
 ```sh
 python -m pip install .
-verirl domains
 verirl run travel --split validation --seed 7 --out travel-trace.json
 verirl replay travel-trace.json
 python -m verirl.learning.audit
 ```
 
-The first run uses a privileged reference demonstrator. Replay reconstructs public observations and the verdict. The release audit replays the **recorded model actions** and checks artifact provenance. To actually run a trained model, install the learning dependencies, download or cache the pinned base weights, and select an adapter. The two commands below execute a fresh model trajectory and start a loopback inference service, respectively.
+`verirl run` executes the reference policy in the simulator. `verirl replay` checks that trace and prints `{"valid": true}`. The release audit replays recorded model choices, checks derived results, and prints the summary below.
 
-```sh
-python -m pip install '.[learning]'
-verirl run travel --split validation --seed 7 --policy sft
-verirl serve --policy sft --device auto
+```json
+{
+  "evaluation_episodes": 960,
+  "sample_traces": 76,
+  "online_trajectories": 384
+}
 ```
 
-To reproduce training, follow the model card's commands for freezing, preparing, training, evaluating and reporting into a fresh study directory. The original benchmark and protocol were committed at `378d58b` before training. The base weights are available from the upstream model repository. Checkpoint hashes, model identity and per-run configurations live alongside the release. [Model card and reproduction](docs/model-card.md) · [Registry](experiments/release/registry.json) · [Serving guide](docs/deployment.md)
+**Fresh model inference** loads the pinned Qwen weights and makes new decisions on the current environment. On a CPU host, run the following from the checkout.
 
-## Follow a domain from input to evidence
+```sh
+python -m pip install ".[learning]"
+verirl run travel --split validation --seed 7 --policy sft
+```
 
-| Domain | What to inspect |
+[Training and reproduction](docs/model-card.md#reproduce-the-study) · [Model registry](experiments/release/registry.json) · [HTTP deployment](docs/deployment.md)
+
+## Architecture and original work
+
+```mermaid
+flowchart LR
+    A[Records and seeded tasks] --> B[Simulators and verifiers]
+    B --> C[Public tool trajectories]
+    C --> D[SFT, DPO, and online RLVR]
+    B -->|Verified rewards| D
+    D --> E[Frozen evaluation and adapter registry]
+    E --> F[Explorer and inference service]
+```
+
+- **Executable tasks and verifiers.** Four domain modules test numerical evidence, constraints, and final state through a shared scenario, observation, and replay interface. [Environment API](docs/platform.md) · [Domain design](docs/domains.md)
+- **Post-training from execution.** The study derives demonstrations and counterfactual preferences from verified paths and uses terminal outcomes for online multi-turn updates. [Training implementation](src/verirl/learning/study.py) · [Model card](docs/model-card.md)
+- **Auditable execution.** The release auditor regenerates study inputs and metrics. The project includes lease-fenced workers, a versioned HTTP action service, and isolated verification of controlled Python and C/C++ fixtures. [Audit implementation](src/verirl/learning/audit.py) · [Worker evidence](reports/infrastructure.json) · [Serving measurements](reports/serving.md)
+
+Previous portfolio work informed replay, worker isolation, adapter integration, and state accounting. The repository records the reuse decisions and credits upstream Qwen, PyTorch, Transformers, and PEFT. [Reuse assessment](docs/domains.md#portfolio-source-assessment) · [Attribution](NOTICE.md) · [Rights and upstream licensing](LICENSE)
+
+## Study and implementation map
+
+| If you want to… | Start here |
 |---|---|
-| Quantitative research | Follow a mean-reversion hypothesis through lag construction, three walk-forward folds, turnover costs and a HAC interval. The separate research-program interface lets a researcher submit a numerical specification and audit the reported finding. [Protocol and example](docs/domains.md) |
-| Industrial operations | Compile raw inspection sheets and movement records into executable batch disposition and reconciliation tasks. Inspect source selection, duplicate scanner events, evidence values and independent state checks. [Record compiler and worked example](docs/domains.md) |
-| Defensive software verification | Inspect the owned Python, C and C++ edit catalog, isolated Linux audit, sanitizer configuration, hidden-oracle checks, throughput and reset measurements. Two fresh executions of the catalog produced the same evidence digest. [Software verification](docs/software-correctness.md) |
-| Travel intelligence | Trace policy-specific refunds and rebooking against simulated reservation, inventory and ledger state. Compare how the same request resolves under different partner rules, including tool failure and escalation. [Partner example](docs/domains.md) · [Serving measurements](experiments/release/service-benchmark.json) |
-
-## Platform and engineering evidence
-
-- Explore trajectory steps, choices, scores and learning curves locally by opening the downloaded HTML report. The report is self-contained and uses measured release artifacts. [Explorer guide](docs/explorer.md)
-- Inspect the interface between environment state, model execution, independent verification, training data, adapters and inference. Add a trusted domain to the registry by running `python examples/extend.py`. [Architecture and interfaces](docs/platform.md) · [Runnable extension](examples/extend.py)
-- Submit durable jobs, run workers locally or through the coordinator, or reproduce a worker-loss recovery. The benchmark records final-state verification and rejects a stale worker's result. [Execution measurements](reports/infrastructure.json)
-- Run `python -m pip install '.[dev]'` and `python -m pytest -q` for the local test suite. CI additionally runs linting, formatting checks, type checking, release replay and an installed-package smoke test. [CI workflow](.github/workflows/checks.yml)
-
-The implementation was informed by five existing portfolio projects. Their domain, isolation and training decisions are documented with inspected revisions. The fine-tuning project at `eee7a4a6bedcbe3a3b092e1b8ec72207e42e52d7` supplied a compatible cached checkpoint and CUDA environment for the measured study. Its PEFT training and Transformers adapter loader informed the model integration here. The new constrained policy, verifier-based training objectives and public action service are independently installable. The remaining reuse decisions and earlier unstable PPO results are documented in the domain and software reports. [Domain reuse assessment](docs/domains.md) · [Defensive infrastructure assessment](docs/software-correctness.md)
+| Evaluate the conclusions | [Technical report](reports/training.md), [frozen protocol](experiments/protocol.json), [derived metrics](experiments/release/metrics.json) |
+| Inspect the data and splits | [Dataset card](docs/dataset-card.md), [overlap audit](experiments/release/overlap.json), [frozen manifest](experiments/release/manifest.json) |
+| Follow a task from input to verdict | [Mean reversion, industrial records, and travel](docs/domains.md), [defensive software verification](docs/software-correctness.md), [domain source](src/verirl/domains) |
+| Reproduce or deploy a model | [Model card](docs/model-card.md), [reproduction comparison](benchmarks/reproduction.py), [serving guide](docs/deployment.md) |
+| Extend or maintain the platform | [Architecture and CLI](docs/platform.md), [runnable domain extension](examples/extend.py), [CI checks](.github/workflows/checks.yml) |

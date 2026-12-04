@@ -1,4 +1,5 @@
 """Independently replay published model decisions and verify release provenance on CPU."""
+
 from pathlib import Path
 
 from verirl.core import make_episode
@@ -19,7 +20,9 @@ def audit(root, protocol=Path("experiments/protocol.json")):
     verify_data(root, manifest, cfg)
     if model_registry(root, cfg, manifest) != registry:
         raise ValueError("Registry differs from the protocol and recorded training runs")
-    train = {r["id"]: r for r in manifest["splits"]["train"] if r["domain"] in cfg["training_domains"]}
+    train = {
+        r["id"]: r for r in manifest["splits"]["train"] if r["domain"] in cfg["training_domains"]
+    }
     rows = {}
     samples = 0
     rollouts = 0
@@ -31,7 +34,10 @@ def audit(root, protocol=Path("experiments/protocol.json")):
                 for index in row["actions"]:
                     ep.step(index)
                 verdict = ep.verify()
-                if not ep.done or (verdict["success"], verdict["reward"]) != (row["success"], row["reward"]):
+                if not ep.done or (verdict["success"], verdict["reward"]) != (
+                    row["success"],
+                    row["reward"],
+                ):
                     raise ValueError("Online rollout reward is not reproducible")
                 rollouts += 1
         saved = read(root / model["evaluation"])
@@ -44,16 +50,23 @@ def audit(root, protocol=Path("experiments/protocol.json")):
     for filename, expected in reports(cfg, rows, digest(manifest)).items():
         if read(root / filename) != expected:
             raise ValueError(f"Reported results differ from observations: {filename}")
-    for filename, calculate in (("overlap.json", overlap_results), ("uniform.json", uniform_results)):
+    for filename, calculate in (
+        ("overlap.json", overlap_results),
+        ("uniform.json", uniform_results),
+    ):
         if (root / filename).exists() and read(root / filename) != calculate(root):
             raise ValueError(f"Supplementary study results differ from replay: {filename}")
-    return {"evaluation_episodes": sum(map(len, rows.values())), "sample_traces": samples,
-            "online_trajectories": rollouts}
+    return {
+        "evaluation_episodes": sum(map(len, rows.values())),
+        "sample_traces": samples,
+        "online_trajectories": rollouts,
+    }
 
 
 if __name__ == "__main__":
     import argparse
     import json
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, default=Path("experiments/release"))
     parser.add_argument("--protocol", type=Path, default=Path("experiments/protocol.json"))

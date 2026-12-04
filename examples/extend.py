@@ -1,4 +1,5 @@
 """Run a user-defined domain through the existing registry and trajectory runtime."""
+
 from verirl.core import register, replay, run_episode, scenario
 
 LIMITS = {"train": (10, 15), "validation": (12, 18), "test": (14, 22)}
@@ -21,9 +22,11 @@ class Parcel:
         self.done = False
 
     def observe(self):
-        return {"instruction": "Choose the smallest container that fits, or hold the parcel.",
-                "context": f"Parcel weighs {self.weight} kg.",
-                "actions": [f"Use {capacity} kg bin" for capacity in self.capacities] + ["Hold"]}
+        return {
+            "instruction": "Choose the smallest container that fits, or hold the parcel.",
+            "context": f"Parcel weighs {self.weight} kg.",
+            "actions": [f"Use {capacity} kg bin" for capacity in self.capacities] + ["Hold"],
+        }
 
     def step(self, index):
         if self.done or type(index) is not int or not 0 <= index <= 2:
@@ -37,8 +40,12 @@ class Parcel:
     def verify(self):
         eligible = [c for c in self.capacities if c >= self.weight]
         correct = self.done and self.selected == min(eligible, default=None)
-        return {"success": correct, "reward": float(correct), "components": {"route": float(correct)},
-                "violations": [] if correct else ["routing"]}
+        return {
+            "success": correct,
+            "reward": float(correct),
+            "components": {"route": float(correct)},
+            "violations": [] if correct else ["routing"],
+        }
 
 
 build = Parcel
@@ -49,4 +56,3 @@ if __name__ == "__main__":
     trace = run_episode(scenario("parcel", "validation", 16))
     assert replay(trace)
     print(trace["steps"], trace["outcome"])
-

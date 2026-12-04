@@ -1,4 +1,5 @@
 """HTTP lease transport for trusted workers over a private tunnel."""
+
 from __future__ import annotations
 
 import hmac
@@ -6,8 +7,8 @@ import json
 from http.server import ThreadingHTTPServer
 from urllib.request import Request, build_opener
 
-from .serving import JsonHandler
 from .client import FixedEndpoint
+from .serving import JsonHandler
 
 
 def handler(queue, token: str):
@@ -32,6 +33,7 @@ def handler(queue, token: str):
                 self.respond(200, result)
             except (KeyError, TypeError, ValueError):
                 self.respond(400, {"error": "invalid request"})
+
     return Handler
 
 
@@ -46,7 +48,8 @@ class RemoteQueue:
 
         parsed = urlsplit(url)
         if parsed.scheme != "https" and not (
-                parsed.scheme == "http" and parsed.hostname in ("127.0.0.1", "localhost", "::1")):
+            parsed.scheme == "http" and parsed.hostname in ("127.0.0.1", "localhost", "::1")
+        ):
             raise ValueError("use HTTPS or a loopback tunnel")
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
             raise ValueError("worker endpoint must omit credentials, query and fragment")
@@ -56,9 +59,11 @@ class RemoteQueue:
         self.opener = build_opener(FixedEndpoint())
 
     def call(self, path, payload):
-        request = Request(self.url + path, data=json.dumps(payload).encode(),
-                          headers={"Authorization": "Bearer " + self.token,
-                                   "Content-Type": "application/json"})
+        request = Request(
+            self.url + path,
+            data=json.dumps(payload).encode(),
+            headers={"Authorization": "Bearer " + self.token, "Content-Type": "application/json"},
+        )
         with self.opener.open(request, timeout=30) as response:
             return json.load(response)
 
@@ -67,4 +72,3 @@ class RemoteQueue:
 
     def finish(self, job, lease, result, error):
         return self.call("/finish", {"job": job, "lease": lease, "result": result, "error": error})
-

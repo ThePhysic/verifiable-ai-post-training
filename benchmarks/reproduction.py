@@ -1,4 +1,5 @@
 """Compare independently produced checkpoints, decisions and outcomes for one protocol."""
+
 import argparse
 import hashlib
 import json
@@ -27,8 +28,22 @@ def compare(reference, repeat, protocol):
     if registry != rerun:
         raise ValueError("Registry or checkpoint file hashes differ")
     policies = {}
-    decision_fields = ("id", "domain", "split", "seed", "version", "family", "group", "actions",
-                       "success", "reward", "violations", "components", "tokens", "termination")
+    decision_fields = (
+        "id",
+        "domain",
+        "split",
+        "seed",
+        "version",
+        "family",
+        "group",
+        "actions",
+        "success",
+        "reward",
+        "violations",
+        "components",
+        "tokens",
+        "termination",
+    )
     for name, entry in registry["variants"].items():
         pair = []
         for root in (reference, repeat):
@@ -36,8 +51,11 @@ def compare(reference, repeat, protocol):
             pair.append([{k: row[k] for k in decision_fields} for row in rows])
         if digest(pair[0]) != digest(pair[1]):
             raise ValueError(f"Held-out actions or outcomes differ: {name}")
-        result = {"episodes": len(pair[0]), "successes": sum(r["success"] for r in pair[0]),
-                  "decisions_sha256": digest(pair[0])}
+        result = {
+            "episodes": len(pair[0]),
+            "successes": sum(r["success"] for r in pair[0]),
+            "decisions_sha256": digest(pair[0]),
+        }
         if "adapter" in entry:
             model = Path(entry["adapter"]) / "adapter_model.safetensors"
             a, b = ((root / model).read_bytes() for root in (reference, repeat))
@@ -52,8 +70,12 @@ def compare(reference, repeat, protocol):
                     raise ValueError(f"Online decisions differ: {name}")
                 result["rollouts_sha256"] = digest(before)
         policies[name] = result
-    return {"upstream_revision": registry["revision"], "inputs": inputs,
-            "audit_counts": reports[0], "policies": policies}
+    return {
+        "upstream_revision": registry["revision"],
+        "inputs": inputs,
+        "audit_counts": reports[0],
+        "policies": policies,
+    }
 
 
 if __name__ == "__main__":

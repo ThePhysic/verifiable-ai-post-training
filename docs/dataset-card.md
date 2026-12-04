@@ -1,5 +1,7 @@
 # Synthetic execution datasets, version 1
 
+[Project overview](../README.md) · [Frozen protocol](../experiments/protocol.json) · [Model card](model-card.md) · [Results and limitations](../reports/training.md)
+
 The release contains seeded market returns, simulated manufacturing records, synthetic travel reservations and bounded software arithmetic fixtures. Every record and fixture was generated or authored for this project. There are no customer conversations, external financial observations, live credentials, real bookings, industrial control streams or teacher API outputs in this study. The industrial compiler projects a fixed list of fields, discards extras such as identifiers and rejects inconsistent transaction repeats. Travel adapters receive only their scenario's partner rules and public booking evidence.
 
 ## Population and assignment

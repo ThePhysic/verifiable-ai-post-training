@@ -1,5 +1,7 @@
 # Does verified execution feedback improve tool selection?
 
+[Project overview](../README.md) · [Public trajectory explorer](https://thephysic.github.io/verifiable-ai-post-training/) · [Model card](../docs/model-card.md) · [Dataset card](../docs/dataset-card.md)
+
 An independent local rerun from release commit `bb04ecc` regenerated the frozen inputs, retrained all eight adapters from the pinned base on the same RTX 4060, and ran all ten policies on the held-out scenarios. The adapter weight files matched byte for byte. All 960 action sequences, verdicts and input-token counts matched, as did the 384 sampled online training trajectories. This establishes repeatability on the tested hardware and software stack. The comparison excludes execution times. To compare two completed study directories, run `python benchmarks/reproduction.py experiments/release reproduced`. [Comparison digests and counts](reproduction.json)
 
 Supervised fine-tuning improved verified completion on this synthetic benchmark at both training seeds. The original model solved 8 of 96 frozen tasks. Adding guidance to the original prompt yielded 9 successes. Training rank-4 LoRA adapters on verified demonstrations yielded 28 and 23 successes. Additional DPO or online reinforcement learning produced different behaviors across domains and seeds. Neither follow-up method yielded a consistent aggregate gain over its SFT starting point.
@@ -30,6 +32,8 @@ Each domain cell counts verified successes out of 24. The final column shows a 9
 | SFT + binary RLVR | 7601 | 10 | 3 | 9 | 8 | 30 | 22.9–41.1% |
 
 ![Verified success rates with Wilson intervals for the first seed](training-endpoints.png)
+
+[Both-seed benchmark and paired-effect figure (PDF)](benchmark-summary.pdf)
 
 A separate, descriptive uniform-action policy solved 115 of 1,536 rollouts across the same 96 tasks, or 7.5%. Each task received 16 seeded draws. The sample size for the model comparisons remains 96 tasks. One uniformly chosen action per step can solve some of these bounded-menu simulations by chance. [Uniform baseline](../experiments/release/uniform.json)
 
@@ -78,4 +82,4 @@ python -m verirl.learning.study report
 python experiments/plot.py
 ```
 
-Install matplotlib to regenerate the figures. The model card gives the commands for an independent output directory and the training dependencies. [Pinned base checkpoint file digests](../experiments/base-checkpoint.json) · [Training and evaluation instructions](../docs/model-card.md)
+Install the figure dependencies with `python -m pip install ".[figures]"`. The model card gives the commands for an independent output directory and the training dependencies. [Pinned base checkpoint file digests](../experiments/base-checkpoint.json) · [Training and evaluation instructions](../docs/model-card.md)

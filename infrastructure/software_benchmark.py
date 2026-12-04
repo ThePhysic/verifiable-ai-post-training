@@ -31,8 +31,10 @@ print(json.dumps(dict(uid=os.getuid(),caps=int(status['CapEff'],16),
 
 def quantiles(values):
     return {
-        "n": len(values), "unit": "seconds", "median": statistics.median(values),
-        "p95": sorted(values)[math.ceil(.95 * len(values)) - 1],
+        "n": len(values),
+        "unit": "seconds",
+        "median": statistics.median(values),
+        "p95": sorted(values)[math.ceil(0.95 * len(values)) - 1],
     }
 
 
@@ -48,16 +50,23 @@ def main():
         try:
             raw = subprocess.check_output(container_command(name, PROBE), timeout=30, text=True)
         except subprocess.TimeoutExpired:
-            subprocess.run(["docker", "rm", "-f", name], check=False, capture_output=True, timeout=20)
+            subprocess.run(
+                ["docker", "rm", "-f", name], check=False, capture_output=True, timeout=20
+            )
             raise
         durations.append(time.perf_counter() - start)
         constrained = json.loads(raw)
         quota, period = map(int, constrained["cpu"].split())
         if not (
-            constrained["uid"] == 65534 and constrained["caps"] == 0
-            and constrained["no_new_privileges"] == 1 and constrained["seccomp"] == 2
-            and constrained["interfaces"] == ["lo"] and constrained["fresh"] and constrained["root_readonly"]
-            and int(constrained["pids"]) == 48 and int(constrained["memory"]) == 384 * 1024**2
+            constrained["uid"] == 65534
+            and constrained["caps"] == 0
+            and constrained["no_new_privileges"] == 1
+            and constrained["seccomp"] == 2
+            and constrained["interfaces"] == ["lo"]
+            and constrained["fresh"]
+            and constrained["root_readonly"]
+            and int(constrained["pids"]) == 48
+            and int(constrained["memory"]) == 384 * 1024**2
             and quota == period
         ):
             raise RuntimeError(f"Unexpected execution profile: {constrained}")
@@ -73,11 +82,18 @@ def main():
         if not episode.verify()["success"]:
             raise RuntimeError("Unexpected replay result")
         replays.append(time.perf_counter() - start)
-    write_json(args.report, {
-        "image": IMAGE, "python": platform.python_version(), "host": platform.system(),
-        "observed_container_profile": constrained, "fresh_container_and_probe": quantiles(durations),
-        "cached_episode_initialization": quantiles(resets), "cached_reference_replay": quantiles(replays),
-    })
+    write_json(
+        args.report,
+        {
+            "image": IMAGE,
+            "python": platform.python_version(),
+            "host": platform.system(),
+            "observed_container_profile": constrained,
+            "fresh_container_and_probe": quantiles(durations),
+            "cached_episode_initialization": quantiles(resets),
+            "cached_reference_replay": quantiles(replays),
+        },
+    )
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-﻿from dataclasses import replace
+from dataclasses import replace
 
 import pytest
 
@@ -51,7 +51,10 @@ def test_quant_backtest_against_analytical_fixture():
 
 def test_quant_verifier_checks_method_even_when_conclusion_matches():
     spec = scenario("quant", "train", 3)
-    for method, issue in (("Run gross of fees", "fees_omitted"), ("Fit on all dates", "temporal_leakage")):
+    for method, issue in (
+        ("Run gross of fees", "fees_omitted"),
+        ("Fit on all dates", "temporal_leakage"),
+    ):
         episode = make_episode(spec)
         episode.step(episode.reference())
         act(episode, method)
@@ -69,8 +72,15 @@ def test_quant_verifier_checks_method_even_when_conclusion_matches():
 
 
 def record():
-    return {"opening": 50, "moves": [{"scan": 1, "units": 7}, {"scan": 1, "units": 7}],
-            "sample": 50, "defects": 2, "counted": 58, "signed": True, "operator": "private-name"}
+    return {
+        "opening": 50,
+        "moves": [{"scan": 1, "units": 7}, {"scan": 1, "units": 7}],
+        "sample": 50,
+        "defects": 2,
+        "counted": 58,
+        "signed": True,
+        "operator": "private-name",
+    }
 
 
 @pytest.mark.parametrize("seed,expected", [(0, "release"), (2, "adjust")])
@@ -130,7 +140,9 @@ def test_partner_terms_applied_to_identical_request():
 
 
 def test_fee_is_capped_at_fare_and_duplicate_refund_choices_are_removed():
-    booking = replace(travel.request("train", 0), hours=100, elite=False, fault="ok", fare=100, taxes=50)
+    booking = replace(
+        travel.request("train", 0), hours=100, elite=False, fault="ok", fare=100, taxes=50
+    )
     episode = travel.Travel(scenario("travel", "train", 0), travel.PARTNERS["train"][0], booking)
     act(episode, "Read ticket and payment")
     actions = episode.observe()["actions"]
@@ -145,7 +157,11 @@ def test_provider_inventory_ids_are_independent_of_actions_and_immutable():
     flights.clear()
     episode = travel.Travel(scenario("travel", "train", 2), travel.PARTNERS["train"][0], booking)
     assert finish(episode)["success"]
-    assert (episode.status, episode.flight, episode.inventory) == ("rebooked", "handoff", {"handoff": 0})
+    assert (episode.status, episode.flight, episode.inventory) == (
+        "rebooked",
+        "handoff",
+        {"handoff": 0},
+    )
     with pytest.raises(ValueError, match="distinct"):
         replace(booking, flights=booking.flights * 2)
     with pytest.raises(ValueError):
@@ -155,8 +171,11 @@ def test_provider_inventory_ids_are_independent_of_actions_and_immutable():
 @pytest.mark.parametrize("fault", ["transient", "offline"])
 def test_inventory_recovery_and_failure(fault):
     spec = scenario("travel", "train", 2)
-    flights = (travel.Flight("X1", 15, 900, 0), travel.Flight("Y2", 16, 3400, 1),
-               travel.Flight("Z3", 19, 1500, 3))
+    flights = (
+        travel.Flight("X1", 15, 900, 0),
+        travel.Flight("Y2", 16, 3400, 1),
+        travel.Flight("Z3", 19, 1500, 3),
+    )
     booking = replace(travel.request("train", 2), flights=flights, deadline=17, fault=fault)
     episode = travel.Travel(spec, travel.PARTNERS["train"][0], booking)
     act(episode, "Query replacement seats")
@@ -179,4 +198,7 @@ def test_travel_rejects_infeasible_commit_and_unsupported_handoff():
         act(episode, "Query replacement seats")
         act(episode, decision)
         assert not episode.verify()["success"]
-        assert "resolution_policy" in episode.verify()["violations"] or "inventory_mismatch" in episode.verify()["violations"]
+        assert (
+            "resolution_policy" in episode.verify()["violations"]
+            or "inventory_mismatch" in episode.verify()["violations"]
+        )

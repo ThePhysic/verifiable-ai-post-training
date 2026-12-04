@@ -13,7 +13,6 @@ from statistics import fmean, median
 
 from . import quant
 
-
 FOLDS = ((61, 121), (121, 181), (181, 241))
 
 
@@ -39,8 +38,10 @@ def _compile(node, depth=0):
         raise ValueError("Difference needs two operands")
     children = [_compile(v, depth + 1) for v in args]
     combine = {"sum": sum, "difference": lambda x: x[0] - x[1], "mean": fmean}[node["op"]]
-    return (lambda series, t: combine([f(series, t) for f, _ in children]),
-            max(lag for _, lag in children))
+    return (
+        lambda series, t: combine([f(series, t) for f, _ in children]),
+        max(lag for _, lag in children),
+    )
 
 
 def _sha(value):
@@ -52,7 +53,11 @@ def execute(program, split, seed):
     """Execute a submitted program on a synthetic market and return its evidence."""
     series, _ = quant.market(split, seed)
     if not isinstance(program, dict) or set(program) != {
-        "feature", "direction", "folds", "fee_bp", "hac_lags"
+        "feature",
+        "direction",
+        "folds",
+        "fee_bp",
+        "hac_lags",
     }:
         raise ValueError("Expected feature, direction, folds, fee_bp and hac_lags")
     feature, warmup = _compile(program["feature"])
@@ -70,7 +75,9 @@ def execute(program, split, seed):
     sign = -1 if direction == "reversal" else 1
     for fold in folds:
         if not isinstance(fold, list) or len(fold) != 3 or any(type(x) is not int for x in fold):
-            raise ValueError("A fold is [exclusive calibration end, first evaluation, exclusive end]")
+            raise ValueError(
+                "A fold is [exclusive calibration end, first evaluation, exclusive end]"
+            )
         fit_end, start, end = fold
         if not (warmup < fit_end <= start < end <= len(series)) or start < last_end:
             raise ValueError("Invalid chronology, overlap or empty calibration")
@@ -85,8 +92,16 @@ def execute(program, split, seed):
             holdings = target
         pnl[-1] -= abs(holdings) * fee
         scores.extend(pnl)
-        evidence.append({"start": start, "end": end, "fit_end": fit_end, "threshold": threshold,
-                         "positions": positions, "mean_bp": fmean(pnl)})
+        evidence.append(
+            {
+                "start": start,
+                "end": end,
+                "fit_end": fit_end,
+                "threshold": threshold,
+                "positions": positions,
+                "mean_bp": fmean(pnl),
+            }
+        )
         last_end = end
     n = len(scores)
     if n <= lag + 1:
@@ -95,13 +110,21 @@ def execute(program, split, seed):
     residual = [p - avg for p in scores]
     variance = fmean(x * x for x in residual)
     for k in range(1, lag + 1):
-        variance += 2 * (1 - k / (lag + 1)) * sum(
-            residual[i] * residual[i-k] for i in range(k, n)) / n
+        variance += (
+            2 * (1 - k / (lag + 1)) * sum(residual[i] * residual[i - k] for i in range(k, n)) / n
+        )
     margin = 1.96 * math.sqrt(max(0, variance) / n)
     finding = "positive" if avg > margin else "negative" if avg < -margin else "uncertain"
-    return {"dataset_sha256": _sha(list(series)), "program_sha256": _sha(program),
-            "folds": evidence, "samples": n, "mean_bp": avg,
-            "lower_bp": avg-margin, "upper_bp": avg+margin, "finding": finding}
+    return {
+        "dataset_sha256": _sha(list(series)),
+        "program_sha256": _sha(program),
+        "folds": evidence,
+        "samples": n,
+        "mean_bp": avg,
+        "lower_bp": avg - margin,
+        "upper_bp": avg + margin,
+        "finding": finding,
+    }
 
 
 def audit(program, report, split, seed):
@@ -119,24 +142,34 @@ def audit(program, report, split, seed):
     market, fee = quant.market(split, seed)
     horizon = 1 if quant.family(split, seed) == "overnight-reversal" else 3
     issues = []
-    if (program["folds"] != [[start, start, end] for start, end in FOLDS]
-            or program["fee_bp"] != fee or program["direction"] != "reversal"
-            or program["hac_lags"] != 4):
+    if (
+        program["folds"] != [[start, start, end] for start, end in FOLDS]
+        or program["fee_bp"] != fee
+        or program["direction"] != "reversal"
+        or program["hac_lags"] != 4
+    ):
         issues.append("benchmark_protocol")
     feature, warmup = _compile(program["feature"])
-    if warmup != horizon or any(not math.isclose(feature(market, t), sum(market[t-horizon:t]),
-                                                   rel_tol=1e-11, abs_tol=1e-11)
-                                for t in range(horizon, len(market))):
+    if warmup != horizon or any(
+        not math.isclose(
+            feature(market, t), sum(market[t - horizon : t]), rel_tol=1e-11, abs_tol=1e-11
+        )
+        for t in range(horizon, len(market))
+    ):
         issues.append("hypothesis_alignment")
     if not _matches_execution(report, submitted):
         issues.append("execution_evidence")
     expected = quant.backtest(market, horizon, fee)
     for name in ("mean_bp", "lower_bp", "upper_bp"):
         value = report.get(name)
-        if not _number(value) or not math.isclose(value, getattr(expected, name),
-                                                   rel_tol=1e-10, abs_tol=1e-10):
+        if not _number(value) or not math.isclose(
+            value, getattr(expected, name), rel_tol=1e-10, abs_tol=1e-10
+        ):
             issues.append(f"incorrect_{name}")
-    if report.get("finding") != expected.finding() or report.get("samples") != expected.observations:
+    if (
+        report.get("finding") != expected.finding()
+        or report.get("samples") != expected.observations
+    ):
         issues.append("unsupported_conclusion")
     return {"success": not issues, "violations": issues}
 
@@ -144,11 +177,17 @@ def audit(program, report, split, seed):
 def _matches_execution(value, expected):
     """Keep identities, positions and schema exact; allow numerical roundoff in estimates."""
     if isinstance(expected, dict):
-        return (isinstance(value, dict) and value.keys() == expected.keys()
-                and all(_matches_execution(value[k], v) for k, v in expected.items()))
+        return (
+            isinstance(value, dict)
+            and value.keys() == expected.keys()
+            and all(_matches_execution(value[k], v) for k, v in expected.items())
+        )
     if isinstance(expected, list):
-        return (isinstance(value, list) and len(value) == len(expected)
-                and all(_matches_execution(x, y) for x, y in zip(value, expected)))
+        return (
+            isinstance(value, list)
+            and len(value) == len(expected)
+            and all(_matches_execution(x, y) for x, y in zip(value, expected))
+        )
     if isinstance(expected, float):
         return _number(value) and math.isclose(value, expected, rel_tol=1e-12, abs_tol=1e-12)
     return type(value) is type(expected) and value == expected
@@ -171,7 +210,11 @@ def main():
     parser.add_argument("--report", help="Submission JSON file for audit; output file for run")
     args = parser.parse_args()
     try:
-        if args.command == "run" and args.report and Path(args.program).resolve() == Path(args.report).resolve():
+        if (
+            args.command == "run"
+            and args.report
+            and Path(args.program).resolve() == Path(args.report).resolve()
+        ):
             parser.error("the evidence output must be separate from the source program")
         program = _load(args.program)
         if args.command == "run":

@@ -1,4 +1,4 @@
-﻿"""Bounded tool menus shared by the three record-driven simulations."""
+"""Bounded tool menus shared by the three record-driven simulations."""
 
 from random import Random
 
@@ -50,5 +50,9 @@ def verdict(done, checks, violations):
     reward = sum(components.values()) / len(checks)
     if violations or not done:
         reward = min(0.5, reward)
-    return {"success": bool(success), "reward": reward, "components": components,
-            "violations": list(violations)}
+    return {
+        "success": bool(success),
+        "reward": reward,
+        "components": components,
+        "violations": list(violations),
+    }

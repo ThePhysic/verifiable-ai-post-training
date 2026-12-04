@@ -41,10 +41,12 @@ def test_manifest_and_replay_tampering(tmp_path):
 def test_budget_invalid_and_policy_isolation():
     spec = scenario("quant", "train", 13)
     for bad in (False, -1, 99, "action", None):
+
         def mutate(obs):
             obs["context"] = "tampered"
             obs["actions"].clear()
             return bad
+
         trace = run_episode(spec, mutate)
         assert trace["termination"] == "invalid_action"
         assert replay(trace)
@@ -61,7 +63,7 @@ def test_durable_leases_retries_cancel_and_atomic_claim(tmp_path, monkeypatch):
     assert queue.claim("gpu") is None
     with ThreadPoolExecutor(6) as pool:
         results = list(pool.map(lambda _: queue.claim("cpu"), range(6)))
-    ticket, = [r for r in results if r]
+    (ticket,) = [r for r in results if r]
     now = time.time()
     monkeypatch.setattr(time, "time", lambda: now + 180)
     replacement = queue.claim("cpu")
@@ -103,8 +105,12 @@ def test_serving_warm_restart_and_schema():
     engine = Engine("first-action", ".", "cpu", 20.0)
     obs = {"instruction": "choose", "context": "", "actions": ["one", "two"]}
     try:
-        assert engine.predict(obs) == {"action": 0, "model": "first-action",
-                                       "model_version": "first-action-v1", "input_tokens": 0}
+        assert engine.predict(obs) == {
+            "action": 0,
+            "model": "first-action",
+            "model_version": "first-action-v1",
+            "input_tokens": 0,
+        }
         assert engine.ready()
         engine.close()
         assert engine.predict(obs)["action"] == 0
@@ -114,4 +120,3 @@ def test_serving_warm_restart_and_schema():
         engine.close()
     with pytest.raises(ValueError):
         validate_observation({**obs, "answer": 0})
-
