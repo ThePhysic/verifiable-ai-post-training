@@ -14,7 +14,7 @@ Every frozen scenario was solved by the reference and replayed. Seven unique pub
 
 ## Access, permitted use and governance
 
-The private repository supplies the project-authored synthetic data and generators for this research. No third-party operational dataset was incorporated or relicensed. Broader distribution of the project-authored materials is subject to the repository owner's permission. The upstream model has separate Apache-2.0 terms supplied with the study. Approval to use any future partner records, redistribution rights and retention requirements must be established for that source.
+The repository supplies project-authored synthetic data and generators for this research. Broader distribution is subject to the owner's permissions. The upstream model has separate Apache-2.0 terms supplied with the study. Any future partner records require their own source permissions, redistribution rights, and retention rules. [Repository rights](../LICENSE) · [Attribution](../NOTICE.md)
 
 Separate training rows from hidden verifier material when exporting to a model provider. Store observed actions and public evidence in trajectory data. Keep policy functions, verifier code and source group mappings on the trusted research host. Re-evaluation on the release test set is descriptive. Select new hyperparameters on training or validation and freeze a new holdout before making new comparative claims.
 
